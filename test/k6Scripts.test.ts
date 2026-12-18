@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { prepareK6Scripts } from '../src/workers/k6Scripts.js';
+import { parseInventory, routeId } from '../src/workers/routeInventory.js';
+
+test('renders deterministic k6 scripts and only invokes inspect', async t => {
+  const crewRoot = await mkdtemp(join(tmpdir(), 'crew-k6-test-'));
+  t.after(() => rm(crewRoot, { recursive: true, force: true }));
+  const directory = join(crewRoot, 'perf/k6');
+  await mkdir(directory, { recursive: true });
+  const handAuthored = join(directory, `${routeId('GET', '/existing')}.js`);
+  await writeFile(handAuthored, '// hand authored');
+  const k6Binary = join(crewRoot, 'k6-test-double');
+  await writeFile(k6Binary, `#!${process.execPath}\nif (process.argv[2] !== 'inspect' || process.argv.length !== 4) process.exit(1);\nrequire('node:fs').appendFileSync('inspects', process.argv[2] + '\\n');\n`, { mode: 0o755 });
+  const endpoints = parseInventory([
+    { method: 'GET', path: '/items/:id', fixture: { path: '/items/42' } },
+    { method: 'HEAD', path: '/' },
+    { method: 'GET', path: '/existing' },
+    { method: 'GET', path: '/missing/:id' },
+    { method: 'POST', path: '/write' },
+    { method: 'GET', path: '/escape/:id', fixture: '/escape/..' },
+    { method: 'GET', path: '/mismatch/:id', fixture: '/another/42' },
+    { method: 'GET', path: '/redirect/:id', fixture: '//example.invalid' },
+  ]);
+  const initial = await prepareK6Scripts({ crewRoot, endpoints, k6Binary });
+  assert.equal(initial.scripts.length, 2);
+  assert.ok(initial.scripts.every(script => script.status === 'created' && script.validation === 'passed'));
+  assert.deepEqual(initial.skipped.map(row => row.reason).sort(), [
+    'existing-file', 'missing-fixture', 'unsafe-fixture', 'unsafe-fixture', 'unsafe-fixture', 'unsafe-method',
+  ]);
+  const outputs = await Promise.all(initial.scripts.map(async ({ path }) => {
+    const content = await readFile(join(crewRoot, path), 'utf8');
+    execFileSync(process.execPath, ['--input-type=module', '--check'], { input: content });
+    return content;
+  }));
+  assert.ok(outputs.some(content => content.includes('"GET", origin.replace(/\\/$/, \'\') + "/items/42"')));
+  assert.equal(await readFile(handAuthored, 'utf8'), '// hand authored');
+  const again = await prepareK6Scripts({ crewRoot, endpoints: endpoints.slice().reverse(), k6Binary });
+  assert.deepEqual(again.scripts, initial.scripts.map(script => ({ ...script, status: 'unchanged' })));
+  assert.deepEqual(again.skipped, initial.skipped);
+  assert.equal(await readFile(join(crewRoot, 'inspects'), 'utf8'), 'inspect\n'.repeat(4));
+  assert.equal((await readdir(directory)).length, 3);
+});
+
+test('reports missing k6 and withholds a candidate when inspect fails', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'crew-k6-inspect-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const endpoints = parseInventory([{ method: 'GET', path: '/read' }]);
+  const k6Binary = join(root, 'inspect-fails');
+  await writeFile(k6Binary, '#!/bin/sh\nexit 1\n', { mode: 0o755 });
+  const failed = await prepareK6Scripts({ crewRoot: root, endpoints, k6Binary });
+  assert.deepEqual(failed.skipped, [{ endpointId: endpoints[0].id, reason: 'inspect-failed' }]);
+  assert.deepEqual(await readdir(join(root, 'perf/k6')), []);
+  const missing = await prepareK6Scripts({ crewRoot: root, endpoints, k6Binary: join(root, 'missing-k6') });
+  assert.equal(missing.scripts[0].validation, 'unavailable');
+});
