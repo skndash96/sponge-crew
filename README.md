@@ -64,6 +64,12 @@ Core, SDK, and memory are pinned together at `1.4.2`. The generated quickstart s
 
 `@future-agi/omega-memory` exports `InMemoryMemoryStore` and `FileMemoryStore`. Reserve them for reviewable learning evidence, not the recovery ledger. No new worker, scheduler, or memory behavior is enabled by dependency setup.
 
+## Phase 2: pipeline and recovery
+
+`src/pipeline/run.ts` runs the typed pipeline with injected workers. The generated `npm start` quickstart is unchanged until the workers and scheduler are wired. Run the focused tests with `node --import tsx --test test/pipeline.test.ts`.
+
+The ledger uses a single writer per runs root and atomic file replacement. This phase requires POSIX `sh` and util-linux `flock` (available on Linux or WSL); the kernel releases the lock when the helper's pipe closes after a crash. Run dates and log timestamps use UTC. An unfinished run is resumed in its original directory with its persisted settings and Git refs. A step interrupted again during its one replay is marked failed for review, not retried indefinitely.
+
 ## Release
 
 Needed only before you deploy, not to try the agent. Check what is still missing:
