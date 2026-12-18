@@ -1,25 +1,28 @@
+import type { GateFinding } from '../sonar/gateClient.js';
+
 export interface RunSpec {
   readonly runId: string;
   readonly date: string;
   readonly appHead: string;
   readonly lastAnalyzedSha: string | null;
-  readonly settings: Readonly<{ probeReps: number; segmentMs: number; discoveryLimit: number; maxFixRetries: number }>;
+  readonly settings: Readonly<{ probeReps: number; segmentMs: number; discoveryLimit: number; maxFixRetries: number; workerSleepMs?: number; degradeAtSegment?: number }>;
 }
 
-export interface Endpoint { id: string; method: string; path: string }
-export interface Exploration { endpoints: Endpoint[]; files: string[] }
-export interface Scripts { candidate: string; gate: 'GATE_PASSED' | 'NEEDS_HUMAN' }
-export interface Probe { endpoint: string; rep: number; latencyMs: number; queryCount: number }
+export interface Endpoint { id: string; method: string; path: string; source?: string; fixture?: unknown }
+export interface Exploration { endpoints: Endpoint[]; files: string[]; previous?: Endpoint[] | null; removed?: Endpoint[]; unresolved?: string[] }
+export interface Scripts { candidate: string; gate: 'GATE_PASSED' | 'NEEDS_HUMAN'; revision?: string; branch?: string; pullRequest?: string; publication?: string }
+export interface Probe { endpoint: string; rep: number; latencyMs: number; queryCount: number; evidence?: string }
 export interface Segment { degraded: boolean; elapsedMs: number }
 export interface Finding {
   id: string;
   endpoint: string;
   kind: 'n_plus_one' | 'seq_scan' | 'regression' | 'suspected_leak';
   evidence: string[];
+  score?: number;
 }
 export interface Discovery extends Segment { findings: Finding[] }
-export interface FixAttempt { branch: string; pr?: number; attempt: number; gateFindings: string[] }
-export interface Fix extends FixAttempt { gate: 'GATE_PASSED' | 'NEEDS_HUMAN' }
+export interface FixAttempt { branch: string; pr?: number; attempt: number; gateFindings: string[]; sonarFindings?: readonly GateFinding[] }
+export interface Fix extends FixAttempt { gate: 'GATE_PASSED' | 'NEEDS_HUMAN'; findingId?: string; endpoint?: string }
 export type Verdict = 'CONFIRMED' | 'NOT_CONFIRMED' | 'NEEDS_HUMAN';
 export interface Summary { verdicts: Record<string, Verdict>; path: string }
 
@@ -40,6 +43,7 @@ export type StepId = 'explore' | 'scripts:prepare' | `probe:${string}:${number}`
 export interface Context {
   spec: RunSpec;
   artifact(name: string, data: unknown): Promise<string>;
+  artifactText(path: string, text: string): Promise<string>;
   log(message: string): Promise<void>;
 }
 export interface FixContext extends Context {

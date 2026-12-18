@@ -29,12 +29,16 @@ export interface Ledger {
 }
 
 export async function writeAtomic(path: string, value: unknown): Promise<void> {
+  await writeAtomicText(path, JSON.stringify(value, null, 2) + '\n');
+}
+
+export async function writeAtomicText(path: string, text: string): Promise<void> {
   const dir = dirname(path);
   const temp = join(dir, `.write-${randomUUID()}.tmp`);
   try {
     const file = await open(temp, 'wx', 0o600);
     try {
-      await file.writeFile(JSON.stringify(value, null, 2) + '\n');
+      await file.writeFile(text);
       await file.sync();
     } finally {
       await file.close();

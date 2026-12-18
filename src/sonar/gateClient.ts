@@ -42,6 +42,7 @@ export type GateClientOptions = {
   fetch?: GateFetch;
   sleep?: (ms: number) => Promise<void>;
   onPoll?: (event: GatePollEvent) => void | Promise<void>;
+  onRequest?: (phase: GatePollEvent['phase'], httpStatus?: number) => void | Promise<void>;
   maxAttempts?: number;
   pollIntervalMs?: number;
   requestTimeoutMs?: number;
@@ -83,7 +84,7 @@ export function createGateClient(options: GateClientOptions): GateClient {
   }
   base.pathname = `${base.pathname.replace(/\/+$/, '')}/`;
   const fetcher = options.fetch ?? globalThis.fetch;
-  const onPoll = options.onPoll;
+  const { onPoll, onRequest } = options;
   const sleep = options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
   const maxAttempts = integer(options.maxAttempts ?? 10, 1, 'maxAttempts');
   const pollIntervalMs = integer(options.pollIntervalMs ?? 1000, 0, 'pollIntervalMs');
@@ -118,6 +119,7 @@ export function createGateClient(options: GateClientOptions): GateClient {
             response = await fetcher(url.href, { headers, redirect: 'error', signal: AbortSignal.timeout(requestTimeoutMs) });
           } catch { /* transport errors can be retried; do not retain request or credential details */ }
           const status = response?.status;
+          await onRequest?.(phase, status);
           if (status === 401 || status === 403) throw new GateProblem('FORBIDDEN', `Sonar denied access during ${phase} (HTTP ${status}).`);
           if ((status === 404 || status === 204) && phase === 'gate' && target.pullRequest !== undefined) {
             throw new GateProblem('NO_PR_GATE', 'No quality gate was available for the verified PR analysis.');

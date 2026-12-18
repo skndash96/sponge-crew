@@ -3,13 +3,13 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { prepareK6Scripts } from '../src/workers/k6Scripts.js';
 import { parseInventory, routeId } from '../src/workers/routeInventory.js';
 
 test('renders deterministic k6 scripts and only invokes inspect', async t => {
   const crewRoot = await mkdtemp(join(tmpdir(), 'crew-k6-test-'));
-  t.after(() => rm(crewRoot, { recursive: true, force: true }));
+  t.onTestFinished(() => rm(crewRoot, { recursive: true, force: true }));
   const directory = join(crewRoot, 'perf/k6');
   await mkdir(directory, { recursive: true });
   const handAuthored = join(directory, `${routeId('GET', '/existing')}.js`);
@@ -48,7 +48,7 @@ test('renders deterministic k6 scripts and only invokes inspect', async t => {
 
 test('reports missing k6 and withholds a candidate when inspect fails', async t => {
   const root = await mkdtemp(join(tmpdir(), 'crew-k6-inspect-'));
-  t.after(() => rm(root, { recursive: true, force: true }));
+  t.onTestFinished(() => rm(root, { recursive: true, force: true }));
   const endpoints = parseInventory([{ method: 'GET', path: '/read' }]);
   const k6Binary = join(root, 'inspect-fails');
   await writeFile(k6Binary, '#!/bin/sh\nexit 1\n', { mode: 0o755 });

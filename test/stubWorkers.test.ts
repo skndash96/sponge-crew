@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'vitest';
+import type { RunSpec } from '../src/pipeline/contracts.js';
+import { runPipeline } from '../src/pipeline/run.js';
+import { appGit, exploreApp } from '../src/workers/explorer.js';
+import { createStubWorkers } from '../src/workers/stubWorkers.js';
+
+test('runs the typed stubs against a pinned read-only app diff', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'crew-stubs-'));
+  t.onTestFinished(() => rm(dir, { recursive: true, force: true }));
+  const app = join(dir, 'app');
+  const root = join(dir, 'runs');
+  await mkdir(join(app, 'src'), { recursive: true });
+  const file = join(app, 'src', 'orders.js');
+  const analyze = async () => ({ routes: [{ method: 'GET', path: '/examples', source: 'src/orders.js' }], unresolved: [] });
+  await appGit(app, 'init', '--quiet');
+  const commit = async (message: string) => {
+    await appGit(app, 'add', 'src/orders.js');
+    await appGit(app, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', message);
+    return (await appGit(app, 'rev-parse', 'HEAD')).trim();
+  };
+  await writeFile(file, '// base\n');
+  const base = await commit('base');
+  await writeFile(file, '// committed change\n');
+  const head = await commit('orders change');
+  const spec: RunSpec = { runId: 'fixture', date: '2026-07-01', appHead: head, lastAnalyzedSha: base,
+    settings: { probeReps: 2, segmentMs: 10, discoveryLimit: 4, maxFixRetries: 3, workerSleepMs: 0, degradeAtSegment: 3 } };
+  const before = await appGit(app, 'status', '--porcelain');
+  const ledger = await runPipeline(root, spec, createStubWorkers(app, undefined, analyze));
+  assert.equal(ledger.degradationDetectedAtSegment, 3);
+  assert.equal(ledger.verifySegmentsTarget, 6);
+  const exploration = ledger.steps.explore?.result;
+  assert.ok(exploration && 'endpoints' in exploration);
+  assert.deepEqual(exploration.endpoints.map(({ path }) => path), ['/examples']);
+  const script = ledger.steps['scripts:prepare']?.artifacts.find((path) => path.endsWith('.js'));
+  assert.ok(script);
+  assert.match(await readFile(join(root, spec.date, script), 'utf8'), /http.request\("GET".*"\/examples"/);
+  const report = ledger.steps.report?.result;
+  assert.ok(report && 'path' in report);
+  const summary = JSON.parse(await readFile(join(root, spec.date, report.path), 'utf8'));
+  assert.match(summary.title, /simulation only/);
+  assert.equal(summary.comparisons.length, 4);
+  assert.ok(summary.comparisons.every((row: { verdict: string }) => row.verdict === 'CONFIRMED'));
+  assert.equal(summary.simulatedPrs.length, 4);
+  assert.equal(await appGit(app, 'status', '--porcelain'), before);
+  assert.equal((await appGit(app, 'rev-parse', 'HEAD')).trim(), head);
+  const unchanged = await exploreApp(app, { ...spec, lastAnalyzedSha: head });
+  assert.deepEqual(unchanged.endpoints, []);
+  await assert.rejects(exploreApp(app, { ...spec, lastAnalyzedSha: '0'.repeat(40) }), /unavailable/);
+});

@@ -2,7 +2,7 @@ import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { phases, stepKey, verificationTarget } from './contracts.js';
 import type { Context, FixContext, Phase, ReportInput, Results, RunSpec, StepId, Workers } from './contracts.js';
-import { logLine, openLedger, resumeDate, withWriter, writeAtomic } from './ledger.js';
+import { logLine, openLedger, resumeDate, withWriter, writeAtomic, writeAtomicText } from './ledger.js';
 import type { PhaseStep, Step } from './ledger.js';
 
 const roles = {
@@ -22,7 +22,8 @@ export async function runPipeline(root: string, requested: RunSpec, workers: Wor
     const { ledger, save, log } = await openLedger(directory, { ...requested, date }, clock);
     const spec = ledger.spec;
     for (const [key, value] of Object.entries(spec.settings)) {
-      if (!Number.isSafeInteger(value) || value < (key === 'maxFixRetries' ? 0 : 1)) {
+      const min = ['maxFixRetries', 'workerSleepMs', 'degradeAtSegment'].includes(key) ? 0 : 1;
+      if (!Number.isSafeInteger(value) || value < min) {
         throw new Error(`Invalid run setting: ${key}`);
       }
     }
@@ -67,6 +68,15 @@ export async function runPipeline(root: string, requested: RunSpec, workers: Wor
       const ctx: Context = {
         spec,
         log: (message) => log(roles[phase], message),
+        async artifactText(path, text) {
+          if (!/^perf\/k6\/[a-zA-Z0-9_-]+\.js$/.test(path)) throw new Error('Invalid script artifact path');
+          const relative = `artifacts/${path}`;
+          const output = join(directory, relative);
+          await mkdir(join(directory, 'artifacts', 'perf', 'k6'), { recursive: true });
+          await writeAtomicText(output, text);
+          if (!entry.artifacts.includes(relative)) entry.artifacts.push(relative);
+          return relative;
+        },
         async artifact(name, data) {
           const relative = `artifacts/${id.replaceAll(':', '.')}.${stepKey(name)}.json`;
           await writeAtomic(join(directory, relative), data);

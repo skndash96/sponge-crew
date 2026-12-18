@@ -1,10 +1,23 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { compareRouteInventories, parseInventory, readRouteInventory, routeId } from '../src/workers/routeInventory.js';
+import { parseTirionRouteResult, tirionRouteArgs } from '../src/workers/tirionExplorer.js';
+
+test('restricts headless tools and accepts only successful structured output', () => {
+  const args = tirionRouteArgs({ checkout: '/tmp/pinned-app', revision: 'head', baseline: 'base', changedFiles: ['app.js'] });
+  assert.deepEqual(args.filter((_, index) => args[index - 1] === '--allow-tool'), ['read_slice', 'grep', 'glob', 'list_dir']);
+  assert.equal(args[args.indexOf('--mode') + 1], 'ask');
+  assert.equal(args[args.indexOf('--prompt-permission-mode') + 1], 'fail-on-ask');
+  assert.match(args.at(-1)!, /app\.js/);
+  const output = { routes: [], unresolved: ['dynamic route'] };
+  assert.deepEqual(parseTirionRouteResult(JSON.stringify({ exit_classification: 'success', structured_output: output })), output);
+  assert.throws(() => parseTirionRouteResult('{invalid'), /invalid result JSON/);
+  assert.throws(() => parseTirionRouteResult(JSON.stringify({ exit_classification: 'incomplete', structured_output: output })), /successful structured/);
+});
 
 const first = { method: 'get', path: '/items/:id', source: 'src/items.js', fixture: '/items/42' };
 const second = { method: 'GET', path: '/other', source: 'src/other.js' };
@@ -26,9 +39,9 @@ test('canonical identities, ownership matches, shared changes and removed routes
   assert.throws(() => parseInventory([{ ...first, source: '../other.js' }]), /source/);
 });
 
-test('uses detached pinned app commits, handles a pre-protocol baseline and cleans up', async t => {
+test('reads both pinned snapshots via the analyzer without running app code', async t => {
   const appRepo = await mkdtemp(join(tmpdir(), 'crew-app-test-'));
-  t.after(() => rm(appRepo, { recursive: true, force: true }));
+  t.onTestFinished(() => rm(appRepo, { recursive: true, force: true }));
   const git = (...args: string[]) => execFileSync('git', args, { cwd: appRepo, encoding: 'utf8' }).trim();
   const commit = (message: string) => {
     git('add', '.');
@@ -36,22 +49,23 @@ test('uses detached pinned app commits, handles a pre-protocol baseline and clea
     return git('rev-parse', 'HEAD');
   };
   git('init', '-q');
-  await writeFile(join(appRepo, 'README.md'), 'legacy');
-  const legacy = commit('Legacy');
-  await mkdir(join(appRepo, 'scripts'));
-  const script = join(appRepo, 'scripts/api-inventory.js');
-  await writeFile(script, `console.log(${JSON.stringify(JSON.stringify([second]))});`);
+  const file = join(appRepo, 'app.js');
+  const earlier = { ...second, source: 'app.js' };
+  const later = { ...first, source: 'app.js' };
+  await writeFile(file, '// base');
   const base = commit('Base');
-  await writeFile(script, `console.log(${JSON.stringify(JSON.stringify([first]))});`);
+  await writeFile(file, '// head');
   const head = commit('Head');
-  await writeFile(script, 'throw new Error("dirty checkout must not run");');
-
-  const result = await readRouteInventory({ appRepo, appHead: head, lastAnalyzedSha: base });
-  assert.deepEqual(result.endpoints, parseInventory([first]));
-  assert.deepEqual(result.removed, parseInventory([second]));
-  assert.deepEqual(result.files, ['scripts/api-inventory.js']);
-  assert.deepEqual((await readRouteInventory({ appRepo, appHead: head, lastAnalyzedSha: legacy })).endpoints, result.endpoints);
-  await assert.rejects(readRouteInventory({ appRepo, appHead: legacy }), /Cannot find module/);
-  assert.equal(git('worktree', 'list', '--porcelain').split('\n').filter(line => line.startsWith('worktree ')).length, 1);
-  assert.match(git('status', '--porcelain'), /M scripts\/api-inventory.js/);
+  await writeFile(file, 'throw new Error("dirty checkout must not run");');
+  const result = await readRouteInventory({ appRepo, appHead: head, lastAnalyzedSha: base }, async (input) => {
+    assert.notEqual(input.checkout, appRepo);
+    assert.deepEqual(input.changedFiles, ['app.js']);
+    assert.equal(await readFile(join(input.checkout, 'app.js'), 'utf8'), input.revision === base ? '// base' : '// head');
+    return { routes: input.revision === base ? [earlier] : [later, { ...second, source: 'missing.js' }], unresolved: [] };
+  });
+  assert.deepEqual(result.endpoints, parseInventory([later]));
+  assert.deepEqual(result.removed, parseInventory([earlier]));
+  assert.deepEqual(result.files, ['app.js']);
+  assert.match(result.unresolved[0], /no source file/);
+  assert.match(git('status', '--porcelain'), /M app.js/);
 });

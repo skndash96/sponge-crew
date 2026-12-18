@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'vitest';
 import { createGateClient, type GateClientOptions, type GatePollEvent, type GateReport } from '../src/sonar/gateClient.js';
 
 const target = { projectKey: 'some/project', revision: 'commit-a', ceTaskId: 'task-a' };

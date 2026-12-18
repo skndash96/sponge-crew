@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import type { Endpoint } from '../pipeline/contracts.js';
+import { analyzeWithTirion, type RouteAnalyzer } from './tirionExplorer.js';
 
 const exec = promisify(execFile);
 const commandOptions = { encoding: 'utf8', timeout: 60_000, maxBuffer: 8 * 1024 * 1024 } as const;
@@ -26,9 +27,11 @@ export interface RouteInventoryResult {
   appHead: string;
   lastAnalyzedSha: string | null;
   inventory: InventoryRoute[];
+  previous: InventoryRoute[] | null;
   endpoints: InventoryRoute[];
   removed: InventoryRoute[];
   files: string[];
+  unresolved: string[];
 }
 
 const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
@@ -82,37 +85,42 @@ export function compareRouteInventories(
   return { endpoints, removed, files };
 }
 
-/** Executes the trusted, pinned app's inventory protocol. Never executes the caller checkout's script. */
-export async function readRouteInventory(input: RouteInventoryInput): Promise<RouteInventoryResult> {
+/** Analyze isolated committed snapshots; never execute app code or read the dirty checkout. */
+export async function readRouteInventory(input: RouteInventoryInput, analyze: RouteAnalyzer = analyzeWithTirion): Promise<RouteInventoryResult> {
   const repo = resolve(input.appRepo);
   const git = async (args: string[]) => (await exec('git', ['-C', repo, ...args], commandOptions)).stdout;
   const pin = async (ref: string) => (await git(['rev-parse', '--verify', '--end-of-options', `${ref}^{commit}`])).trim();
   const appHead = await pin(input.appHead);
   const lastAnalyzedSha = input.lastAnalyzedSha == null ? null : await pin(input.lastAnalyzedSha);
+  const filesAt = async (sha: string) => (await git(['ls-tree', '-r', '--name-only', '-z', sha])).split('\0').filter(Boolean);
+  const files = lastAnalyzedSha === null ? await filesAt(appHead)
+    : (await git(['diff', '--name-only', '-z', '--no-renames', lastAnalyzedSha, appHead, '--'])).split('\0').filter(Boolean);
+  if (lastAnalyzedSha !== null && files.length === 0) {
+    return { appHead, lastAnalyzedSha, inventory: [], previous: [], endpoints: [], removed: [], files, unresolved: [] };
+  }
   const temp = await mkdtemp(join(tmpdir(), 'crew-route-inventory-'));
-  async function readAt(sha: string, name: string): Promise<InventoryRoute[]> {
+  const unresolved: string[] = [];
+  async function readAt(sha: string, name: string) {
     const checkout = join(temp, name);
-    await git(['-c', 'core.hooksPath=/dev/null', 'worktree', 'add', '--detach', checkout, sha]);
-    try {
-      const { stdout } = await exec(process.execPath, ['scripts/api-inventory.js'], { ...commandOptions, cwd: checkout });
-      return parseInventory(JSON.parse(stdout));
-    } finally {
-      await git(['worktree', 'remove', '--force', checkout]);
+    await git(['clone', '--local', '--no-hardlinks', '--no-checkout', '--template=', '--', repo, checkout]);
+    await exec('git', ['-C', checkout, 'checkout', '--detach', sha], commandOptions);
+    const output = await analyze({ checkout, revision: sha, baseline: lastAnalyzedSha, changedFiles: lastAnalyzedSha === null ? [] : files });
+    if (!isRecord(output) || !Array.isArray(output.unresolved) || !output.unresolved.every((item) => typeof item === 'string')) {
+      throw new Error('Invalid explorer output: expected routes and unresolved evidence');
     }
+    unresolved.push(...output.unresolved.map((message) => `${name}: ${message}`));
+    const committed = new Set(await filesAt(sha));
+    const inventory = parseInventory(output.routes).filter((route) => {
+      if (route.source && committed.has(route.source)) return true;
+      unresolved.push(`${name}: ${route.method} ${route.path} has no source file in the pinned commit`);
+      return false;
+    });
+    return inventory;
   }
   try {
     const inventory = await readAt(appHead, 'head');
-    // Older app commits may predate the protocol. Without baseline evidence, select all current routes.
-    let previous: InventoryRoute[] | null = null;
-    if (lastAnalyzedSha === appHead) previous = inventory;
-    else if (lastAnalyzedSha !== null && await git(['ls-tree', lastAnalyzedSha, '--', 'scripts/api-inventory.js'])) {
-      previous = await readAt(lastAnalyzedSha, 'base');
-    }
-    const output = await git(lastAnalyzedSha === null
-      ? ['ls-tree', '-r', '--name-only', '-z', appHead]
-      : ['diff', '--name-only', '-z', '--no-renames', lastAnalyzedSha, appHead, '--']);
-    const files = output ? output.slice(0, -1).split('\0') : [];
-    return { appHead, lastAnalyzedSha, inventory, ...compareRouteInventories(inventory, previous, files) };
+    const previous = lastAnalyzedSha === null ? null : await readAt(lastAnalyzedSha, 'base');
+    return { appHead, lastAnalyzedSha, inventory, previous, unresolved, ...compareRouteInventories(inventory, previous, files) };
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

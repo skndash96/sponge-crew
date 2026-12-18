@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { access, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test, type TestContext } from 'node:test';
+import { test, type TestContext } from 'vitest';
 import { createGitHubScriptTransport, publishScripts, type PublicationApproval, type ScriptPublisherTransport,
   type ScriptPullRequest } from '../src/workers/scriptPublisher.js';
 
@@ -13,7 +13,7 @@ function git(cwd: string, ...args: string[]) {
 
 async function fixture(t: TestContext, unsafe = false) {
   const root = await mkdtemp(join(tmpdir(), 'sponge-publisher-test-'));
-  t.after(() => rm(root, { recursive: true, force: true }));
+  t.onTestFinished(() => rm(root, { recursive: true, force: true }));
   git(root, 'init', '--quiet', '-b', 'main');
   await writeFile(join(root, 'README'), 'pinned');
   if (unsafe) {

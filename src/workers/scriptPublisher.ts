@@ -240,7 +240,7 @@ export function createGitHubScriptTransport(options: {
       check(intent);
       const ref = `refs/heads/${intent.branch}`;
       const credential = Buffer.from(`x-access-token:${token}`).toString('base64');
-      await git(worktree, ['push', '--no-verify', `--force-with-lease=${ref}:`, `${target}.git`, `${intent.commit}:${ref}`], {
+      await git(worktree, ['push', `--force-with-lease=${ref}:`, `${target}.git`, `${intent.commit}:${ref}`], {
         ...gitEnv, GIT_CONFIG_COUNT: '2', GIT_CONFIG_KEY_0: 'http.https://github.com/.extraHeader',
         GIT_CONFIG_VALUE_0: `Authorization: Basic ${credential}`,
         GIT_CONFIG_KEY_1: 'http.followRedirects', GIT_CONFIG_VALUE_1: 'false',
@@ -249,7 +249,7 @@ export function createGitHubScriptTransport(options: {
     async createPullRequest(intent) {
       check(intent);
       const response = await call('/pulls', { title: 'Publish k6 scripts', body: `Generated k6 scripts.\n\n${marker(intent)}`,
-        head: intent.branch, base: intent.baseBranch });
+        head: intent.branch, base: intent.baseBranch, draft: true });
       await response.body?.cancel();
     },
   };

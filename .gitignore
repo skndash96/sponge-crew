@@ -4,4 +4,6 @@
 !.omega/framework/
 node_modules/
 dist/
+coverage/
+runs/
 .env

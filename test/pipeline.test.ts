@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test, type TestContext } from 'node:test';
+import { test, type TestContext } from 'vitest';
 import type { RunSpec, Workers } from '../src/pipeline/contracts.js';
 import { logLine, openLedger, readLedger, withWriter, writeAtomic } from '../src/pipeline/ledger.js';
 import { runPipeline } from '../src/pipeline/run.js';
@@ -14,7 +14,7 @@ const spec: RunSpec = {
 const clock = () => new Date('2026-07-01T03:13:00Z');
 async function workspace(t: TestContext) {
   const root = await mkdtemp(join(tmpdir(), 'crew-pipeline-'));
-  t.after(() => rm(root, { recursive: true, force: true }));
+  t.onTestFinished(() => rm(root, { recursive: true, force: true }));
   return root;
 }
 const endpoints = ['orders', 'products'].map((id) => ({ id, method: 'GET', path: `/api/${id}` }));

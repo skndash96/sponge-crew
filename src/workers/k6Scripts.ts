@@ -1,6 +1,5 @@
 import { execFile } from 'node:child_process';
-import { lstat, mkdir, mkdtemp, readFile, rm, writeFile, link } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { lstat, mkdir, mkdtemp, readFile, rm, writeFile, link, rename } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { routeId, type InventoryRoute } from './routeInventory.js';
@@ -11,13 +10,14 @@ export interface K6ScriptsInput {
   crewRoot: string;
   endpoints: readonly InventoryRoute[];
   k6Binary?: string;
+  previous?: readonly InventoryRoute[];
 }
 
 export interface K6Script {
   endpointId: string;
   path: string;
   validation: 'passed' | 'unavailable';
-  status: 'created' | 'unchanged';
+  status: 'created' | 'unchanged' | 'updated';
 }
 
 export interface K6ScriptsResult {
@@ -111,7 +111,13 @@ export async function prepareK6Scripts(input: K6ScriptsInput): Promise<K6Scripts
       const path = join(directory, name);
       const content = render(route.method, target.path);
       const current = await existing(path, content);
-      if (current === 'conflict') { output.skipped.push({ endpointId, reason: 'existing-file' }); continue; }
+      const previous = input.previous?.find((item) => item.id === endpointId);
+      const prior = previous && requestPath(previous);
+      const oldContent = previous && prior && 'path' in prior ? render(previous.method, prior.path) : undefined;
+      if (current === 'conflict' && (!oldContent || await existing(path, oldContent) !== 'unchanged')) {
+        output.skipped.push({ endpointId, reason: 'existing-file' });
+        continue;
+      }
       const candidate = join(await mkdtemp(join(staging, 'candidate-')), name);
       await writeFile(candidate, content, { flag: 'wx' });
       if (!k6Unavailable) {
@@ -128,6 +134,11 @@ export async function prepareK6Scripts(input: K6ScriptsInput): Promise<K6Scripts
           if (errorCode(error) !== 'EEXIST') throw error;
           if (await existing(path, content) !== 'unchanged') { output.skipped.push({ endpointId, reason: 'existing-file' }); continue; }
         }
+      }
+      if (current === 'conflict' && oldContent) {
+        if (await existing(path, oldContent) !== 'unchanged') throw new Error('Existing generated script changed during preparation');
+        await rename(candidate, path);
+        status = 'updated';
       }
       output.scripts.push({ endpointId, path: `perf/k6/${name}`, status, validation: k6Unavailable ? 'unavailable' : 'passed' });
     }
