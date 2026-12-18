@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "sponge-crew-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "sponge-crew",
+            "bundleId": "sponge-crew-framework",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/sponge-crew.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/sponge-crew-framework-sponge-crew-agent-eval.json"
+  ],
+  "id": "sponge-crew-framework-sponge-crew-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "sponge-crew",
+        "bundleId": "sponge-crew-framework",
+        "optimizer": "agent"
+      }
+    }
+  }
+}

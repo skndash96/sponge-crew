@@ -1,0 +1,43 @@
+{
+  "agents": [
+    "../agents/sponge-crew.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/sponge-crew.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "sponge-crew-workflow-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "sponge-crew-framework",
+            "role": "baseline",
+            "workflowId": "sponge-crew-workflow"
+          }
+        }
+      },
+      "workflow": "../workflows/sponge-crew-workflow.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "sponge-crew-framework-sponge-crew-workflow-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "sponge-crew-framework",
+        "optimizer": "workflow",
+        "workflowId": "sponge-crew-workflow"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/sponge-crew-framework-sponge-crew-workflow-workflow-eval.json"
+  ]
+}
