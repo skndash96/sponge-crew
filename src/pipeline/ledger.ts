@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { appendFile, mkdir, open, readFile, rename, rm } from 'node:fs/promises';
+import { appendFile, mkdir, open, readdir, readFile, rename, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import type { FixAttempt, Phase, Results, RunSpec, StepId } from './contracts.js';
 
@@ -106,13 +106,32 @@ export async function openLedger(directory: string, spec: RunSpec, clock: () => 
   return { ledger, save, log };
 }
 
-export async function resumeDate(root: string, today: string): Promise<string> {
-  const { readdir } = await import('node:fs/promises');
+async function earlierDates(root: string, today: string) {
   const dates = await readdir(root).catch((error: NodeJS.ErrnoException) => {
     if (error.code === 'ENOENT') return [];
     throw error;
   });
-  for (const date of dates.filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value) && value < today).sort()) {
+  return dates.filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value) && value < today).sort();
+}
+
+// A local-only script candidate is not a delivery baseline for publish mode.
+export async function previousHead(root: string, today: string, publishing: boolean): Promise<string | null> {
+  const dates = await earlierDates(root, today);
+  for (const date of dates.reverse()) {
+    const ledger = await readLedger(join(root, date));
+    if (ledger?.steps.report?.status !== 'completed') continue;
+    const prep = ledger.steps['scripts:prepare'];
+    if (prep?.phase !== 'scripts:prepare' || prep.result?.gate !== 'GATE_PASSED') continue;
+    const { publication } = prep.result;
+    if (!publishing || publication === 'unchanged' || publication?.startsWith('https://github.com/')) {
+      return ledger.spec.appHead;
+    }
+  }
+  return null;
+}
+
+export async function resumeDate(root: string, today: string): Promise<string> {
+  for (const date of await earlierDates(root, today)) {
     const old = await readLedger(join(root, date));
     const status = old?.steps.report?.status;
     if (old && status !== 'completed' && !Object.values(old.steps).some((step) => step?.status === 'failed')) return date;

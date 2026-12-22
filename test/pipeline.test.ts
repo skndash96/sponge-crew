@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, type TestContext } from 'vitest';
 import type { RunSpec, Workers } from '../src/pipeline/contracts.js';
-import { logLine, openLedger, readLedger, withWriter, writeAtomic } from '../src/pipeline/ledger.js';
+import { logLine, openLedger, previousHead, readLedger, withWriter, writeAtomic } from '../src/pipeline/ledger.js';
 import { runPipeline } from '../src/pipeline/run.js';
 
 const spec: RunSpec = {
@@ -65,6 +65,23 @@ test('orders phases, interleaves probes, persists artifacts and plans 2x verific
   assert.deepEqual(await readLedger(dir), ledger);
   assert.match(await readFile(join(dir, ledger.steps['probe:orders:1']!.artifacts[0]), 'utf8'), /latencyMs/);
   assert.deepEqual(await runPipeline(root, spec, {} as Workers, clock), ledger);
+});
+
+test('baseline selection skips blocked runs and distinguishes local review from delivery', async (t) => {
+  const root = await workspace(t);
+  const today = '2026-07-04';
+  assert.equal(await previousHead(root, today, false), null);
+  for (const [date, publication] of [['2026-07-01', 'unchanged'], ['2026-07-02', 'local'], ['2026-07-03', 'blocked']]) {
+    await runPipeline(root, { ...spec, date, appHead: date }, {
+      ...workers(),
+      async explore() { return { endpoints: [], files: [] }; },
+      async prepare() {
+        return { candidate: 'scripts', publication, gate: publication === 'blocked' ? 'NEEDS_HUMAN' : 'GATE_PASSED' };
+      },
+    }, clock);
+  }
+  assert.equal(await previousHead(root, today, false), '2026-07-02');
+  assert.equal(await previousHead(root, today, true), '2026-07-01');
 });
 
 test('atomic replacement leaves the prior snapshot on serialization failure', async (t) => {

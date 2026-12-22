@@ -3,6 +3,19 @@ import { createGateClient, type GateReport, type GateTarget } from '../sonar/gat
 
 export type GateCheck = (ctx: Context, target: GateTarget) => Promise<GateReport>;
 
+export function configureSonar(workers: Workers, env: NodeJS.ProcessEnv): Workers {
+  const projectKey = env.SONAR_PROJECT_KEY ?? 'sponge-demo-app';
+  return withSonar(workers, environmentGate(env), {
+    projectKey,
+    scriptTarget(ctx, scripts) {
+      const revision = scripts.revision ?? (env.SONAR_MOCK === 'false' ? 'unpublished' : ctx.spec.appHead);
+      const ceTaskId = env.SONAR_REVISION === revision ? env.SONAR_CE_TASK_ID : undefined;
+      const target = { revision, ceTaskId, projectKey };
+      return scripts.pullRequest ? { ...target, pullRequest: scripts.pullRequest } : { ...target, branch: scripts.branch };
+    },
+  });
+}
+
 export function environmentGate(env: NodeJS.ProcessEnv): GateCheck {
   return async (ctx, target) => {
     if (env.SONAR_MOCK !== 'false') {
@@ -47,8 +60,7 @@ export function withSonar(workers: Workers, check: GateCheck, options: {
       const total = ctx.spec.settings.maxFixRetries + 1;
       let previous: FixAttempt | undefined = ctx.previousAttempt;
       for (let attempt = previous?.attempt ?? 1; attempt <= total; attempt++) {
-        const prior = previous;
-        const attemptInput = prior ? { ...prior, attempt } : undefined;
+        const attemptInput: FixAttempt | undefined = previous && { ...previous, attempt };
         const fix = await workers.fix({ ...ctx, previousAttempt: attemptInput }, finding);
         const target: GateTarget = { projectKey: options.projectKey, branch: fix.branch, revision: ctx.spec.appHead };
         await ctx.log(`${fix.branch} Sonar gate poll (attempt ${attempt}/${total})`);
@@ -62,7 +74,7 @@ export function withSonar(workers: Workers, check: GateCheck, options: {
         previous = { ...fix, attempt, gateFindings: report.findings.map((finding) => finding.message), sonarFindings: report.findings };
         const retry = attempt < total && report.findings.some((finding) => finding.code === 'GATE_FAILED' || finding.code === 'CONDITION_FAILED');
         await ctx.log(`${fix.branch} Sonar gate FAILED (${reason})${retry ? ` — retrying via simulated Tirion (attempt ${attempt + 1}/${total})` : ' — NEEDS_HUMAN'}`);
-        if (!retry) return { ...fix, ...previous, gate: 'NEEDS_HUMAN' };
+        if (!retry) return { ...previous, gate: 'NEEDS_HUMAN' };
         await ctx.checkpointAttempt({ ...previous, attempt: attempt + 1 });
       }
       throw new Error('Invalid persisted fix attempt');
