@@ -60,7 +60,7 @@ export function parseInventory(value: unknown): InventoryRoute[] {
     const id = routeId(method, path);
     if (routes.has(id)) throw new Error(`Duplicate route inventory entry at index ${index}`);
     routes.set(id, { id, method, path, ...(source !== undefined ? { source } : {}),
-      ...(fixture !== undefined ? { fixture } : {}) });
+      ...(fixture !== undefined && fixture !== null ? { fixture } : {}) });
   }
   return [...routes.values()].sort((a, b) => compare(a.path, b.path) || compare(a.method, b.method));
 }

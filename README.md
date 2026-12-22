@@ -15,6 +15,8 @@ npm start                 # check every minute for the latest 02:00 UTC slot
 
 Export settings from [.env.example](.env.example) in the process environment. `CREW_APP_DIR` selects the checkout. Use a fresh `CREW_RUNS_DIR` for an independent rehearsal, not to resume an interrupted one. The default segment represents 15 minutes; `CREW_WORKER_SLEEP_MS` controls actual pauses. `CREW_DEGRADE_AT_SEGMENT=0` simulates a stable discovery window.
 
+The explorer uses Tirion’s Ask model (GPT-6.2 Sol in the current setup). To override it just for the explorer, set `CREW_EXPLORER_CONFIG_SET` to a named Tirion config set with a `roles.ask` selection. Other workers are deterministic or simulated and do not call a model. The run log records the explorer’s invocation outcome and duration, not raw provider output.
+
 ## Follow a run
 
 Start with [the CLI](src/cli.ts), then [the pipeline](src/pipeline/run.ts). [Contracts](src/pipeline/contracts.ts) define the data passed between [five workers](src/workers/stubWorkers.ts).

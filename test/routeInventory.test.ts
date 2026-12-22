@@ -5,18 +5,32 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'vitest';
 import { compareRouteInventories, parseInventory, readRouteInventory, routeId } from '../src/workers/routeInventory.js';
-import { parseTirionRouteResult, tirionRouteArgs } from '../src/workers/tirionExplorer.js';
+import { describeTirionFailure, parseTirionRouteResult, tirionRouteArgs } from '../src/workers/tirionExplorer.js';
 
 test('restricts headless tools and accepts only successful structured output', () => {
   const args = tirionRouteArgs({ checkout: '/tmp/pinned-app', revision: 'head', baseline: 'base', changedFiles: ['app.js'] });
   assert.deepEqual(args.filter((_, index) => args[index - 1] === '--allow-tool'), ['read_slice', 'grep', 'glob', 'list_dir']);
   assert.equal(args[args.indexOf('--mode') + 1], 'ask');
+  assert.ok(!args.includes('--config-set'));
+  const configured = tirionRouteArgs({ checkout: '/tmp/pinned-app', revision: 'head', baseline: null, changedFiles: [] }, 'crew-sol');
+  assert.deepEqual(configured.slice(0, 2), ['--config-set', 'crew-sol']);
   assert.equal(args[args.indexOf('--prompt-permission-mode') + 1], 'fail-on-ask');
   assert.match(args.at(-1)!, /app\.js/);
   const output = { routes: [], unresolved: ['dynamic route'] };
   assert.deepEqual(parseTirionRouteResult(JSON.stringify({ exit_classification: 'success', structured_output: output })), output);
   assert.throws(() => parseTirionRouteResult('{invalid'), /invalid result JSON/);
   assert.throws(() => parseTirionRouteResult(JSON.stringify({ exit_classification: 'incomplete', structured_output: output })), /successful structured/);
+});
+
+test('classifies CLI failures without exposing raw diagnostics', () => {
+  const output = (error: string) => ({ stdout: JSON.stringify({ error }) });
+  assert.match(describeTirionFailure(output('another account owns /tmp')), /owned by another account/);
+  assert.match(describeTirionFailure(output('Read-only file system')), /workspace state directory/);
+  assert.equal(describeTirionFailure(output('API key secret-value')), 'Tirion could not authenticate its configured provider');
+  assert.match(describeTirionFailure({ code: 'ENOENT' }), /not on PATH/);
+  assert.match(describeTirionFailure({ code: 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER', killed: true }), /output limit/);
+  assert.match(describeTirionFailure({ code: 143 }), /terminated/);
+  assert.match(describeTirionFailure({ stdout: 'not JSON' }), /verify the CLI provider/);
 });
 
 const first = { method: 'get', path: '/items/:id', source: 'src/items.js', fixture: '/items/42' };

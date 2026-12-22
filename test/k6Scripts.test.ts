@@ -18,10 +18,10 @@ test('renders deterministic k6 scripts and only invokes inspect', async t => {
   await writeFile(k6Binary, `#!${process.execPath}\nif (process.argv[2] !== 'inspect' || process.argv.length !== 4) process.exit(1);\nrequire('node:fs').appendFileSync('inspects', process.argv[2] + '\\n');\n`, { mode: 0o755 });
   const endpoints = parseInventory([
     { method: 'GET', path: '/items/:id', fixture: { path: '/items/42' } },
-    { method: 'HEAD', path: '/' },
+    { method: 'HEAD', path: '/', fixture: null },
     { method: 'GET', path: '/existing' },
-    { method: 'GET', path: '/missing/:id' },
-    { method: 'POST', path: '/write' },
+    { method: 'GET', path: '/missing/:id', fixture: null },
+    { method: 'POST', path: '/write', fixture: null },
     { method: 'GET', path: '/escape/:id', fixture: '/escape/..' },
     { method: 'GET', path: '/mismatch/:id', fixture: '/another/42' },
     { method: 'GET', path: '/redirect/:id', fixture: '//example.invalid' },

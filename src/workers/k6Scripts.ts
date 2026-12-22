@@ -34,7 +34,7 @@ const safeSegment = (segment: string) => literal.test(segment) && segment !== '.
 function requestPath(route: InventoryRoute): { path: string } | { reason: 'missing-fixture' | 'unsafe-fixture' } {
   const template = pathSegments(route.path);
   if (!template || !template.every(part => safeSegment(part) || parameter.test(part))) return { reason: 'unsafe-fixture' };
-  if (route.fixture === undefined) {
+  if (route.fixture === undefined || route.fixture === null) {
     return template.some(part => parameter.test(part)) ? { reason: 'missing-fixture' } : { path: route.path };
   }
   const fixture = route.fixture;

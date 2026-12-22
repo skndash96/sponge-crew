@@ -3,7 +3,7 @@ import { promisify } from 'node:util';
 import type { RunSpec, Workers } from '../pipeline/contracts.js';
 import { pause } from './timing.js';
 import { readRouteInventory } from './routeInventory.js';
-import type { RouteAnalyzer } from './tirionExplorer.js';
+import { analyzeWithTirion, type RouteAnalyzer } from './tirionExplorer.js';
 
 const exec = promisify(execFile);
 export async function appGit(appDir: string, ...args: string[]): Promise<string> {
@@ -14,7 +14,20 @@ export async function appGit(appDir: string, ...args: string[]): Promise<string>
 export function createExplorer(appDir: string, analyze?: RouteAnalyzer): Workers['explore'] {
   return async (ctx) => {
     await pause(ctx);
-    const exploration = await exploreApp(appDir, ctx.spec, analyze);
+    const configSet = process.env.CREW_EXPLORER_CONFIG_SET?.trim() || undefined;
+    const runAnalyzer: RouteAnalyzer = analyze ?? (async (input) => {
+      const started = performance.now();
+      let outcome = 'failed';
+      await ctx.log(`Tirion analysis started (${configSet ? 'configured model set' : 'default Ask model'})`);
+      try {
+        const result = await analyzeWithTirion(input, configSet);
+        outcome = 'succeeded';
+        return result;
+      } finally {
+        await ctx.log(`Tirion analysis ${outcome} in ${Math.round(performance.now() - started)} ms`);
+      }
+    });
+    const exploration = await exploreApp(appDir, ctx.spec, runAnalyzer);
     await ctx.artifact('app-diff', exploration);
     const label = exploration.previous === null ? 'first-run route inventory' : 'committed app diff';
     await ctx.log(`${label}: ${exploration.files.length} files, ${exploration.endpoints.length} endpoints`);
