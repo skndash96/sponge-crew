@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import type { Context, Exploration, Scripts } from '../pipeline/contracts.js';
 import { appGit } from './explorer.js';
-import { prepareK6Scripts } from './k6Scripts.js';
+import { k6ScriptFilename, prepareK6Scripts } from './k6Scripts.js';
 import { createGitHubScriptTransport, publishScripts, type ScriptPublisherTransport } from './scriptPublisher.js';
 import type { InventoryRoute } from './routeInventory.js';
 
@@ -31,8 +31,8 @@ export async function prepareAppScripts(ctx: Context, appDir: string, exploratio
     const pin = ctx.spec.appHead;
     const existing = await appGit(appDir, 'ls-tree', '-r', '-z', pin, '--', 'perf/k6/');
     for (const entry of existing.split('\0')) {
-      const match = /^(100644|100755) blob [0-9a-f]+\t(perf\/k6\/route-[0-9a-f]{64}\.js)$/.exec(entry);
-      if (!match) continue;
+      const match = /^(100644|100755) blob [0-9a-f]+\t(perf\/k6\/([^/]+))$/.exec(entry);
+      if (!match || !k6ScriptFilename.test(match[3])) continue;
       const path = match[2];
       await mkdir(join(stage, 'perf/k6'), { recursive: true });
       await writeFile(join(stage, path), await appGit(appDir, 'show', `${pin}:${path}`));

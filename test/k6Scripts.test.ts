@@ -4,15 +4,15 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'vitest';
-import { prepareK6Scripts } from '../src/workers/k6Scripts.js';
-import { parseInventory, routeId } from '../src/workers/routeInventory.js';
+import { k6ScriptName, prepareK6Scripts } from '../src/workers/k6Scripts.js';
+import { parseInventory } from '../src/workers/routeInventory.js';
 
 test('renders deterministic k6 scripts and only invokes inspect', async t => {
   const crewRoot = await mkdtemp(join(tmpdir(), 'crew-k6-test-'));
   t.onTestFinished(() => rm(crewRoot, { recursive: true, force: true }));
   const directory = join(crewRoot, 'perf/k6');
   await mkdir(directory, { recursive: true });
-  const handAuthored = join(directory, `${routeId('GET', '/existing')}.js`);
+  const handAuthored = join(directory, k6ScriptName(parseInventory([{ method: 'GET', path: '/existing' }])[0]));
   await writeFile(handAuthored, '// hand authored');
   const k6Binary = join(crewRoot, 'k6-test-double');
   await writeFile(k6Binary, `#!${process.execPath}\nif (process.argv[2] !== 'inspect' || process.argv.length !== 4) process.exit(1);\nrequire('node:fs').appendFileSync('inspects', process.argv[2] + '\\n');\n`, { mode: 0o755 });
@@ -28,12 +28,14 @@ test('renders deterministic k6 scripts and only invokes inspect', async t => {
   ]);
   const initial = await prepareK6Scripts({ crewRoot, endpoints, k6Binary });
   assert.equal(initial.scripts.length, 2);
+  assert.ok(initial.scripts.some(script => /^perf\/k6\/get-items-by-id--[a-f0-9]{16}\.js$/.test(script.path)));
   assert.ok(initial.scripts.every(script => script.status === 'created' && script.validation === 'passed'));
   assert.deepEqual(initial.skipped.map(row => row.reason).sort(), [
     'existing-file', 'missing-fixture', 'unsafe-fixture', 'unsafe-fixture', 'unsafe-fixture', 'unsafe-method',
   ]);
   const outputs = await Promise.all(initial.scripts.map(async ({ path }) => {
     const content = await readFile(join(crewRoot, path), 'utf8');
+    assert.ok(content.includes('/* global __ENV:readonly */'));
     execFileSync(process.execPath, ['--input-type=module', '--check'], { input: content });
     return content;
   }));
