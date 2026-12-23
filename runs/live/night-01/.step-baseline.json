@@ -1,0 +1,161 @@
+{
+  "step": "baseline",
+  "result": {
+    "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+    "route": {
+      "id": "route-a89faab1036ae637baa919461a9c6a3f4d5fa5db3ed22bc4232424b1f89bd0e2",
+      "method": "GET",
+      "path": "/api/products",
+      "source": "src/app.js"
+    },
+    "script": {
+      "endpointId": "route-a89faab1036ae637baa919461a9c6a3f4d5fa5db3ed22bc4232424b1f89bd0e2",
+      "path": "perf/k6/api-products--a89faa.js",
+      "status": "created",
+      "validation": "passed"
+    },
+    "seconds": 300,
+    "vus": 5,
+    "seed": "small",
+    "requests": 1378356,
+    "requestsPerSecond": 1148.629068,
+    "failureRate": 0,
+    "failedChecks": 0,
+    "latencyMs": {
+      "mean": 2.240954,
+      "p50": 1.987943,
+      "p95": 3.6144415,
+      "p99": 4.987929
+    },
+    "startedAt": "2026-12-22T12:38:45.000Z",
+    "finishedAt": "2026-12-22T12:58:56.000Z",
+    "profile": {
+      "cpuMs": 293665.65,
+      "rssBytes": 94380295,
+      "queries": 345489,
+      "databaseMs": 362763.45,
+      "statements": [
+        {
+          "fingerprint": "FROM products JOIN categories#20723b3e55f0",
+          "calls": 745220,
+          "totalMs": 784517.548,
+          "maxMs": 11.962419
+        }
+      ]
+    },
+    "samples": [
+      {
+        "requests": 343689,
+        "requestsPerSecond": 1145.629068,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 0.752954,
+          "p50": 0.667943,
+          "p95": 1.2144415000000002,
+          "p99": 1.675929
+        },
+        "startedAt": "2026-12-22T12:38:45.000Z",
+        "finishedAt": "2026-12-22T12:43:47.000Z",
+        "profile": {
+          "cpuMs": 292135.65,
+          "rssBytes": 91234567,
+          "queries": 343689,
+          "databaseMs": 360873.45,
+          "statements": [
+            {
+              "fingerprint": "FROM products JOIN categories#20723b3e55f0",
+              "calls": 741337,
+              "totalMs": 780430.207,
+              "maxMs": 11.962419
+            }
+          ]
+        }
+      },
+      {
+        "requests": 344289,
+        "requestsPerSecond": 1147.629068,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 1.248954,
+          "p50": 1.107943,
+          "p95": 2.0144415,
+          "p99": 2.779929
+        },
+        "startedAt": "2026-12-22T12:43:48.000Z",
+        "finishedAt": "2026-12-22T12:48:50.000Z",
+        "profile": {
+          "cpuMs": 292645.65,
+          "rssBytes": 92283143,
+          "queries": 344289,
+          "databaseMs": 361503.45,
+          "statements": [
+            {
+              "fingerprint": "FROM products JOIN categories#20723b3e55f0",
+              "calls": 742631,
+              "totalMs": 781792.654,
+              "maxMs": 11.962419
+            }
+          ]
+        }
+      },
+      {
+        "requests": 344889,
+        "requestsPerSecond": 1149.629068,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 1.744954,
+          "p50": 1.547943,
+          "p95": 2.8144415,
+          "p99": 3.883929
+        },
+        "startedAt": "2026-12-22T12:48:51.000Z",
+        "finishedAt": "2026-12-22T12:53:53.000Z",
+        "profile": {
+          "cpuMs": 293155.65,
+          "rssBytes": 93331719,
+          "queries": 344889,
+          "databaseMs": 362133.45,
+          "statements": [
+            {
+              "fingerprint": "FROM products JOIN categories#20723b3e55f0",
+              "calls": 743926,
+              "totalMs": 783155.101,
+              "maxMs": 11.962419
+            }
+          ]
+        }
+      },
+      {
+        "requests": 345489,
+        "requestsPerSecond": 1151.629068,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 2.240954,
+          "p50": 1.987943,
+          "p95": 3.6144415,
+          "p99": 4.987929
+        },
+        "startedAt": "2026-12-22T12:53:54.000Z",
+        "finishedAt": "2026-12-22T12:58:56.000Z",
+        "profile": {
+          "cpuMs": 293665.65,
+          "rssBytes": 94380295,
+          "queries": 345489,
+          "databaseMs": 362763.45,
+          "statements": [
+            {
+              "fingerprint": "FROM products JOIN categories#20723b3e55f0",
+              "calls": 745220,
+              "totalMs": 784517.548,
+              "maxMs": 11.962419
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

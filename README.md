@@ -6,7 +6,7 @@ Sponge Crew discovers API routes, measures database work under load, and tests a
 
 **[Run your first investigation →](#run-your-first-investigation)**
 
-## Preview a recorded run in 30 seconds
+## Replay the last run in 30 seconds
 
 From the repository root, with Node.js 22+ and npm:
 
@@ -14,7 +14,7 @@ From the repository root, with Node.js 22+ and npm:
 npm run replay
 ```
 
-No install, credentials, or database needed. Replay recalculates the results from [recorded measurements](scripts/recorded-run.json) without sending traffic.
+No install, credentials, or database needed. Replay prints the measurements saved by your most recent run in `runs/live/` without sending traffic or calling a model. Pass a run ID (`npm run replay <run-id>`) or set `CREW_RUN_ID` to replay a specific run.
 
 > **Example:** In [Sponge Store PR #6](https://github.com/skndash96/sponge-demo-app/pull/6), batching order lookups reduced SQL calls from 42 to 3 per request. Median segment p95 fell from 49.73 ms to 5.75 ms. This was a local test with two virtual users and four three-second segments per version, not a production estimate.
 

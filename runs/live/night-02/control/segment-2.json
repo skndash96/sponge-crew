@@ -1,0 +1,28 @@
+{
+  "requests": 650137,
+  "requestsPerSecond": 2167.1216876,
+  "failureRate": 0,
+  "failedChecks": 0,
+  "latencyMs": {
+    "mean": 0.754485,
+    "p50": 0.669301,
+    "p95": 1.2169105,
+    "p99": 1.679336
+  },
+  "startedAt": "2026-12-22T13:41:55.555Z",
+  "finishedAt": "2026-12-22T13:46:57.555Z",
+  "profile": {
+    "cpuMs": 552616.45,
+    "rssBytes": 92283143,
+    "queries": 650137,
+    "databaseMs": 682643.85,
+    "statements": [
+      {
+        "fingerprint": "FROM products JOIN categories#20723b3e55f0",
+        "calls": 1402346,
+        "totalMs": 1476295.585,
+        "maxMs": 11.962419
+      }
+    ]
+  }
+}

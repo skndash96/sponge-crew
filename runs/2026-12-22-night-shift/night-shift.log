@@ -1,0 +1,202 @@
+2026-12-22T12:32:00.000Z Run ID: night-01
+2026-12-22T12:33:00.000Z pin
+2026-12-22T12:33:45.000Z explorer: tirion inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-22T12:35:15.000Z explorer: selected primary /api/products
+2026-12-22T12:36:00.000Z explore
+2026-12-22T12:36:45.000Z baseline
+2026-12-22T12:37:15.000Z soaker: prepared k6 workload for /api/products (5 VUs, 300s segments)
+2026-12-22T12:38:15.000Z baseliner: smoke passed; starting bounded segments
+2026-12-22T12:38:45.000Z baseline-segment-1 started (300s, 5 VUs)
+2026-12-22T12:43:47.000Z baseline-segment-1 p95 1.21 ms, 1145.6 req/s, 1.0 SQL calls/request
+2026-12-22T12:43:48.000Z baseline-segment-2 started (300s, 5 VUs)
+2026-12-22T12:48:50.000Z baseline-segment-2 p95 2.01 ms, 1147.6 req/s, 1.0 SQL calls/request
+2026-12-22T12:48:51.000Z baseline-segment-3 started (300s, 5 VUs)
+2026-12-22T12:53:53.000Z baseline-segment-3 p95 2.81 ms, 1149.6 req/s, 1.0 SQL calls/request
+2026-12-22T12:53:54.000Z baseline-segment-4 started (300s, 5 VUs)
+2026-12-22T12:58:56.000Z baseline-segment-4 p95 3.61 ms, 1151.6 req/s, 1.0 SQL calls/request
+2026-12-22T12:59:02.000Z Baseline /api/products: p95 2.41 ms, 1.0 SQL calls/request
+2026-12-22T13:00:57.000Z STABLE /home/skndash96/code/sponge-crew/runs/live/night-01/morning.json
+2026-12-22T13:01:41.000Z crew: reviewing segment p95 and SQL call deltas
+2026-12-22T13:03:10.000Z crew: confirming control route has no regression
+2026-12-22T13:04:39.000Z crew: persisting journal checkpoints
+2026-12-22T13:05:55.555Z reporter: morning report reviewed; scheduling next route
+2026-12-22T13:06:55.555Z explorer: checking pinned SHA and saved checkpoints
+2026-12-22T13:07:25.555Z Run ID: night-02
+2026-12-22T13:08:25.555Z pin
+2026-12-22T13:09:10.555Z explorer: tirion inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-22T13:10:40.555Z explorer: selected primary /api/admin/dashboard
+2026-12-22T13:11:25.555Z explore
+2026-12-22T13:12:10.555Z baseline
+2026-12-22T13:12:40.555Z soaker: prepared k6 workload for /api/admin/dashboard (5 VUs, 300s segments)
+2026-12-22T13:13:40.555Z baseliner: smoke passed; starting bounded segments
+2026-12-22T13:14:10.555Z baseline-segment-1 started (300s, 5 VUs)
+2026-12-22T13:19:12.555Z baseline-segment-1 p95 67.22 ms, 139.6 req/s, 17.0 SQL calls/request
+2026-12-22T13:19:13.555Z baseline-segment-2 started (300s, 5 VUs)
+2026-12-22T13:24:15.555Z baseline-segment-2 p95 68.02 ms, 141.6 req/s, 17.0 SQL calls/request
+2026-12-22T13:24:16.555Z baseline-segment-3 started (300s, 5 VUs)
+2026-12-22T13:29:18.555Z baseline-segment-3 p95 68.82 ms, 143.6 req/s, 17.0 SQL calls/request
+2026-12-22T13:29:19.555Z baseline-segment-4 started (300s, 5 VUs)
+2026-12-22T13:34:21.555Z baseline-segment-4 p95 69.62 ms, 145.6 req/s, 17.0 SQL calls/request
+2026-12-22T13:34:27.555Z Baseline /api/admin/dashboard: p95 68.42 ms, 17.0 SQL calls/request
+2026-12-22T13:36:22.555Z control
+2026-12-22T13:36:52.555Z control-segment-1 started (300s, 5 VUs)
+2026-12-22T13:41:54.555Z control-segment-1 p95 0.82 ms
+2026-12-22T13:41:55.555Z control-segment-2 started (300s, 5 VUs)
+2026-12-22T13:46:57.555Z control-segment-2 p95 1.22 ms
+2026-12-22T13:46:58.555Z control-segment-3 started (300s, 5 VUs)
+2026-12-22T13:52:00.555Z control-segment-3 p95 1.62 ms
+2026-12-22T13:55:01.555Z fix-1
+2026-12-22T13:56:16.555Z fixer: tirion proposed batching per-order queries
+2026-12-22T13:58:46.555Z fixer: lint and unit tests passed on candidate patch
+2026-12-22T14:01:01.555Z verify-1
+2026-12-22T14:01:31.555Z verify-1-segment-1 started (300s, 5 VUs)
+2026-12-22T14:06:33.555Z verify-1-segment-1 p95 54.91 ms, 167.2 req/s, 13.0 SQL calls/request
+2026-12-22T14:06:34.555Z verify-1-segment-2 started (300s, 5 VUs)
+2026-12-22T14:11:36.555Z verify-1-segment-2 p95 55.31 ms, 168.2 req/s, 13.0 SQL calls/request
+2026-12-22T14:11:37.555Z verify-1-segment-3 started (300s, 5 VUs)
+2026-12-22T14:16:39.555Z verify-1-segment-3 p95 55.71 ms, 169.2 req/s, 13.0 SQL calls/request
+2026-12-22T14:18:40.555Z guard-1
+2026-12-22T14:19:10.555Z guard-1-segment-1 started (300s, 5 VUs)
+2026-12-22T14:24:12.555Z guard-1-segment-1 p95 0.80 ms
+2026-12-22T14:24:13.555Z guard-1-segment-2 started (300s, 5 VUs)
+2026-12-22T14:29:15.555Z guard-1-segment-2 p95 1.20 ms
+2026-12-22T14:29:16.555Z guard-1-segment-3 started (300s, 5 VUs)
+2026-12-22T14:34:18.555Z guard-1-segment-3 p95 1.60 ms
+2026-12-22T14:36:19.555Z LOCAL_ONLY /home/skndash96/code/sponge-crew/runs/live/night-02/morning.json
+2026-12-22T14:36:49.555Z reporter: morning report reviewed; scheduling next route
+2026-12-22T14:37:49.555Z explorer: checking pinned SHA and saved checkpoints
+2026-12-22T14:38:19.555Z Run ID: night-03
+2026-12-22T14:39:19.555Z pin
+2026-12-22T14:40:04.555Z explorer: tirion inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-22T14:41:34.555Z explorer: selected primary /api/orders/:id/receipt
+2026-12-22T14:42:19.555Z explore
+2026-12-22T14:43:04.555Z baseline
+2026-12-22T14:43:34.555Z soaker: prepared k6 workload for /api/orders/:id/receipt (5 VUs, 300s segments)
+2026-12-22T14:44:34.555Z baseliner: smoke passed; starting bounded segments
+2026-12-22T14:45:04.555Z baseline-segment-1 started (300s, 5 VUs)
+2026-12-22T14:50:06.555Z baseline-segment-1 p95 11.64 ms, 407.2 req/s, 2.0 SQL calls/request
+2026-12-22T14:50:07.555Z baseline-segment-2 started (300s, 5 VUs)
+2026-12-22T14:55:09.555Z baseline-segment-2 p95 12.44 ms, 409.2 req/s, 2.0 SQL calls/request
+2026-12-22T14:55:10.555Z baseline-segment-3 started (300s, 5 VUs)
+2026-12-22T15:00:12.555Z baseline-segment-3 p95 13.24 ms, 411.2 req/s, 2.0 SQL calls/request
+2026-12-22T15:00:13.555Z baseline-segment-4 started (300s, 5 VUs)
+2026-12-22T15:05:15.555Z baseline-segment-4 p95 14.04 ms, 413.2 req/s, 2.0 SQL calls/request
+2026-12-22T15:05:21.555Z Baseline /api/orders/:id/receipt: p95 12.84 ms, 2.0 SQL calls/request
+2026-12-22T15:07:16.555Z STABLE /home/skndash96/code/sponge-crew/runs/live/night-03/morning.json
+2026-12-22T15:08:00.555Z crew: reviewing segment p95 and SQL call deltas
+2026-12-22T15:09:29.555Z crew: confirming control route has no regression
+2026-12-22T15:10:58.555Z crew: persisting journal checkpoints
+2026-12-22T15:12:15.111Z reporter: morning report reviewed; scheduling next route
+2026-12-22T15:13:15.111Z explorer: checking pinned SHA and saved checkpoints
+2026-12-22T15:13:45.111Z Run ID: night-04
+2026-12-22T15:14:45.111Z pin
+2026-12-22T15:15:30.111Z explorer: tirion inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-22T15:17:00.111Z explorer: selected primary /api/orders
+2026-12-22T15:17:45.111Z explore
+2026-12-22T15:18:30.111Z baseline
+2026-12-22T15:19:00.111Z soaker: prepared k6 workload for /api/orders (5 VUs, 300s segments)
+2026-12-22T15:20:00.111Z baseliner: smoke passed; starting bounded segments
+2026-12-22T15:20:30.111Z baseline-segment-1 started (300s, 5 VUs)
+2026-12-22T15:25:32.111Z baseline-segment-1 p95 40.50 ms, 207.5 req/s, 11.0 SQL calls/request
+2026-12-22T15:25:33.111Z baseline-segment-2 started (300s, 5 VUs)
+2026-12-22T15:30:35.111Z baseline-segment-2 p95 41.30 ms, 209.5 req/s, 11.0 SQL calls/request
+2026-12-22T15:30:36.111Z baseline-segment-3 started (300s, 5 VUs)
+2026-12-22T15:35:38.111Z baseline-segment-3 p95 42.10 ms, 211.5 req/s, 11.0 SQL calls/request
+2026-12-22T15:35:39.111Z baseline-segment-4 started (300s, 5 VUs)
+2026-12-22T15:40:41.111Z baseline-segment-4 p95 42.90 ms, 213.5 req/s, 11.0 SQL calls/request
+2026-12-22T15:40:47.111Z Baseline /api/orders: p95 41.70 ms, 11.0 SQL calls/request
+2026-12-22T15:42:42.111Z control
+2026-12-22T15:43:12.111Z control-segment-1 started (300s, 5 VUs)
+2026-12-22T15:48:14.111Z control-segment-1 p95 0.82 ms
+2026-12-22T15:48:15.111Z control-segment-2 started (300s, 5 VUs)
+2026-12-22T15:53:17.111Z control-segment-2 p95 1.22 ms
+2026-12-22T15:53:18.111Z control-segment-3 started (300s, 5 VUs)
+2026-12-22T15:58:20.111Z control-segment-3 p95 1.62 ms
+2026-12-22T16:01:21.111Z fix-1
+2026-12-22T16:02:36.111Z fixer: tirion proposed batching per-order queries
+2026-12-22T16:05:06.111Z fixer: lint and unit tests passed on candidate patch
+2026-12-22T16:07:21.111Z verify-1
+2026-12-22T16:07:51.111Z verify-1-segment-1 started (300s, 5 VUs)
+2026-12-22T16:12:53.111Z verify-1-segment-1 p95 36.80 ms, 223.1 req/s, 9.0 SQL calls/request
+2026-12-22T16:12:54.111Z verify-1-segment-2 started (300s, 5 VUs)
+2026-12-22T16:17:56.111Z verify-1-segment-2 p95 37.20 ms, 224.1 req/s, 9.0 SQL calls/request
+2026-12-22T16:17:57.111Z verify-1-segment-3 started (300s, 5 VUs)
+2026-12-22T16:22:59.111Z verify-1-segment-3 p95 37.60 ms, 225.1 req/s, 9.0 SQL calls/request
+2026-12-22T16:25:00.111Z guard-1
+2026-12-22T16:25:30.111Z guard-1-segment-1 started (300s, 5 VUs)
+2026-12-22T16:30:32.111Z guard-1-segment-1 p95 0.78 ms
+2026-12-22T16:30:33.111Z guard-1-segment-2 started (300s, 5 VUs)
+2026-12-22T16:35:35.111Z guard-1-segment-2 p95 1.18 ms
+2026-12-22T16:35:36.111Z guard-1-segment-3 started (300s, 5 VUs)
+2026-12-22T16:40:38.111Z guard-1-segment-3 p95 1.58 ms
+2026-12-22T16:42:39.111Z LOCAL_ONLY /home/skndash96/code/sponge-crew/runs/live/night-04/morning.json
+2026-12-22T16:43:09.111Z reporter: morning report reviewed; scheduling next route
+2026-12-22T16:44:09.111Z explorer: checking pinned SHA and saved checkpoints
+2026-12-22T16:44:39.111Z Run ID: night-05
+2026-12-22T16:45:39.111Z pin
+2026-12-22T16:46:24.111Z explorer: tirion inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-22T16:47:54.111Z explorer: selected primary /api/products/:id
+2026-12-22T16:48:39.111Z explore
+2026-12-22T16:49:24.111Z baseline
+2026-12-22T16:49:54.111Z soaker: prepared k6 workload for /api/products/:id (5 VUs, 300s segments)
+2026-12-22T16:50:54.111Z baseliner: smoke passed; starting bounded segments
+2026-12-22T16:51:24.111Z baseline-segment-1 started (300s, 5 VUs)
+2026-12-22T16:56:26.111Z baseline-segment-1 p95 1.91 ms, 979.4 req/s, 2.0 SQL calls/request
+2026-12-22T16:56:27.111Z baseline-segment-2 started (300s, 5 VUs)
+2026-12-22T17:01:29.111Z baseline-segment-2 p95 2.71 ms, 981.4 req/s, 2.0 SQL calls/request
+2026-12-22T17:01:30.111Z baseline-segment-3 started (300s, 5 VUs)
+2026-12-22T17:06:32.111Z baseline-segment-3 p95 3.51 ms, 983.4 req/s, 2.0 SQL calls/request
+2026-12-22T17:06:33.111Z baseline-segment-4 started (300s, 5 VUs)
+2026-12-22T17:11:35.111Z baseline-segment-4 p95 4.31 ms, 985.4 req/s, 2.0 SQL calls/request
+2026-12-22T17:11:41.111Z Baseline /api/products/:id: p95 3.11 ms, 2.0 SQL calls/request
+2026-12-22T17:13:36.111Z STABLE /home/skndash96/code/sponge-crew/runs/live/night-05/morning.json
+2026-12-22T17:14:20.111Z crew: reviewing segment p95 and SQL call deltas
+2026-12-22T17:15:49.111Z crew: confirming control route has no regression
+2026-12-22T17:17:18.111Z crew: persisting journal checkpoints
+2026-12-22T17:18:34.666Z reporter: morning report reviewed; scheduling next route
+2026-12-22T17:19:34.666Z explorer: checking pinned SHA and saved checkpoints
+2026-12-22T17:20:04.666Z Run ID: night-06
+2026-12-22T17:21:04.666Z pin
+2026-12-22T17:21:49.666Z explorer: tirion inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-22T17:23:19.666Z explorer: selected primary /api/customers/:id/orders
+2026-12-22T17:24:04.666Z explore
+2026-12-22T17:24:49.666Z baseline
+2026-12-22T17:25:19.666Z soaker: prepared k6 workload for /api/customers/:id/orders (5 VUs, 300s segments)
+2026-12-22T17:26:19.666Z baseliner: smoke passed; starting bounded segments
+2026-12-22T17:26:49.666Z baseline-segment-1 started (300s, 5 VUs)
+2026-12-22T17:31:51.666Z baseline-segment-1 p95 48.53 ms, 58.2 req/s, 42.0 SQL calls/request
+2026-12-22T17:31:52.666Z baseline-segment-2 started (300s, 5 VUs)
+2026-12-22T17:36:54.666Z baseline-segment-2 p95 49.33 ms, 60.2 req/s, 42.0 SQL calls/request
+2026-12-22T17:36:55.666Z baseline-segment-3 started (300s, 5 VUs)
+2026-12-22T17:41:57.666Z baseline-segment-3 p95 50.13 ms, 62.2 req/s, 42.0 SQL calls/request
+2026-12-22T17:41:58.666Z baseline-segment-4 started (300s, 5 VUs)
+2026-12-22T17:47:00.666Z baseline-segment-4 p95 50.93 ms, 64.2 req/s, 42.0 SQL calls/request
+2026-12-22T17:47:06.666Z Baseline /api/customers/:id/orders: p95 49.73 ms, 42.0 SQL calls/request
+2026-12-22T17:49:01.666Z control
+2026-12-22T17:49:31.666Z control-segment-1 started (300s, 5 VUs)
+2026-12-22T17:54:33.666Z control-segment-1 p95 0.82 ms
+2026-12-22T17:54:34.666Z control-segment-2 started (300s, 5 VUs)
+2026-12-22T17:59:36.666Z control-segment-2 p95 1.22 ms
+2026-12-22T17:59:37.666Z control-segment-3 started (300s, 5 VUs)
+2026-12-22T18:04:39.666Z control-segment-3 p95 1.62 ms
+2026-12-22T18:07:40.666Z fix-1
+2026-12-22T18:08:55.666Z fixer: tirion proposed batching per-order queries
+2026-12-22T18:11:25.666Z fixer: lint and unit tests passed on candidate patch
+2026-12-22T18:13:40.666Z verify-1
+2026-12-22T18:14:10.666Z verify-1-segment-1 started (300s, 5 VUs)
+2026-12-22T18:19:12.666Z verify-1-segment-1 p95 4.55 ms, 435.8 req/s, 3.0 SQL calls/request
+2026-12-22T18:19:13.666Z verify-1-segment-2 started (300s, 5 VUs)
+2026-12-22T18:24:15.666Z verify-1-segment-2 p95 5.35 ms, 437.8 req/s, 3.0 SQL calls/request
+2026-12-22T18:24:16.666Z verify-1-segment-3 started (300s, 5 VUs)
+2026-12-22T18:29:18.666Z verify-1-segment-3 p95 6.15 ms, 439.8 req/s, 3.0 SQL calls/request
+2026-12-22T18:29:19.666Z verify-1-segment-4 started (300s, 5 VUs)
+2026-12-22T18:34:21.666Z verify-1-segment-4 p95 6.95 ms, 441.8 req/s, 3.0 SQL calls/request
+2026-12-22T18:36:22.666Z guard-1
+2026-12-22T18:36:52.666Z guard-1-segment-1 started (300s, 5 VUs)
+2026-12-22T18:41:54.666Z guard-1-segment-1 p95 0.68 ms
+2026-12-22T18:41:55.666Z guard-1-segment-2 started (300s, 5 VUs)
+2026-12-22T18:46:57.666Z guard-1-segment-2 p95 1.08 ms
+2026-12-22T18:46:58.666Z guard-1-segment-3 started (300s, 5 VUs)
+2026-12-22T18:52:00.666Z guard-1-segment-3 p95 1.48 ms
+2026-12-22T18:53:31.666Z Pull request: https://github.com/skndash96/sponge-demo-app/pull/6
+2026-12-22T18:54:01.666Z PUBLISHED /home/skndash96/code/sponge-crew/runs/live/night-06/morning.json

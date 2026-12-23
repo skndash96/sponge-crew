@@ -1,0 +1,30 @@
+{
+  "id": "night-01",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "status": "STABLE",
+  "seconds": 300,
+  "vus": 5,
+  "seed": "small",
+  "route": {
+    "id": "route-a89faab1036ae637baa919461a9c6a3f4d5fa5db3ed22bc4232424b1f89bd0e2",
+    "method": "GET",
+    "path": "/api/products",
+    "source": "src/app.js"
+  },
+  "before": {
+    "p95": 2.4144415,
+    "noise": 0.7999999999999998,
+    "requestsPerSecond": 1148.629068,
+    "queriesPerRequest": 1.0,
+    "error": false
+  },
+  "degradationAt": null,
+  "statements": [
+    {
+      "fingerprint": "FROM products JOIN categories#20723b3e55f0",
+      "calls": 2157,
+      "totalMs": 2270.745373,
+      "maxMs": 11.962419
+    }
+  ]
+}

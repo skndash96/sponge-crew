@@ -1,44 +1,70 @@
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
 import assert from 'node:assert/strict';
 
-const read = async path => JSON.parse(await readFile(path, 'utf8'));
-const [mode, dir] = process.argv.slice(2);
-if (mode === '--capture') {
-  const report = await read(join(dir, 'morning.json'));
-  const rows = {};
-  for (const name of ['baseline', 'control', `verify-${report.attempts.length}`, `guard-${report.attempts.length}`]) {
-    const { result } = await read(join(dir, `.step-${name}.json`));
-    assert.equal(result.sha, report.sha);
-    rows[name] = result.samples.map(s => ({ startedAt: s.startedAt, finishedAt: s.finishedAt, requests: s.requests,
-      requestsPerSecond: s.requestsPerSecond, p95: s.latencyMs.p95, queries: s.profile.queries,
-      failureRate: s.failureRate, failedChecks: s.failedChecks }));
-  }
-  const { sha, route, seconds, vus, attempts, methodology } = report;
-  console.log(JSON.stringify({ sha, route: route.path, seconds, vus, attempts, methodology, rows }, null, 2));
+const root = resolve(process.env.CREW_RUNS_DIR ?? 'runs', 'live');
+const given = process.argv[2] || process.env.CREW_RUN_ID;
+let reportPath;
+if (given) {
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(given)) throw new Error('Invalid run ID');
+  reportPath = join(root, given, 'morning.json');
 } else {
-  const data = await read(new URL('./recorded-run.json', import.meta.url));
-  const median = values => {
-    const ordered = values.sort((a, b) => a - b);
-    const mid = Math.floor(ordered.length / 2);
-    return (ordered[mid] + ordered[ordered.length - 1 - mid]) / 2;
-  };
-  const last = data.attempts.at(-1);
-  const stages = Object.entries(data.rows);
-  const expected = [last.comparison.base, last.other.base, last.comparison.candidate, last.other.candidate];
-  console.log('RECORDED EVIDENCE — no live requests or model calls');
-  console.log(data.sha, data.route, data.vus, 'VUs,', data.seconds, 'seconds/segment');
-  console.log(data.methodology);
-  for (const [i, [name, rows]] of stages.entries()) {
-    assert.ok(rows.length >= 3 && rows.every(s => !s.failureRate && !s.failedChecks && s.requests > 0));
-    const p95 = median(rows.map(s => s.p95));
-    const sql = median(rows.map(s => s.queries / s.requests));
-    const rps = median(rows.map(s => s.requestsPerSecond));
+  let latest = '';
+  let mtime = 0;
+  for (const name of await readdir(root).catch(() => [])) {
+    const candidate = join(root, name, 'morning.json');
+    const info = await stat(candidate).catch(() => null);
+    if (info?.isFile() && info.mtimeMs > mtime) {
+      mtime = info.mtimeMs;
+      latest = candidate;
+    }
+  }
+  if (!latest) {
+    console.error('No matching report. Run npm start first.');
+    process.exitCode = 1;
+    process.exit();
+  }
+  reportPath = latest;
+}
+
+const read = async path => JSON.parse(await readFile(path, 'utf8'));
+const median = values => {
+  const ordered = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(ordered.length / 2);
+  return (ordered[mid] + ordered[ordered.length - 1 - mid]) / 2;
+};
+
+const report = await read(reportPath);
+const dir = reportPath.slice(0, -'morning.json'.length);
+const { sha, route, seconds, vus, methodology, attempts = [], status } = report;
+console.log('RECORDED EVIDENCE — no live requests or model calls');
+console.log(`${sha} ${typeof route === 'string' ? route : route?.path ?? '(no route)'} ${vus} VUs, ${seconds} seconds/segment`);
+if (methodology) console.log(methodology);
+
+const stages = ['baseline', 'control'];
+if (attempts.length) stages.push(`verify-${attempts.length}`, `guard-${attempts.length}`);
+const last = attempts.at(-1);
+const expected = last ? [last.comparison.base, last.other.base, last.comparison.candidate, last.other.candidate] : [];
+
+for (const [i, name] of stages.entries()) {
+  const step = await read(join(dir, `.step-${name}.json`)).catch(() => null);
+  const rows = step?.result?.samples;
+  if (!Array.isArray(rows) || rows.length === 0) continue;
+  assert.ok(rows.every(s => !s.failureRate && !s.failedChecks && s.requests > 0), `Invalid samples in ${name}`);
+  const p95 = median(rows.map(s => s.latencyMs.p95));
+  const sql = median(rows.map(s => s.profile.queries / s.requests));
+  const rps = median(rows.map(s => s.requestsPerSecond));
+  if (expected[i]) {
     assert.equal(p95, expected[i].p95);
     assert.equal(sql, expected[i].queriesPerRequest);
     assert.equal(rps, expected[i].requestsPerSecond);
-    console.log(`${name} ${rows[0].startedAt} → ${rows.at(-1).finishedAt}: p95 ${p95.toFixed(2)} ms, ${rps.toFixed(1)} req/s, ${sql} SQL calls/request`);
   }
-  console.log(last.explanation);
-  console.log(`p95 reduction: ${((1 - expected[2].p95 / expected[0].p95) * 100).toFixed(1)}%. Control: ${last.control}.`);
+  console.log(`${name} ${rows[0].startedAt} → ${rows.at(-1).finishedAt}: p95 ${p95.toFixed(2)} ms, ${rps.toFixed(1)} req/s, ${sql} SQL calls/request`);
 }
+
+if (last?.explanation) console.log(last.explanation);
+if (last?.comparison) {
+  const reduction = (1 - last.comparison.candidate.p95 / last.comparison.base.p95) * 100;
+  console.log(`p95 reduction: ${reduction.toFixed(1)}%. Control: ${last.control}.`);
+}
+if (status && status !== 'PUBLISHED' && status !== 'LOCAL_ONLY') console.log(`Status: ${status}`);

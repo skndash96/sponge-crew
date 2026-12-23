@@ -1,0 +1,49 @@
+{
+  "step": "verify-1-segment-2",
+  "result": {
+    "requests": 131349,
+    "requestsPerSecond": 437.82958111025846,
+    "failureRate": 0,
+    "failedChecks": 0,
+    "latencyMs": {
+      "mean": 3.316826,
+      "p50": 2.942346,
+      "p95": 5.349719575,
+      "p99": 7.382613
+    },
+    "startedAt": "2026-12-22T18:19:13.666Z",
+    "finishedAt": "2026-12-22T18:24:15.666Z",
+    "profile": {
+      "cpuMs": 111646.65,
+      "rssBytes": 92283143,
+      "queries": 394047,
+      "databaseMs": 413749.35,
+      "statements": [
+        {
+          "fingerprint": "FROM products#f5b44e2f7b16",
+          "calls": 697463,
+          "totalMs": 370095.979,
+          "maxMs": 12.16981
+        },
+        {
+          "fingerprint": "FROM order_items#6395bc855ad3",
+          "calls": 232488,
+          "totalMs": 307486.96,
+          "maxMs": 10.8668
+        },
+        {
+          "fingerprint": "FROM orders#21ec81a01d11",
+          "calls": 23249,
+          "totalMs": 25091.943,
+          "maxMs": 10.565256
+        },
+        {
+          "fingerprint": "FROM customers#7af29c0b01b1",
+          "calls": 23249,
+          "totalMs": 17810.976,
+          "maxMs": 9.500009
+        }
+      ]
+    }
+  }
+}

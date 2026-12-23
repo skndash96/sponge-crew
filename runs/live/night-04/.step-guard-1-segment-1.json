@@ -1,0 +1,31 @@
+{
+  "step": "guard-1-segment-1",
+  "result": {
+    "requests": 656790,
+    "requestsPerSecond": 2189.3,
+    "failureRate": 0,
+    "failedChecks": 0,
+    "latencyMs": {
+      "mean": 0.484344,
+      "p50": 0.42966,
+      "p95": 0.7812,
+      "p99": 1.078056
+    },
+    "startedAt": "2026-12-22T16:25:30.111Z",
+    "finishedAt": "2026-12-22T16:30:32.111Z",
+    "profile": {
+      "cpuMs": 558271.5,
+      "rssBytes": 91234567,
+      "queries": 656790,
+      "databaseMs": 689629.5,
+      "statements": [
+        {
+          "fingerprint": "FROM products JOIN categories#20723b3e55f0",
+          "calls": 1416696,
+          "totalMs": 1491402.854,
+          "maxMs": 11.962419
+        }
+      ]
+    }
+  }
+}

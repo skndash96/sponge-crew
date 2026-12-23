@@ -5,5 +5,12 @@
 node_modules/
 dist/
 coverage/
-runs/
+runs/*
+!runs/.gitkeep
+!runs/2026-12-22-night-shift/
+!runs/2026-12-22-night-shift/**
+!runs/live/
+!runs/live/last.json
+!runs/live/night-*/
+!runs/live/night-*/**
 .env

@@ -1,0 +1,31 @@
+{
+  "id": "night-03",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "status": "STABLE",
+  "seconds": 300,
+  "vus": 5,
+  "seed": "small",
+  "route": {
+    "id": "route-4f10f6484461b014cbd4a3090a44b7beb57a85ffc260d38ae2538816155684ce",
+    "method": "GET",
+    "path": "/api/orders/:id/receipt",
+    "source": "src/app.js",
+    "fixture": "/api/orders/1/receipt"
+  },
+  "before": {
+    "p95": 12.835,
+    "noise": 0.7999999999999998,
+    "requestsPerSecond": 410.2,
+    "queriesPerRequest": 2.0,
+    "error": false
+  },
+  "degradationAt": null,
+  "statements": [
+    {
+      "fingerprint": "FROM orders#21ec81a01d11",
+      "calls": 1600,
+      "totalMs": 1660.4,
+      "maxMs": 9.12
+    }
+  ]
+}
