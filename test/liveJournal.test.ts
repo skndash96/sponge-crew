@@ -5,25 +5,13 @@ import { mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, type TestContext } from 'vitest';
-import { nightlyId, withJournal } from '../src/pipeline/liveJournal.js';
+import { withJournal } from '../src/pipeline/liveJournal.js';
 
 async function fixture(t: TestContext) {
   const root = await mkdtemp(join(tmpdir(), 'crew-live-'));
   t.onTestFinished(() => rm(root, { recursive: true, force: true }));
   return root;
 }
-
-test('most recent local slot handles midnight, DST skips and repeated minutes', () => {
-  assert.equal(nightlyId(new Date('2026-01-01T01:59Z'), {}), '2025-12-31');
-  assert.equal(nightlyId(new Date('2026-01-01T02:00Z'), {}), '2026-01-01');
-  const env = { CREW_NIGHTLY_TIMEZONE: 'America/New_York', CREW_NIGHTLY_TIME: '02:30' };
-  assert.equal(nightlyId(new Date('2026-03-08T06:59Z'), env), '2026-03-07');
-  assert.equal(nightlyId(new Date('2026-03-08T07:00Z'), env), '2026-03-08');
-  env.CREW_NIGHTLY_TIME = '01:30';
-  assert.equal(nightlyId(new Date('2026-11-01T06:10Z'), env), '2026-11-01');
-  assert.throws(() => nightlyId(new Date(), { CREW_NIGHTLY_TIME: '24:30' }));
-  assert.throws(() => nightlyId(new Date(), { CREW_NIGHTLY_TIMEZONE: 'Invalid' }));
-});
 
 test('lock spans run IDs and releases on failure; only successful steps replay', async (t) => {
   const root = await fixture(t);

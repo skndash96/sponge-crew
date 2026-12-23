@@ -91,11 +91,10 @@ async function remote(t: TestContext) {
   vi.stubGlobal('fetch', api);
   const local = await publishCombined(input, {});
   assert.equal(local.status, 'local');
-  const { intent, approval } = local;
-  assert.equal(approval, `${intent.key}:${intent.commit}`);
+  const { intent } = local;
   assert.match(intent.branch, /^sponge\/fix\/[a-f0-9]{64}$/);
   assert.ok(Object.isFrozen(intent.paths));
-  const env = { CREW_PUBLISH: 'true', CREW_FIX_APPROVAL: approval, CREW_GITHUB_TOKEN: 'fake' };
+  const env = { CREW_GITHUB_TOKEN: 'fake' };
   const pull = { html_url: 'https://example.test/pull/1', state: 'open', merged_at: null,
     body: `Review app fixes and performance evidence.\n\n<!-- fix-publication:${intent.key} -->`, base: { ref: 'main' },
     head: { ref: intent.branch, sha: intent.commit, repo: { full_name: 'skndash96/sponge-demo-app' } } };
@@ -112,12 +111,10 @@ async function remote(t: TestContext) {
   return { input, env, api, state, intent, pull, publish: () => publishCombined(input, env) };
 }
 
-test('exact opt-in only; reconciles lost responses and replay of a single combined draft', async t => {
+test('automatically creates one combined draft with credentials and reconciles lost responses and retries', async t => {
   const { input, env, api, intent, state, pull, publish } = await remote(t);
   assert.equal((await publishCombined(input, { ...env, CREW_PUBLISH: 'false' })).status, 'local');
-  assert.equal((await publishCombined(input, { ...env, CREW_FIX_APPROVAL: '', CREW_SCRIPT_APPROVAL: env.CREW_FIX_APPROVAL })).status, 'approval-required');
-  assert.equal((await publishCombined({ ...input, files: { ...input.files, 'src/app.js': 'different' } }, env)).status, 'approval-required');
-  await assert.rejects(publishCombined(input, { ...env, CREW_GITHUB_TOKEN: '' }), /CREW_GITHUB_TOKEN/);
+  await assert.rejects(publishCombined(input, { CREW_PUBLISH: 'true' }), /CREW_GITHUB_TOKEN/);
   assert.equal(api.mock.calls.length, 0);
   push.mockImplementation((_, cwd) => {
     assert.equal(git(cwd, 'rev-parse', 'HEAD'), input.sha);

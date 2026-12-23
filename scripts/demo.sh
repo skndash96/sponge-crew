@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 app=${CREW_APP_DIR:-../sponge-demo-app}
 # Never grant a live demo permission to write to GitHub, even if exported globally.
-unset CREW_GITHUB_TOKEN CREW_SCRIPT_APPROVAL CREW_FIX_APPROVAL SONAR_TOKEN
+unset CREW_GITHUB_TOKEN SONAR_TOKEN
 export CREW_PUBLISH=false
 if command -v pg_config >/dev/null; then
   export PATH="$PATH:$(pg_config --bindir)"
@@ -29,15 +29,22 @@ case ${1:-help} in
       echo 'Local tools ready. Live mode also needs a configured Tirion provider.'
     fi
     exit "$missing" ;;
-  live)
-    bash scripts/demo.sh doctor
-    exec node --import tsx scripts/live.ts --run-now ;;
   crash)
     bash scripts/demo.sh doctor
     exec node --import tsx scripts/recover-live.ts ;;
   report)
-    : "${CREW_RUN_ID:?Set CREW_RUN_ID to the run ID printed at startup}"
-    [[ $CREW_RUN_ID =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] || exit 1
-    cat "${CREW_RUNS_DIR:-runs}/live/$CREW_RUN_ID/morning.json" ;;
-  *) echo 'Usage: bash scripts/demo.sh setup|doctor|live|crash|report'; exit 1 ;;
+    root=${CREW_RUNS_DIR:-runs}/live
+    id=${2:-${CREW_RUN_ID:-}}
+    report=''
+    if [[ -n $id ]]; then
+      [[ $id =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] || { echo 'Invalid run ID' >&2; exit 1; }
+      report="$root/$id/morning.json"
+    else
+      for file in "$root"/*/morning.json; do
+        if [[ -f $file && $file -nt $report ]]; then report=$file; fi
+      done
+    fi
+    [[ -f $report ]] || { echo 'No matching report. Run npm start first.' >&2; exit 1; }
+    cat "$report" ;;
+  *) echo 'Usage: bash scripts/demo.sh setup|doctor|crash|report'; exit 1 ;;
 esac

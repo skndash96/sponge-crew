@@ -9,7 +9,6 @@ import { repair } from '../workers/liveFixer.js';
 import { publishCombined } from '../workers/combinedPublisher.js';
 import { writeAtomic } from './ledger.js';
 import { withJournal } from './liveJournal.js';
-import { planNightly } from './schedule.js';
 
 function limit(value: string | undefined, fallback: number, max: number) {
   const number = Number(value ?? fallback);
@@ -30,11 +29,9 @@ async function discover(repo: string, sha: string, env: NodeJS.ProcessEnv) {
   return parseInventory(step.result.inventory);
 }
 
-export async function liveRun(env: NodeJS.ProcessEnv, id: string, signal: AbortSignal, nightly = false) {
+export async function liveRun(env: NodeJS.ProcessEnv, id: string, signal: AbortSignal, ifChanged = false) {
   const root = resolve(env.CREW_RUNS_DIR ?? 'runs', 'live');
   return withJournal(root, id, async (checkpoint, dir) => {
-    const schedule = nightly ? await planNightly(root, id) : undefined;
-    if (schedule && !schedule.due) return { id, status: 'NOT_DUE' };
     const step: Step = (name, action) => checkpoint(name, async () => {
       signal.throwIfAborted();
       console.log(new Date().toISOString(), name);
@@ -43,7 +40,7 @@ export async function liveRun(env: NodeJS.ProcessEnv, id: string, signal: AbortS
     const spec = await step('pin', async () => {
       const repo = resolve(env.CREW_APP_DIR ?? '../sponge-demo-app');
       const sha = (await appGit(repo, 'rev-parse', 'HEAD^{commit}')).trim();
-      const last = nightly ? await readFile(join(root, 'last.json'), 'utf8').catch(error => {
+      const last = ifChanged ? await readFile(join(root, 'last.json'), 'utf8').catch(error => {
         if (error.code !== 'ENOENT') throw error;
         return '{}';
       }) : '{}';
@@ -55,8 +52,7 @@ export async function liveRun(env: NodeJS.ProcessEnv, id: string, signal: AbortS
     const finish = async (status: string, details: object) => {
       const report = { id, sha, status, seconds, vus, ...details };
       await writeAtomic(join(dir, 'morning.json'), report);
-      if (nightly && ['PUBLISHED', 'STABLE'].includes(status)) await writeAtomic(join(root, 'last.json'), { sha });
-      if (schedule && status !== 'AWAITING_APPROVAL') await schedule.complete();
+      if (ifChanged && ['PUBLISHED', 'STABLE', 'LOCAL_ONLY'].includes(status)) await writeAtomic(join(root, 'last.json'), { sha });
       console.log(status, join(dir, 'morning.json'));
       return report;
     };
@@ -96,7 +92,8 @@ export async function liveRun(env: NodeJS.ProcessEnv, id: string, signal: AbortS
       if (workload !== await readFile(join(dir, `verify-${i}/workload.js`), 'utf8')) throw new Error('Workload changed during verification');
       const files = { ...fix.files, [baseline.script.path]: workload, 'perf/reports/summary.json': JSON.stringify(summary, null, 2) + '\n' };
       const delivery = await publishCombined({ repo, sha, files }, env);
-      return finish(delivery.status === 'published' ? 'PUBLISHED' : 'AWAITING_APPROVAL', { ...summary, delivery });
+      if (delivery.status === 'published') console.log('Pull request:', delivery.pr.url);
+      return finish(delivery.status === 'published' ? 'PUBLISHED' : 'LOCAL_ONLY', { ...summary, delivery });
     }
     return finish('NEEDS_HUMAN', { ...evidence, attempts });
   });

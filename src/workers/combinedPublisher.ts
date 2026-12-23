@@ -65,13 +65,13 @@ async function checkedWrite(worktree: string, path: string, text: string) {
   }
 }
 
-/** Prepare offline. Only exact approval enables even remote reads. */
+/** Reconcile one draft for the verified bundle. Local demos never contact GitHub. */
 export async function publishCombined(input: { repo: string; sha: string; files: Record<string, string> }, env: NodeJS.ProcessEnv) {
   const sourceRepo = resolve(input.repo);
   const baseCommit = input.sha;
   const baseBranch = env.CREW_APP_BASE_BRANCH ?? 'main';
-  const enabled = env.CREW_PUBLISH === 'true';
-  const approved = env.CREW_FIX_APPROVAL;
+  const token = env.CREW_GITHUB_TOKEN;
+  const enabled = env.CREW_PUBLISH === undefined ? Boolean(token) : env.CREW_PUBLISH === 'true';
   if (!sha.test(baseCommit) || !/^[A-Za-z0-9_][A-Za-z0-9_./-]*$/.test(baseBranch)) {
     throw new Error('Expected full pinned commit and base branch');
   }
@@ -99,13 +99,11 @@ export async function publishCombined(input: { repo: string; sha: string; files:
     const commit = await git(worktree, ['commit-tree', tree, '-p', baseCommit, '-m', `${title}\n\nFix-Publication: ${key}`]);
     if (!sha.test(commit)) throw new Error('Invalid publication commit');
     const intent = Object.freeze({ target, key, branch: `sponge/fix/${key}`, baseCommit, baseBranch, commit, paths });
-    const approval = `${key}:${commit}`;
-    if (!enabled || approved !== approval) return { intent, approval, status: enabled ? 'approval-required' : 'local' } as const;
-    const token = env.CREW_GITHUB_TOKEN;
+    if (!enabled) return { intent, status: 'local' } as const;
     if (!token) throw new Error('CREW_GITHUB_TOKEN is required for publish mode');
     if (!/^[A-Za-z0-9_]+$/.test(token)) throw new Error('Invalid GitHub transport configuration');
     const pr = await publishDraft(intent, worktree, token);
-    return { status: 'published', intent, pr, approval } as const;
+    return { status: 'published', intent, pr } as const;
   } finally {
     await rm(scratch, { recursive: true, force: true });
   }

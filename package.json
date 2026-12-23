@@ -5,7 +5,6 @@
   "scripts": {
     "start": "node --import tsx scripts/live.ts",
     "benchmark": "tsx scripts/benchmark.ts",
-    "demo": "bash scripts/demo.sh live",
     "setup": "bash scripts/demo.sh setup",
     "doctor": "bash scripts/demo.sh doctor",
     "replay": "node scripts/replay.mjs",

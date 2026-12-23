@@ -2,28 +2,6 @@ import { lstat, mkdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { withWriter, writeAtomic } from './ledger.js';
 
-// Use the local calendar, not 24-hour intervals. A skipped wall time becomes
-// due at the first later minute; a repeated wall time has only one run ID.
-export function nightlyId(now: Date, env: NodeJS.ProcessEnv): string {
-  const time = env.CREW_NIGHTLY_TIME ?? '02:00';
-  if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new Error('Expected CREW_NIGHTLY_TIME as HH:mm');
-  const formatter = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: env.CREW_NIGHTLY_TIMEZONE ?? 'UTC', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  });
-  function local(at: number) {
-    const parts = Object.fromEntries(formatter.formatToParts(at).map(({ type, value }) => [type, value]));
-    return { date: `${parts.year}-${parts.month}-${parts.day}`, time: `${parts.hour}:${parts.minute}` };
-  }
-  const today = local(now.getTime());
-  if (today.time >= time) return today.date;
-  // Before the scheduled time, check if clocks went back after today's slot.
-  for (let at = now.getTime() - 60_000; ; at -= 60_000) {
-    const prior = local(at);
-    if (prior.date !== today.date || prior.time >= time) return prior.date;
-  }
-}
-
 async function existing(path: string) {
   try { return await lstat(path); }
   catch (error) {
