@@ -4,13 +4,15 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
-import type { Endpoint } from '../pipeline/contracts.js';
 import { analyzeWithTirion, type RouteAnalyzer } from './tirionExplorer.js';
 
 const exec = promisify(execFile);
 const commandOptions = { encoding: 'utf8', timeout: 60_000, maxBuffer: 8 * 1024 * 1024 } as const;
 
-export interface InventoryRoute extends Endpoint {
+export interface InventoryRoute {
+  id: string;
+  method: string;
+  path: string;
   /** Repository-relative exact declaring file, if known. */
   source?: string;
   /** Untrusted protocol value; script generation validates what it can use. */

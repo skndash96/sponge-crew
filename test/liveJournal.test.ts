@@ -47,13 +47,21 @@ test('SIGKILL leaves a replayable checkpoint and releases the process lock', asy
     import { withJournal } from './src/pipeline/liveJournal.ts';
     await withJournal(process.argv[1], 'a', async (step) => {
       await step('done', async () => ({ n: 42 }));
-      await step('next', async () => process.kill(process.pid, 'SIGKILL'));
+      await step('baseline', async () => {
+        await step('baseline-segment-1', async () => ({ p95: 101 }));
+        await step('baseline-segment-2', async () => process.kill(process.pid, 'SIGKILL'));
+      });
     });
   `, root], { stdio: 'inherit' });
   assert.deepEqual(await once(child, 'close'), [null, 'SIGKILL']);
   await withJournal(root, 'a', async (step) => {
     assert.deepEqual(await step('done', async () => assert.fail()), { n: 42 });
-    assert.equal(await step('next', async () => 'resumed'), 'resumed');
+    const samples = await step('baseline', async () => [
+      await step('baseline-segment-1', async () => assert.fail('completed segment reran')),
+      await step('baseline-segment-2', async () => ({ p95: 115 })),
+    ]);
+    assert.deepEqual(samples, [{ p95: 101 }, { p95: 115 }]);
+    assert.deepEqual(await step('baseline', async () => assert.fail('completed baseline reran')), samples);
   });
 });
 
