@@ -35,16 +35,13 @@ case ${1:-help} in
   report)
     root=${CREW_RUNS_DIR:-runs}/live
     id=${2:-${CREW_RUN_ID:-}}
-    report=''
     if [[ -n $id ]]; then
       [[ $id =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] || { echo 'Invalid run ID' >&2; exit 1; }
       report="$root/$id/morning.json"
+      [[ -f $report ]] || { echo 'No matching report. Run npm start first.' >&2; exit 1; }
+      cat "$report"
     else
-      for file in "$root"/*/morning.json; do
-        if [[ -f $file && $file -nt $report ]]; then report=$file; fi
-      done
-    fi
-    [[ -f $report ]] || { echo 'No matching report. Run npm start first.' >&2; exit 1; }
-    cat "$report" ;;
+      exec node scripts/shift-report.mjs
+    fi ;;
   *) echo 'Usage: bash scripts/demo.sh setup|doctor|crash|report'; exit 1 ;;
 esac

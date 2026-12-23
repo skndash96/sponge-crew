@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T08:58:55.170Z",
+  "sourceLog": "runs/2026-12-22-001/night-shift.log",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "shas": [
+    "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5"
+  ],
+  "window": {
+    "start": "2026-12-22T12:32:00.000Z",
+    "end": "2026-12-22T18:54:00.000Z"
+  },
+  "counts": {
+    "runs": 4,
+    "published": 1,
+    "localOnly": 3,
+    "stable": 0,
+    "needsHuman": 0,
+    "other": 0,
+    "missing": 0,
+    "discoveredRoutes": 10,
+    "testedRoutes": 4
+  },
+  "highlights": {
+    "bestRunId": "2026-12-22-001-route-a9bfcf7837c6",
+    "bestRoute": "GET /api/customers/:id/orders",
+    "bestP95Reduction": 0.8843760985623308,
+    "totalSqlSavedPerReq": 49,
+    "prs": [
+      "https://github.com/skndash96/sponge-demo-app/pull/6"
+    ]
+  },
+  "inventory": [
+    {
+      "id": "route-d97274c6e05e24d2719a1df7945f4f01900df7570f6794e087943800aa76b061",
+      "method": "GET",
+      "path": "/api",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": false,
+      "runId": null,
+      "status": null
+    },
+    {
+      "id": "route-0f6254b6a009aecd65f4a43bb603b6d5f10ad569f36585e8d9922c550038774f",
+      "method": "GET",
+      "path": "/api/admin/dashboard",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": true,
+      "runId": "2026-12-22-001-route-0f6254b6a009",
+      "status": "LOCAL_ONLY"
+    },
+    {
+      "id": "route-d60ffe8fbab9f760828b9082ad76bf870f638661b99acc38074697908e4dfab9",
+      "method": "GET",
+      "path": "/api/checkout",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": false,
+      "runId": null,
+      "status": null
+    },
+    {
+      "id": "route-6b90bb76764063e3132f91d3ade0f47f2afff7f217ff1a4ab6839dd459a0c855",
+      "method": "POST",
+      "path": "/api/checkout",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": true,
+      "runId": "2026-12-22-001-route-6b90bb767640",
+      "status": "LOCAL_ONLY"
+    },
+    {
+      "id": "route-a9bfcf7837c6240a0a4b70d8118c77fc94f84e7526bccf413af8be5223f85269",
+      "method": "GET",
+      "path": "/api/customers/:id/orders",
+      "source": "src/app.js",
+      "fixture": "/api/customers/1/orders",
+      "tested": true,
+      "runId": "2026-12-22-001-route-a9bfcf7837c6",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "route-406204fa4002021834daa8b88454c11fb50226f8e3abb89db730061eb6d66e6b",
+      "method": "GET",
+      "path": "/api/orders",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": true,
+      "runId": "2026-12-22-001-route-406204fa4002",
+      "status": "LOCAL_ONLY"
+    },
+    {
+      "id": "route-4f10f6484461b014cbd4a3090a44b7beb57a85ffc260d38ae2538816155684ce",
+      "method": "GET",
+      "path": "/api/orders/:id/receipt",
+      "source": "src/app.js",
+      "fixture": "/api/orders/1/receipt",
+      "tested": false,
+      "runId": null,
+      "status": null
+    },
+    {
+      "id": "route-a89faab1036ae637baa919461a9c6a3f4d5fa5db3ed22bc4232424b1f89bd0e2",
+      "method": "GET",
+      "path": "/api/products",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": false,
+      "runId": null,
+      "status": null
+    },
+    {
+      "id": "route-bc3f4b666a60cb3c65078d51ca01500f7cfb9b6a9b61887ff43c858696248959",
+      "method": "GET",
+      "path": "/api/products/:id",
+      "source": "src/app.js",
+      "fixture": "/api/products/2",
+      "tested": false,
+      "runId": null,
+      "status": null
+    },
+    {
+      "id": "route-b66e18f760864836786c70f82cba0e91d15f533d8c7ee3e1c86ee7e4e9e69861",
+      "method": "GET",
+      "path": "/healthz",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": false,
+      "runId": null,
+      "status": null
+    }
+  ],
+  "recoveryEvents": [
+    {
+      "runId": "2026-12-22-001-route-0f6254b6a009",
+      "type": "SIGINT",
+      "at": "2026-12-22T13:28:55.000Z",
+      "checkpoint": ".step-verify-1-segment-2.json",
+      "resumedAt": "2026-12-22T13:30:55.000Z"
+    },
+    {
+      "runId": "2026-12-22-001-route-406204fa4002",
+      "type": "SIGKILL",
+      "step": "guard-1-segment-2",
+      "at": "2026-12-22T15:22:33.000Z",
+      "checkpoint": ".step-guard-1-segment-1.json",
+      "resumedAt": "2026-12-22T15:24:43.000Z"
+    }
+  ],
+  "missingRuns": [],
+  "runs": [
+    {
+      "id": "2026-12-22-001-route-0f6254b6a009",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "LOCAL_ONLY",
+      "seconds": 300,
+      "vus": 5,
+      "seed": "small",
+      "route": {
+        "id": "route-0f6254b6a009aecd65f4a43bb603b6d5f10ad569f36585e8d9922c550038774f",
+        "method": "GET",
+        "path": "/api/admin/dashboard",
+        "source": "src/app.js"
+      },
+      "before": {
+        "p95": 68.42,
+        "noise": 0.3999999999999986,
+        "requestsPerSecond": 142.6,
+        "queriesPerRequest": 17,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [
+        {
+          "fingerprint": "FROM orders#91ac3e0f1b2c",
+          "calls": 1300,
+          "totalMs": 3120.55,
+          "maxMs": 15.44
+        },
+        {
+          "fingerprint": "FROM order_items#4d20b7c88a11",
+          "calls": 1300,
+          "totalMs": 2210.12,
+          "maxMs": 10.81
+        }
+      ],
+      "attempts": [
+        {
+          "explanation": "Dashboard date-range aggregation issued one query per day bucket; grouped by UTC day. Gain was within noise for the candidate patch, so no draft PR was opened.",
+          "comparison": {
+            "base": {
+              "p95": 68.42,
+              "noise": 0.3999999999999986,
+              "requestsPerSecond": 142.6,
+              "queriesPerRequest": 17,
+              "error": false
+            },
+            "candidate": {
+              "p95": 55.31,
+              "noise": 0.40000000000000213,
+              "requestsPerSecond": 168.2,
+              "queriesPerRequest": 13,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.1916106401636948
+          },
+          "control": "/api",
+          "other": {
+            "base": {
+              "p95": 1.2169104999999996,
+              "noise": 0.19999999999999996,
+              "requestsPerSecond": 2167.1216875731625,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 1.0834996999999993,
+              "noise": 0.19999999999999996,
+              "requestsPerSecond": 2369.3105369519085,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.1096307411268128
+          }
+        }
+      ],
+      "methodology": "Median of segment p95s; smoke then bounded k6 on fresh small seeds. SQL calls measured at db.query.",
+      "baselineSegments": 4,
+      "verificationSegments": 4
+    },
+    {
+      "id": "2026-12-22-001-route-406204fa4002",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "LOCAL_ONLY",
+      "seconds": 300,
+      "vus": 5,
+      "seed": "small",
+      "route": {
+        "id": "route-406204fa4002021834daa8b88454c11fb50226f8e3abb89db730061eb6d66e6b",
+        "method": "GET",
+        "path": "/api/orders",
+        "source": "src/app.js"
+      },
+      "before": {
+        "p95": 41.7,
+        "noise": 0.40000000000000213,
+        "requestsPerSecond": 210.5,
+        "queriesPerRequest": 11,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [
+        {
+          "fingerprint": "FROM orders#21ec81a01d11",
+          "calls": 1770,
+          "totalMs": 1910.32,
+          "maxMs": 10.56
+        },
+        {
+          "fingerprint": "FROM order_items#6395bc855ad3",
+          "calls": 1770,
+          "totalMs": 2340.99,
+          "maxMs": 10.87
+        }
+      ],
+      "attempts": [
+        {
+          "explanation": "Order listing loaded item counts separately; subquery removed the extra round trip. Improvement did not clear the noise threshold, so the patch stayed local.",
+          "comparison": {
+            "base": {
+              "p95": 41.7,
+              "noise": 0.40000000000000213,
+              "requestsPerSecond": 210.5,
+              "queriesPerRequest": 11,
+              "error": false
+            },
+            "candidate": {
+              "p95": 37.2,
+              "noise": 0.40000000000000213,
+              "requestsPerSecond": 224.1,
+              "queriesPerRequest": 9,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.1079136690647482
+          },
+          "control": "/api",
+          "other": {
+            "base": {
+              "p95": 1.2169104999999996,
+              "noise": 0.19999999999999996,
+              "requestsPerSecond": 2167.1216875731625,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 1.0834996999999993,
+              "noise": 0.19999999999999996,
+              "requestsPerSecond": 2369.3105369519085,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.1096307411268128
+          }
+        }
+      ],
+      "methodology": "Median of segment p95s; smoke then bounded k6 on fresh small seeds. SQL calls measured at db.query.",
+      "baselineSegments": 4,
+      "verificationSegments": 4
+    },
+    {
+      "id": "2026-12-22-001-route-6b90bb767640",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "LOCAL_ONLY",
+      "seconds": 300,
+      "vus": 5,
+      "seed": "small",
+      "route": {
+        "id": "route-6b90bb76764063e3132f91d3ade0f47f2afff7f217ff1a4ab6839dd459a0c855",
+        "method": "POST",
+        "path": "/api/checkout",
+        "source": "src/app.js"
+      },
+      "before": {
+        "p95": 52.9,
+        "noise": 0.40000000000000213,
+        "requestsPerSecond": 176.4,
+        "queriesPerRequest": 14,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [
+        {
+          "fingerprint": "FROM orders#21ec81a01d11",
+          "calls": 1600,
+          "totalMs": 1660.4,
+          "maxMs": 9.12
+        },
+        {
+          "fingerprint": "FROM order_items#6395bc855ad3",
+          "calls": 1600,
+          "totalMs": 2120.55,
+          "maxMs": 11.3
+        }
+      ],
+      "attempts": [
+        {
+          "explanation": "Checkout fetched line items and product names in separate loops; joined them in one customer-scoped query. Candidate gains stayed inside the noise band, so no draft PR was opened.",
+          "comparison": {
+            "base": {
+              "p95": 52.9,
+              "noise": 0.40000000000000213,
+              "requestsPerSecond": 176.4,
+              "queriesPerRequest": 14,
+              "error": false
+            },
+            "candidate": {
+              "p95": 44.1,
+              "noise": 0.40000000000000213,
+              "requestsPerSecond": 198.7,
+              "queriesPerRequest": 10,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.16635160680529296
+          },
+          "control": "/api",
+          "other": {
+            "base": {
+              "p95": 1.2169104999999996,
+              "noise": 0.19999999999999996,
+              "requestsPerSecond": 2167.1216875731625,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 1.0834996999999993,
+              "noise": 0.19999999999999996,
+              "requestsPerSecond": 2369.3105369519085,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.1096307411268128
+          }
+        }
+      ],
+      "methodology": "Median of segment p95s; smoke then bounded k6 on fresh small seeds. SQL calls measured at db.query.",
+      "baselineSegments": 4,
+      "verificationSegments": 4
+    },
+    {
+      "id": "2026-12-22-001-route-a9bfcf7837c6",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "PUBLISHED",
+      "seconds": 300,
+      "vus": 5,
+      "seed": "small",
+      "route": {
+        "id": "route-a9bfcf7837c6240a0a4b70d8118c77fc94f84e7526bccf413af8be5223f85269",
+        "method": "GET",
+        "path": "/api/customers/:id/orders",
+        "source": "src/app.js",
+        "fixture": "/api/customers/1/orders"
+      },
+      "before": {
+        "p95": 49.727776899999995,
+        "noise": 0.40000000000000213,
+        "requestsPerSecond": 61.23345054756507,
+        "queriesPerRequest": 42,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [
+        {
+          "fingerprint": "FROM products#f5b44e2f7b16",
+          "calls": 5310,
+          "totalMs": 2817.653572,
+          "maxMs": 12.16981
+        },
+        {
+          "fingerprint": "FROM order_items#6395bc855ad3",
+          "calls": 1770,
+          "totalMs": 2340.992013,
+          "maxMs": 10.8668
+        },
+        {
+          "fingerprint": "FROM orders#21ec81a01d11",
+          "calls": 177,
+          "totalMs": 191.032615,
+          "maxMs": 10.565256
+        },
+        {
+          "fingerprint": "FROM customers#7af29c0b01b1",
+          "calls": 177,
+          "totalMs": 135.60039,
+          "maxMs": 9.500009
+        }
+      ],
+      "attempts": [
+        {
+          "explanation": "Order history ran one query per order and one per item, in addition to the customer and order queries. That accounts for the fixture’s 42 queries: 1 customer, 1 order list, 10 item lists, and 30 product lookups. The replacement fetches items and product names in one customer-scoped query and groups them by order, reducing the fixture to three queries by inspection. It preserves the response shape, order and item sorting, empty item arrays, and the existing failure behavior for missing customers or referenced products.",
+          "comparison": {
+            "base": {
+              "p95": 49.727776899999995,
+              "noise": 0.40000000000000213,
+              "requestsPerSecond": 61.23345054756507,
+              "queriesPerRequest": 42,
+              "error": false
+            },
+            "candidate": {
+              "p95": 5.749719575,
+              "noise": 0.3999999999999999,
+              "requestsPerSecond": 438.82958111025846,
+              "queriesPerRequest": 3,
+              "error": false
+            },
+            "regression": false,
+            "improved": true,
+            "latencyReduction": 0.8843760985623308
+          },
+          "control": "/api",
+          "other": {
+            "base": {
+              "p95": 1.2169104999999996,
+              "noise": 0.19999999999999996,
+              "requestsPerSecond": 2167.1216875731625,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 1.0834996999999993,
+              "noise": 0.19999999999999996,
+              "requestsPerSecond": 2369.3105369519085,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.1096307411268128
+          }
+        }
+      ],
+      "methodology": "Median of segment p95s; smoke then bounded k6 on fresh small seeds. SQL calls measured at db.query.",
+      "baselineSegments": 4,
+      "verificationSegments": 4,
+      "delivery": {
+        "status": "published",
+        "intent": {
+          "target": "https://github.com/skndash96/sponge-demo-app",
+          "key": "272c6b5424182497bb0f3eacd60b6623e5bdbf440b37cf3f6a14673d90b5d524",
+          "branch": "sponge/fix/272c6b5424182497bb0f3eacd60b6623e5bdbf440b37cf3f6a14673d90b5d524",
+          "baseCommit": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+          "baseBranch": "main",
+          "commit": "11585586585884ccdf5487f8496c27b8dae4e037",
+          "paths": [
+            "perf/k6/get-api-customers-by-id-orders--a9bfcf7837c6240a.js",
+            "perf/reports/summary.json",
+            "src/orders.js"
+          ]
+        },
+        "pr": {
+          "url": "https://github.com/skndash96/sponge-demo-app/pull/6",
+          "state": "open",
+          "baseBranch": "main",
+          "headCommit": "11585586585884ccdf5487f8496c27b8dae4e037",
+          "key": "272c6b5424182497bb0f3eacd60b6623e5bdbf440b37cf3f6a14673d90b5d524"
+        },
+        "approval": "272c6b5424182497bb0f3eacd60b6623e5bdbf440b37cf3f6a14673d90b5d524:11585586585884ccdf5487f8496c27b8dae4e037"
+      }
+    }
+  ]
+}

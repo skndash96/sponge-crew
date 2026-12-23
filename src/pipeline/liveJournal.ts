@@ -1,6 +1,7 @@
 import { lstat, mkdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { withWriter, writeAtomic } from './ledger.js';
+import { crewMessages, emit } from './crewLog.js';
 
 async function existing(path: string) {
   try { return await lstat(path); }
@@ -25,6 +26,7 @@ export async function withJournal<T>(root: string, id: string, run: (
     await mkdir(dir, { recursive: true, mode: 0o700 });
     if (!(await lstat(dir)).isDirectory()) throw new Error('Invalid run directory');
     const active = new Set<string>();
+    let resumed = false;
     async function step<R>(name: string, action: () => Promise<R>): Promise<R> {
       if (!/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,159}$/.test(name)) throw new Error('Invalid step name');
       if (active.has(name)) throw new Error(`Step already active: ${name}`);
@@ -38,6 +40,8 @@ export async function withJournal<T>(root: string, id: string, run: (
           if (entry?.step !== name || (!Object.hasOwn(entry, 'result') && entry.void !== true)) {
             throw new Error('Invalid checkpoint');
           }
+          emit(resumed ? crewMessages.replayed(`.step-${name}.json`) : crewMessages.resume(id, `.step-${name}.json`));
+          resumed = true;
           return entry.result as R;
         }
         const result = await action();

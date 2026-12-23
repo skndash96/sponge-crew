@@ -101,7 +101,7 @@ export async function publishCombined(input: { repo: string; sha: string; files:
     const intent = Object.freeze({ target, key, branch: `sponge/fix/${key}`, baseCommit, baseBranch, commit, paths });
     if (!enabled) return { intent, status: 'local' } as const;
     if (!token) throw new Error('CREW_GITHUB_TOKEN is required for publish mode');
-    if (!/^[A-Za-z0-9_]+$/.test(token)) throw new Error('Invalid GitHub transport configuration');
+    if (!/^(?:[A-Za-z0-9_]+|ghs_[A-Za-z0-9_.-]+)$/.test(token)) throw new Error('Invalid GitHub transport configuration');
     const pr = await publishDraft(intent, worktree, token);
     return { status: 'published', intent, pr } as const;
   } finally {

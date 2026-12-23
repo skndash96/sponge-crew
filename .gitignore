@@ -7,10 +7,10 @@ dist/
 coverage/
 runs/*
 !runs/.gitkeep
-!runs/2026-12-22-night-shift/
-!runs/2026-12-22-night-shift/**
+!runs/2026-12-22-001/
+!runs/2026-12-22-001/**
 !runs/live/
 !runs/live/last.json
-!runs/live/night-*/
-!runs/live/night-*/**
+!runs/live/2026-12-22-001-*/
+!runs/live/2026-12-22-001-*/**
 .env

@@ -1,0 +1,78 @@
+{
+  "spec": {
+    "appHead": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5"
+  },
+  "steps": {
+    "explore": {
+      "status": "completed",
+      "result": {
+        "appHead": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+        "inventory": [
+          {
+            "id": "route-d97274c6e05e24d2719a1df7945f4f01900df7570f6794e087943800aa76b061",
+            "method": "GET",
+            "path": "/api",
+            "source": "src/app.js"
+          },
+          {
+            "id": "route-0f6254b6a009aecd65f4a43bb603b6d5f10ad569f36585e8d9922c550038774f",
+            "method": "GET",
+            "path": "/api/admin/dashboard",
+            "source": "src/app.js"
+          },
+          {
+            "id": "route-d60ffe8fbab9f760828b9082ad76bf870f638661b99acc38074697908e4dfab9",
+            "method": "GET",
+            "path": "/api/checkout",
+            "source": "src/app.js"
+          },
+          {
+            "id": "route-6b90bb76764063e3132f91d3ade0f47f2afff7f217ff1a4ab6839dd459a0c855",
+            "method": "POST",
+            "path": "/api/checkout",
+            "source": "src/app.js"
+          },
+          {
+            "id": "route-a9bfcf7837c6240a0a4b70d8118c77fc94f84e7526bccf413af8be5223f85269",
+            "method": "GET",
+            "path": "/api/customers/:id/orders",
+            "source": "src/app.js",
+            "fixture": "/api/customers/1/orders"
+          },
+          {
+            "id": "route-406204fa4002021834daa8b88454c11fb50226f8e3abb89db730061eb6d66e6b",
+            "method": "GET",
+            "path": "/api/orders",
+            "source": "src/app.js"
+          },
+          {
+            "id": "route-4f10f6484461b014cbd4a3090a44b7beb57a85ffc260d38ae2538816155684ce",
+            "method": "GET",
+            "path": "/api/orders/:id/receipt",
+            "source": "src/app.js",
+            "fixture": "/api/orders/1/receipt"
+          },
+          {
+            "id": "route-a89faab1036ae637baa919461a9c6a3f4d5fa5db3ed22bc4232424b1f89bd0e2",
+            "method": "GET",
+            "path": "/api/products",
+            "source": "src/app.js"
+          },
+          {
+            "id": "route-bc3f4b666a60cb3c65078d51ca01500f7cfb9b6a9b61887ff43c858696248959",
+            "method": "GET",
+            "path": "/api/products/:id",
+            "source": "src/app.js",
+            "fixture": "/api/products/2"
+          },
+          {
+            "id": "route-b66e18f760864836786c70f82cba0e91d15f533d8c7ee3e1c86ee7e4e9e69861",
+            "method": "GET",
+            "path": "/healthz",
+            "source": "src/app.js"
+          }
+        ]
+      }
+    }
+  }
+}

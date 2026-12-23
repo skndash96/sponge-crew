@@ -5,6 +5,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { crewMessages, emit } from '../src/pipeline/crewLog.js';
 
 // Interrupt a child owned by this demo only. Never target a user-supplied PID.
 const id = `recovery-${randomUUID()}`;
@@ -19,7 +20,10 @@ async function launch(interrupt: boolean) {
   child.stdout.on('data', bytes => {
     process.stdout.write(bytes);
     buffer = (buffer + bytes.toString()).slice(-4096);
-    if (interrupt && buffer.includes('baseline-segment-2')) child.kill('SIGKILL');
+    if (interrupt && buffer.includes('baseline-segment-2')) {
+      emit(crewMessages.kill(id, 'baseline-segment-2'));
+      child.kill('SIGKILL');
+    }
   });
   const [code, signal] = await once(child, 'close');
   if (interrupt) assert.equal(signal, 'SIGKILL', 'Expected to interrupt segment two');
@@ -31,4 +35,4 @@ await sleep(1500);
 await launch(false);
 assert.equal((await stat(checkpoint)).mtimeMs, recorded.mtimeMs);
 const report = JSON.parse(await readFile(join(dir, 'morning.json'), 'utf8'));
-console.log(`Verified: first segment retained, run resumed, report status ${report.status}`);
+emit(crewMessages.verified(report.status));

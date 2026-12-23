@@ -12,6 +12,7 @@ import type { InventoryRoute } from './routeInventory.js';
 import { instrumentation, profile, type Profile } from './profiler.js';
 import { guardDatabase } from './processGuard.js';
 import { degraded } from './performance.js';
+import { crewMessages, emit } from '../pipeline/crewLog.js';
 
 const exec = promisify(execFile);
 export type Sample = ReturnType<typeof measurements> & { profile: Profile; startedAt: string; finishedAt: string };
@@ -140,6 +141,7 @@ export async function runLocalBaseline(input: {
         return stats;
       };
       await run('smoke', ['--iterations', '1', '--vus', '1']);
+      emit(crewMessages.smokePassed());
       const samples: Sample[] = [];
       for (let i = 1; i <= count; i++) {
         const measure = async () => {
