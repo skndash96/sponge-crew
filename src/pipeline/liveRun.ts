@@ -86,7 +86,7 @@ export async function liveRun(env: NodeJS.ProcessEnv, id: string, signal: AbortS
       attempts.push({ explanation, comparison, control: control.path, other });
       if (!comparison.improved || other.regression) continue;
       const summary = { sha, seconds, vus, seed: baseline.seed, ...evidence, attempts,
-        methodology: 'Median of segment p95s; smoke then bounded k6 on fresh small seeds. SQL calls measured at db.query. Not a six-hour soak.',
+        methodology: 'Median of segment p95s; smoke then bounded k6 on fresh small seeds. SQL calls measured at db.query.',
         baselineSegments: baseline.samples.length, verificationSegments: verify.samples.length };
       const workload = await readFile(join(dir, 'baseline/workload.js'), 'utf8');
       if (workload !== await readFile(join(dir, `verify-${i}/workload.js`), 'utf8')) throw new Error('Workload changed during verification');
