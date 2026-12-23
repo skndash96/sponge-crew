@@ -67,13 +67,18 @@ async function git(cwd: string, args: string[], env = gitEnv): Promise<string> {
   }
 }
 
-function checkedFiles(files: ScriptPublication['files']): [string, string][] {
+function checkedFiles(files: ScriptPublication['files'], combined: boolean): [string, string][] {
   const entries = Object.entries(files).sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0);
   if (entries.length === 0) throw new Error('At least one perf/k6 file is required');
   for (const [path, text] of entries) {
     const parts = path.split('/');
-    if (!path.startsWith('perf/k6/') || parts.some(part => !/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(part) || part.endsWith('.')) ||
-        typeof text !== 'string') throw new Error('Only plain relative paths under perf/k6 are allowed');
+    const allowed = combined ? /^(?:src|perf\/k6)\/[A-Za-z0-9_][A-Za-z0-9_.-]*\.js$/.test(path) ||
+      path === 'perf/reports/summary.json' : path.startsWith('perf/k6/');
+    if (!allowed || parts.some(part => !/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(part) || part.endsWith('.')) ||
+        typeof text !== 'string') throw new Error(combined ? 'Invalid combined publication path or content' : 'Only plain relative paths under perf/k6 are allowed');
+  }
+  if (combined && !['src/', 'perf/k6/', 'perf/reports/'].every(prefix => entries.some(([path]) => path.startsWith(prefix)))) {
+    throw new Error('Combined publication requires app fixes, k6 scripts and a report');
   }
   const paths = entries.map(([path]) => path.toLowerCase()).sort();
   const seen = new Set<string>();
@@ -119,13 +124,22 @@ export async function publishScripts(
   input: ScriptPublication,
   dependencies: { transport: ScriptPublisherTransport; approve: (intent: PublicationApproval) => Promise<boolean> },
 ): Promise<ScriptPublicationResult> {
-  const { transport, approve } = dependencies;
+  return publish(input, dependencies.transport.target, false, async intent =>
+    await dependencies.approve(intent) === true ? dependencies.transport : undefined);
+}
+
+export function publishFixBundle(input: ScriptPublication, target: string,
+  authorize: (intent: PublicationApproval) => Promise<ScriptPublisherTransport | undefined>) {
+  return publish(input, target, true, authorize);
+}
+
+async function publish(input: ScriptPublication, target: string, combined: boolean,
+  authorize: (intent: PublicationApproval) => Promise<ScriptPublisherTransport | undefined>): Promise<ScriptPublicationResult> {
   const { baseBranch, baseCommit, sourceRepo } = input;
-  const target = transport.target;
   if (!target || !sha.test(baseCommit) || !isAbsolute(sourceRepo) || !/^[A-Za-z0-9_][A-Za-z0-9_./-]*$/.test(baseBranch)) {
     throw new Error('Expected target, full pinned commit, local absolute repository path, and base branch');
   }
-  const entries = checkedFiles(input.files);
+  const entries = checkedFiles(input.files, combined);
   const scratch = await mkdtemp(join(tmpdir(), 'sponge-script-publisher-'));
   const worktree = join(scratch, 'app');
   try {
@@ -134,7 +148,7 @@ export async function publishScripts(
     // Only an exact commit object is accepted, not an annotated tag or a moving ref.
     if (await git(worktree, ['cat-file', '-t', baseCommit]) !== 'commit') throw new Error('Pin is not a commit');
     await git(worktree, ['checkout', '--detach', baseCommit]);
-    const key = createHash('sha256').update(JSON.stringify(['script-publisher/v1', target, baseCommit, baseBranch, entries])).digest('hex');
+    const key = createHash('sha256').update(JSON.stringify([combined ? 'fix-publisher/v1' : 'script-publisher/v1', target, baseCommit, baseBranch, entries])).digest('hex');
     for (const [path, text] of entries) {
       await checkedWrite(worktree, path, text);
       const blob = await git(worktree, ['hash-object', '-w', '--no-filters', '--', path]);
@@ -147,11 +161,17 @@ export async function publishScripts(
     if (changed.split('\0').some(path => path && !allowedPaths.has(path))) {
       throw new Error('Publication would change unexpected paths');
     }
-    const commit = unchanged ? baseCommit : await git(worktree, ['commit-tree', tree, '-p', baseCommit, '-m', `Publish k6 scripts\n\nScript-Publication: ${key}`]);
-    const intent: PublicationApproval = Object.freeze({ target, key, branch: `sponge/perf-k6/${key}`, baseCommit, baseBranch, commit,
+    if (combined && changed.split('\0').filter(Boolean).length !== entries.length) {
+      throw new Error('Combined publication must contain only changed files');
+    }
+    const title = combined ? 'Publish app fixes, k6 scripts and report' : 'Publish k6 scripts';
+    const commit = unchanged ? baseCommit : await git(worktree, ['commit-tree', tree, '-p', baseCommit, '-m', `${title}\n\n${combined ? 'Fix' : 'Script'}-Publication: ${key}`]);
+    const intent: PublicationApproval = Object.freeze({ target, key, branch: `sponge/${combined ? 'fix' : 'perf-k6'}/${key}`, baseCommit, baseBranch, commit,
       paths: Object.freeze(entries.map(([path]) => path)) });
     if (unchanged) return { status: 'unchanged', intent };
-    if (await approve(intent) !== true) return { status: 'denied', intent };
+    const transport = await authorize(intent);
+    if (!transport) return { status: 'denied', intent };
+    if (transport.target !== target) throw new Error('Publication target mismatch');
     let state = await transport.lookup(intent);
     let pr = matchedPr(intent, state);
     if (pr) return { status: 'published', intent, pr };
@@ -184,12 +204,22 @@ interface GitHubPull {
 }
 
 /** Explicit opt-in for github.com only. Use a token with Contents and Pull requests write access. */
-export function createGitHubScriptTransport(options: {
+interface GitHubOptions {
   owner: string;
   repo: string;
   token: string;
   fetch?: typeof fetch;
-}): ScriptPublisherTransport {
+}
+
+export function createGitHubScriptTransport(options: GitHubOptions): ScriptPublisherTransport {
+  return githubTransport(options, false);
+}
+
+export function createGitHubFixTransport(options: GitHubOptions): ScriptPublisherTransport {
+  return githubTransport(options, true);
+}
+
+function githubTransport(options: GitHubOptions, combined: boolean): ScriptPublisherTransport {
   const { owner, repo, token } = options;
   const request = options.fetch ?? fetch;
   if (!/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(owner) || !/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(repo) ||
@@ -197,9 +227,9 @@ export function createGitHubScriptTransport(options: {
   const slug = `${owner}/${repo}`.toLowerCase();
   const target = `https://github.com/${slug}`;
   const api = `https://api.github.com/repos/${slug}`;
-  const marker = (intent: PublicationApproval) => `<!-- script-publication:${intent.key} -->`;
+  const marker = (intent: PublicationApproval) => `<!-- ${combined ? 'fix' : 'script'}-publication:${intent.key} -->`;
   function check(intent: PublicationApproval) {
-    if (intent.target !== target || !/^[0-9a-f]{64}$/.test(intent.key) || intent.branch !== `sponge/perf-k6/${intent.key}` ||
+    if (intent.target !== target || !/^[0-9a-f]{64}$/.test(intent.key) || intent.branch !== `sponge/${combined ? 'fix' : 'perf-k6'}/${intent.key}` ||
         !sha.test(intent.commit)) throw new Error('Invalid GitHub publication intent');
   }
   async function call(path: string, body?: object, missing = false) {
@@ -248,7 +278,8 @@ export function createGitHubScriptTransport(options: {
     },
     async createPullRequest(intent) {
       check(intent);
-      const response = await call('/pulls', { title: 'Publish k6 scripts', body: `Generated k6 scripts.\n\n${marker(intent)}`,
+      const title = combined ? 'Publish app fixes, k6 scripts and report' : 'Publish k6 scripts';
+      const response = await call('/pulls', { title, body: `${combined ? 'Review app fixes and performance evidence.' : 'Generated k6 scripts.'}\n\n${marker(intent)}`,
         head: intent.branch, base: intent.baseBranch, draft: true });
       await response.body?.cancel();
     },
