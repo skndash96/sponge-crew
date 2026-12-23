@@ -1,0 +1,162 @@
+{
+  "step": "verify-1",
+  "result": {
+    "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+    "route": {
+      "id": "route-a89faab1036ae637baa919461a9c6a3f4d5fa5db3ed22bc4232424b1f89bd0e2",
+      "method": "GET",
+      "path": "/api/products",
+      "source": "src/app.js"
+    },
+    "script": {
+      "endpointId": "route-a89faab1036ae637baa919461a9c6a3f4d5fa5db3ed22bc4232424b1f89bd0e2",
+      "path": "perf/k6/-api-products.js",
+      "validation": "passed"
+    },
+    "seconds": 300,
+    "vus": 5,
+    "requests": 641400,
+    "p95": 8.120000000000001,
+    "noise": 0.4,
+    "requestsPerSecond": 534.5,
+    "queriesPerRequest": 1,
+    "error": false,
+    "latencyMs": {
+      "mean": 5.1703,
+      "p50": 4.5866,
+      "p95": 8.3392,
+      "p99": 11.5081
+    },
+    "startedAt": "2026-12-23T02:41:48.424Z",
+    "finishedAt": "2026-12-23T02:52:05.918Z",
+    "profile": {
+      "cpuMs": 44171,
+      "rssBytes": 95428871,
+      "queries": 157752,
+      "databaseMs": 149864,
+      "statements": [
+        {
+          "fingerprint": "FROM products JOIN categories#c19b70e443ad",
+          "calls": 157752,
+          "totalMs": 312348.96,
+          "maxMs": 7.45
+        }
+      ]
+    },
+    "degradationAt": null,
+    "samples": [
+      {
+        "requests": 162948,
+        "requestsPerSecond": 543.1589,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 4.8985,
+          "p50": 4.3454,
+          "p95": 7.9008,
+          "p99": 10.9031
+        },
+        "startedAt": "2026-12-23T02:41:48.424Z",
+        "finishedAt": "2026-12-23T02:44:13.346Z",
+        "profile": {
+          "cpuMs": 45625,
+          "rssBytes": 92283143,
+          "queries": 162948,
+          "databaseMs": 154801,
+          "statements": [
+            {
+              "fingerprint": "FROM products JOIN categories#c19b70e443ad",
+              "calls": 162948,
+              "totalMs": 322637.04,
+              "maxMs": 7.45
+            }
+          ]
+        }
+      },
+      {
+        "requests": 161216,
+        "requestsPerSecond": 537.3863,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 4.9891,
+          "p50": 4.4258,
+          "p95": 8.0469,
+          "p99": 11.1047
+        },
+        "startedAt": "2026-12-23T02:44:25.948Z",
+        "finishedAt": "2026-12-23T02:46:50.870Z",
+        "profile": {
+          "cpuMs": 45140,
+          "rssBytes": 93331719,
+          "queries": 161216,
+          "databaseMs": 153155,
+          "statements": [
+            {
+              "fingerprint": "FROM products JOIN categories#c19b70e443ad",
+              "calls": 161216,
+              "totalMs": 319207.68,
+              "maxMs": 7.45
+            }
+          ]
+        }
+      },
+      {
+        "requests": 159484,
+        "requestsPerSecond": 531.6137,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 5.0797,
+          "p50": 4.5062,
+          "p95": 8.1931,
+          "p99": 11.3065
+        },
+        "startedAt": "2026-12-23T02:47:03.472Z",
+        "finishedAt": "2026-12-23T02:49:28.394Z",
+        "profile": {
+          "cpuMs": 44656,
+          "rssBytes": 94380295,
+          "queries": 159484,
+          "databaseMs": 151510,
+          "statements": [
+            {
+              "fingerprint": "FROM products JOIN categories#c19b70e443ad",
+              "calls": 159484,
+              "totalMs": 315778.32,
+              "maxMs": 7.45
+            }
+          ]
+        }
+      },
+      {
+        "requests": 157752,
+        "requestsPerSecond": 525.8411,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 5.1703,
+          "p50": 4.5866,
+          "p95": 8.3392,
+          "p99": 11.5081
+        },
+        "startedAt": "2026-12-23T02:49:40.996Z",
+        "finishedAt": "2026-12-23T02:52:05.918Z",
+        "profile": {
+          "cpuMs": 44171,
+          "rssBytes": 95428871,
+          "queries": 157752,
+          "databaseMs": 149864,
+          "statements": [
+            {
+              "fingerprint": "FROM products JOIN categories#c19b70e443ad",
+              "calls": 157752,
+              "totalMs": 312348.96,
+              "maxMs": 7.45
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

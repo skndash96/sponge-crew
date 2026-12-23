@@ -26,8 +26,8 @@ export async function writeAtomic(path: string, value: unknown): Promise<void> {
 // Do not unlink the lock file: competing callers must lock the same inode.
 export async function withWriter<T>(directory: string, operation: () => Promise<T>): Promise<T> {
   await mkdir(directory, { recursive: true });
-  const child = spawn('flock', ['-n', '-E', '75', join(directory, '.writer.lock'),
-    'sh', '-c', 'printf locked; cat >/dev/null'], { stdio: ['pipe', 'pipe', 'ignore'] });
+  const child = spawn('/usr/bin/flock', ['-n', '-E', '75', join(directory, '.writer.lock'),
+    '/bin/sh', '-c', 'printf locked; exec /bin/cat >/dev/null'], { env: {}, stdio: ['pipe', 'pipe', 'ignore'] });
   child.stdin.on('error', () => { /* A rejected helper may close before stdin is ended. */ });
   let spawnError: Error | undefined;
   child.on('error', (error) => { spawnError = error; });

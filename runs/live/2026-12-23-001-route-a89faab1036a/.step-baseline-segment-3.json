@@ -1,0 +1,31 @@
+{
+  "step": "baseline-segment-3",
+  "result": {
+    "requests": 153009,
+    "requestsPerSecond": 510.0309,
+    "failureRate": 0,
+    "failedChecks": 0,
+    "latencyMs": {
+      "mean": 5.405,
+      "p50": 4.7948,
+      "p95": 8.7178,
+      "p99": 12.0306
+    },
+    "startedAt": "2026-12-23T02:25:34.634Z",
+    "finishedAt": "2026-12-23T02:27:46.382Z",
+    "profile": {
+      "cpuMs": 42843,
+      "rssBytes": 94380295,
+      "queries": 153009,
+      "databaseMs": 145359,
+      "statements": [
+        {
+          "fingerprint": "FROM products JOIN categories#c19b70e443ad",
+          "calls": 153009,
+          "totalMs": 302957.82,
+          "maxMs": 7.45
+        }
+      ]
+    }
+  }
+}

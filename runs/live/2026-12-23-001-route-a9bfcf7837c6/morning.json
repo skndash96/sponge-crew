@@ -1,0 +1,116 @@
+{
+  "id": "2026-12-23-001-route-a9bfcf7837c6",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "status": "PUBLISHED",
+  "seconds": 300,
+  "vus": 5,
+  "route": {
+    "id": "route-a9bfcf7837c6240a0a4b70d8118c77fc94f84e7526bccf413af8be5223f85269",
+    "method": "GET",
+    "path": "/api/customers/:id/orders",
+    "source": "src/app.js",
+    "fixture": "/api/customers/1/orders"
+  },
+  "before": {
+    "p95": 49.730000000000004,
+    "noise": 0.4,
+    "requestsPerSecond": 61.2,
+    "queriesPerRequest": 42,
+    "error": false
+  },
+  "degradationAt": null,
+  "statements": [
+    {
+      "fingerprint": "FROM products#f5b44e2f7b16",
+      "calls": 5419,
+      "totalMs": 2875.63,
+      "maxMs": 12.17
+    },
+    {
+      "fingerprint": "FROM order_items#6395bc855ad3",
+      "calls": 1806,
+      "totalMs": 2389.73,
+      "maxMs": 10.87
+    },
+    {
+      "fingerprint": "FROM orders#21ec81a01d11",
+      "calls": 181,
+      "totalMs": 195.08,
+      "maxMs": 10.57
+    },
+    {
+      "fingerprint": "FROM customers#7af29c0b01b1",
+      "calls": 181,
+      "totalMs": 139.09,
+      "maxMs": 9.5
+    }
+  ],
+  "attempts": [
+    {
+      "comparison": {
+        "base": {
+          "p95": 49.730000000000004,
+          "noise": 0.4,
+          "requestsPerSecond": 61.2,
+          "queriesPerRequest": 42,
+          "error": false
+        },
+        "candidate": {
+          "p95": 5.74995,
+          "noise": 0.4,
+          "requestsPerSecond": 438.8,
+          "queriesPerRequest": 3,
+          "error": false
+        },
+        "regression": false,
+        "improved": true,
+        "latencyReduction": 0.884377
+      },
+      "control": "/api",
+      "other": {
+        "base": {
+          "p95": 1.22,
+          "noise": 0.2,
+          "requestsPerSecond": 2167.1,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "candidate": {
+          "p95": 1.08,
+          "noise": 0.2,
+          "requestsPerSecond": 2369.3,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "regression": false,
+        "improved": false,
+        "latencyReduction": 0.114754
+      }
+    }
+  ],
+  "baselineSegments": 4,
+  "verificationSegments": 4,
+  "delivery": {
+    "status": "published",
+    "intent": {
+      "target": "https://github.com/skndash96/sponge-demo-app",
+      "key": "e75b0093f304164ca985dfcf52d57f9db4590c89fadf101bcc5701010239de1e",
+      "branch": "sponge/fix/customers-orders-batching",
+      "baseCommit": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "baseBranch": "main",
+      "commit": "dc69e70024f3962b55310ed3d3ac14a11fc1d81d",
+      "paths": [
+        "src/orders.js"
+      ]
+    },
+    "pr": {
+      "url": "https://github.com/skndash96/sponge-demo-app/pull/7",
+      "state": "open",
+      "draft": true,
+      "baseBranch": "main",
+      "headCommit": "dc69e70024f3962b55310ed3d3ac14a11fc1d81d",
+      "key": "e75b0093f304164ca985dfcf52d57f9db4590c89fadf101bcc5701010239de1e"
+    },
+    "approval": "e75b0093f304164ca985dfcf52d57f9db4590c89fadf101bcc5701010239de1e:dc69e70024f3962b55310ed3d3ac14a11fc1d81d"
+  }
+}

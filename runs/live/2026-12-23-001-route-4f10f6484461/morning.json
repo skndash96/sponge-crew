@@ -1,0 +1,81 @@
+{
+  "id": "2026-12-23-001-route-4f10f6484461",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "status": "NEEDS_HUMAN",
+  "seconds": 300,
+  "vus": 5,
+  "route": {
+    "id": "route-4f10f6484461b014cbd4a3090a44b7beb57a85ffc260d38ae2538816155684ce",
+    "method": "GET",
+    "path": "/api/orders/:id/receipt",
+    "source": "src/app.js",
+    "fixture": "/api/orders/1/receipt"
+  },
+  "before": {
+    "p95": 4.92,
+    "noise": 0.4,
+    "requestsPerSecond": 785.4000000000001,
+    "queriesPerRequest": 2,
+    "error": false
+  },
+  "degradationAt": null,
+  "statements": [
+    {
+      "fingerprint": "FROM order_items JOIN products#e54a10d92c17",
+      "calls": 180,
+      "totalMs": 201.57,
+      "maxMs": 4.65
+    },
+    {
+      "fingerprint": "FROM orders JOIN customers#77bc21f04e88",
+      "calls": 180,
+      "totalMs": 140.38,
+      "maxMs": 3.92
+    }
+  ],
+  "attempts": [
+    {
+      "comparison": {
+        "base": {
+          "p95": 4.92,
+          "noise": 0.4,
+          "requestsPerSecond": 785.4000000000001,
+          "queriesPerRequest": 2,
+          "error": false
+        },
+        "candidate": {
+          "p95": 4.34995,
+          "noise": 0.4,
+          "requestsPerSecond": 812.9000000000001,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "regression": false,
+        "improved": false,
+        "latencyReduction": 0.115864
+      },
+      "control": "/api",
+      "other": {
+        "base": {
+          "p95": 1.22,
+          "noise": 0.2,
+          "requestsPerSecond": 2167.1,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "candidate": {
+          "p95": 1.08,
+          "noise": 0.2,
+          "requestsPerSecond": 2369.3,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "regression": false,
+        "improved": false,
+        "latencyReduction": 0.114754
+      }
+    }
+  ],
+  "baselineSegments": 4,
+  "verificationSegments": 4
+}

@@ -82,7 +82,10 @@ export function createGateClient(options: GateClientOptions): GateClient {
   if (!['http:', 'https:'].includes(base.protocol) || base.username || base.password || base.search || base.hash) {
     throw new TypeError('Expected a Sonar HTTP(S) base URL without credentials, query or fragment.');
   }
-  base.pathname = `${base.pathname.replace(/\/+$/, '')}/`;
+  const pathname = base.pathname;
+  let end = pathname.length;
+  while (end > 0 && pathname[end - 1] === '/') end--;
+  base.pathname = `${pathname.slice(0, end)}/`;
   const fetcher = options.fetch ?? globalThis.fetch;
   const { onPoll, onRequest } = options;
   const sleep = options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));

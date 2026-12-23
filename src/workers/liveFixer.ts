@@ -23,19 +23,59 @@ function source(path: string) {
     && !/(?:^|[./_-])(?:tests?|specs?|bench(?:marks?)?s?|k6|fixtures?|node_modules)(?:[./_-]|$)/i.test(path);
 }
 
-const sensitive = /\0|-----BEGIN .*PRIVATE KEY|(?:gh[pousr]_|github_pat_|sk-|AKIA)[\w-]{12,}|Bearer\s+\S+|:\/\/[^/\s]+:[^/\s]+@|(?:password|secret|token|api[_-]?key)["']?\s*[:=]\s*["'][^"']+/i;
+const sensitivePattern = /\0|(?:gh[pousr]_|github_pat_|sk-|AKIA)[\w-]{12}|Bearer\s+\S|(?:password|secret|token|api[_-]?key)["']?\s*[:=]\s*["'][^"']/i;
+
+function hasPrivateKeyHeader(value: string): boolean {
+  const lower = value.toLowerCase();
+  let from = 0;
+  while (from < lower.length) {
+    const begin = lower.indexOf('-----begin ', from);
+    if (begin === -1) return false;
+    const after = begin + 11;
+    let end = after;
+    while (end < lower.length && !'\r\n\u2028\u2029'.includes(lower[end])) end++;
+    if (lower.slice(after, end).includes('private key')) return true;
+    from = end + 1;
+  }
+  return false;
+}
+
+function hasUrlCredentials(value: string): boolean {
+  let from = 0;
+  while (from < value.length) {
+    const scheme = value.indexOf('://', from);
+    if (scheme === -1) return false;
+    const start = scheme + 3;
+    let firstColon = -1;
+    let i = start;
+    while (i < value.length && value[i] !== '/' && !/\s/.test(value[i])) {
+      const ch = value[i];
+      if (ch === '@' && firstColon !== -1 && i > firstColon + 1) return true;
+      if (ch === ':' && i > start && firstColon === -1) firstColon = i;
+      i++;
+    }
+    from = value[i] === '/' && i > start && value[i - 1] === ':' && value[i + 1] === '/'
+      ? i - 1
+      : i + 1;
+  }
+  return false;
+}
+
+function isSensitive(value: string): boolean {
+  return sensitivePattern.test(value) || hasPrivateKeyHeader(value) || hasUrlCredentials(value);
+}
 
 function proposal(stdout: string, originals: Map<string, string>) {
   const result = JSON.parse(stdout);
   const output = result?.structured_output;
   if (result?.exit_classification !== 'success' || !Array.isArray(output?.files)
       || !output.files.length || typeof output.explanation !== 'string' || !output.explanation.trim()
-      || output.explanation.length > 2000 || sensitive.test(output.explanation)) throw new Error();
+      || output.explanation.length > 2000 || isSensitive(output.explanation)) throw new Error();
   const files: Record<string, string> = {};
   for (const item of output.files) {
     const { path, content } = item;
     if (!originals.has(path) || path in files || typeof content !== 'string' || !content.trim()
-        || sensitive.test(content) || originals.get(path) === content || Buffer.from(content).toString() !== content) throw new Error();
+        || isSensitive(content) || originals.get(path) === content || Buffer.from(content).toString() !== content) throw new Error();
     files[path] = content;
   }
   return { files, explanation: output.explanation as string };
@@ -57,7 +97,7 @@ export async function repair(input: {
   const release = await guardDatabase(root, db);
   let stage = 'checkout';
   let starting = false;
-  try {
+  const outcome = await (async () => {
     await exec('git', ['clone', '--no-hardlinks', '--no-checkout', '--', resolve(input.repo), cwd], { ...options, cwd: root });
     await exec('git', ['checkout', '--detach', sha], options);
     if ((await exec('git', ['rev-parse', 'HEAD'], options)).stdout.trim() !== sha) throw new Error();
@@ -68,7 +108,7 @@ export async function repair(input: {
       const [meta, path] = entry.split('\t');
       if (!meta.startsWith('100644 blob ') || !source(path) || entry !== `${meta}\t${path}`) continue;
       const text = new TextDecoder('utf8', { fatal: true, ignoreBOM: true }).decode(await readFile(join(cwd, path)));
-      if (sensitive.test(text)) continue;
+      if (isSensitive(text)) continue;
       originals.set(path, text);
       await mkdir(dirname(join(view, path)), { recursive: true });
       await writeFile(join(view, path), text);
@@ -76,7 +116,7 @@ export async function repair(input: {
     stage = 'Tirion proposal';
     const evidence = JSON.stringify(input.evidence, (key, value) =>
       /token|password|secret|authorization|cookie|api[_-]?key|credential/i.test(key)
-      || (typeof value === 'string' && sensitive.test(value)) ? '[redacted]' : value);
+      || (typeof value === 'string' && isSensitive(value)) ? '[redacted]' : value);
     if (!originals.size || !evidence || evidence.length > 64000) throw new Error();
     await writeFile(join(view, 'evidence.json'), evidence);
     const answer = await exec('tirion', ['--cd', view, '--in-process', '--ephemeral', '--mode', 'ask',
@@ -122,21 +162,32 @@ export async function repair(input: {
     }
     signal.throwIfAborted();
     return result;
-  } catch (error) {
-    signal.throwIfAborted();
-    const { stdout, stderr } = error as { stdout?: string; stderr?: string };
-    const detail = `${stdout ?? ''} ${stderr ?? ''}`;
-    const diagnostic = detail.match(/(?:ECONNREFUSED|EACCES|ENOENT|EPERM|ERR_MODULE_NOT_FOUND|ERR_UNKNOWN_OPTION|no pg_hba.conf entry|permission denied for schema|[0-9]+ failed|No test files found|Could not load|Cannot find module|Cannot find package|Read-only file system|Test timed out|Hook timed out|invalid value for parameter|No such file or directory|database system is starting up)/i)?.[0];
-    throw new Error(`Repair failed during ${stage}${diagnostic ? ` (${diagnostic})` : ''}`);
-  } finally {
-    try {
-      await release();
-      if (starting) {
-        const cleanup = { cwd: root, env, timeout: 30_000 };
-        const stopped = await exec('pg_ctl', ['-D', db, 'status'], cleanup).then(() => false, error => error.code === 3);
-        if (!stopped) await exec('pg_ctl', ['-D', db, '-m', 'fast', '-w', 'stop'], cleanup);
-      }
-    } catch { throw new Error('Repair database cleanup failed'); }
+  })().then(result => ({ ok: true as const, result }), (error: unknown) => {
+    if (signal.aborted) return { ok: false as const, error: signal.reason };
+    const child = error as { stdout?: string; stderr?: string } | null;
+    const detail = `${child?.stdout ?? ''} ${child?.stderr ?? ''}`.toLowerCase();
+    const labels = ['ECONNREFUSED', 'EACCES', 'ENOENT', 'EPERM', 'ERR_MODULE_NOT_FOUND', 'ERR_UNKNOWN_OPTION',
+      'no pg_hba.conf entry', 'permission denied for schema', 'No test files found', 'Could not load',
+      'Cannot find module', 'Cannot find package', 'Read-only file system', 'Test timed out', 'Hook timed out',
+      'invalid value for parameter', 'No such file or directory', 'database system is starting up'];
+    const diagnostic = labels.find(label => detail.includes(label.toLowerCase()));
+    return { ok: false as const, error: new Error(`Repair failed during ${stage}${diagnostic ? ` (${diagnostic})` : ''}`) };
+  });
+  try {
+    await release();
+    if (starting) {
+      const cleanup = { cwd: root, env, timeout: 30_000 };
+      const stopped = await exec('pg_ctl', ['-D', db, 'status'], cleanup).then(() => false, (error: { code?: number }) => {
+        if (error.code === 3) return true;
+        throw error;
+      });
+      if (!stopped) await exec('pg_ctl', ['-D', db, '-m', 'fast', '-w', 'stop'], cleanup);
+    }
     await rm(root, { recursive: true, force: true });
+  } catch {
+    if (!outcome.ok) throw outcome.error;
+    throw new Error('Repair database cleanup failed');
   }
+  if (!outcome.ok) throw outcome.error;
+  return outcome.result;
 }

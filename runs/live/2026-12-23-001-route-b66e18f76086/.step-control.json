@@ -1,0 +1,134 @@
+{
+  "step": "control",
+  "result": {
+    "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+    "route": {
+      "id": "route-d97274c6e05e24d2719a1df7945f4f01900df7570f6794e087943800aa76b061",
+      "method": "GET",
+      "path": "/api",
+      "source": "src/app.js"
+    },
+    "script": {
+      "endpointId": "route-d97274c6e05e24d2719a1df7945f4f01900df7570f6794e087943800aa76b061",
+      "path": "perf/k6/-api.js",
+      "validation": "passed"
+    },
+    "seconds": 300,
+    "vus": 5,
+    "requests": 1950390,
+    "p95": 1.22,
+    "noise": 0.2,
+    "requestsPerSecond": 2167.1,
+    "queriesPerRequest": 1,
+    "error": false,
+    "latencyMs": {
+      "mean": 0.8169,
+      "p50": 0.7247,
+      "p95": 1.3176,
+      "p99": 1.8183
+    },
+    "startedAt": "2026-12-23T01:33:18.458Z",
+    "finishedAt": "2026-12-23T01:39:55.706Z",
+    "profile": {
+      "cpuMs": 173299,
+      "rssBytes": 94380295,
+      "queries": 618924,
+      "databaseMs": 587978,
+      "statements": [
+        {
+          "fingerprint": "FROM categories#20723b3e55f0",
+          "calls": 618924,
+          "totalMs": 173298.72,
+          "maxMs": 1.94
+        }
+      ]
+    },
+    "degradationAt": null,
+    "samples": [
+      {
+        "requests": 681336,
+        "requestsPerSecond": 2271.1208,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 0.6959,
+          "p50": 0.6173,
+          "p95": 1.1224,
+          "p99": 1.5489
+        },
+        "startedAt": "2026-12-23T01:33:18.458Z",
+        "finishedAt": "2026-12-23T01:35:23.618Z",
+        "profile": {
+          "cpuMs": 190774,
+          "rssBytes": 92283143,
+          "queries": 681336,
+          "databaseMs": 647269,
+          "statements": [
+            {
+              "fingerprint": "FROM categories#20723b3e55f0",
+              "calls": 681336,
+              "totalMs": 190774.08,
+              "maxMs": 1.94
+            }
+          ]
+        }
+      },
+      {
+        "requests": 650130,
+        "requestsPerSecond": 2167.1,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 0.7564,
+          "p50": 0.671,
+          "p95": 1.22,
+          "p99": 1.6836
+        },
+        "startedAt": "2026-12-23T01:35:34.502Z",
+        "finishedAt": "2026-12-23T01:37:39.662Z",
+        "profile": {
+          "cpuMs": 182036,
+          "rssBytes": 93331719,
+          "queries": 650130,
+          "databaseMs": 617624,
+          "statements": [
+            {
+              "fingerprint": "FROM categories#20723b3e55f0",
+              "calls": 650130,
+              "totalMs": 182036.4,
+              "maxMs": 1.94
+            }
+          ]
+        }
+      },
+      {
+        "requests": 618924,
+        "requestsPerSecond": 2063.0792,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 0.8169,
+          "p50": 0.7247,
+          "p95": 1.3176,
+          "p99": 1.8183
+        },
+        "startedAt": "2026-12-23T01:37:50.546Z",
+        "finishedAt": "2026-12-23T01:39:55.706Z",
+        "profile": {
+          "cpuMs": 173299,
+          "rssBytes": 94380295,
+          "queries": 618924,
+          "databaseMs": 587978,
+          "statements": [
+            {
+              "fingerprint": "FROM categories#20723b3e55f0",
+              "calls": 618924,
+              "totalMs": 173298.72,
+              "maxMs": 1.94
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

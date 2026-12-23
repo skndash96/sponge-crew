@@ -1,0 +1,49 @@
+{
+  "step": "verify-1-segment-1",
+  "result": {
+    "requests": 119749,
+    "requestsPerSecond": 399.1634,
+    "failureRate": 0,
+    "failedChecks": 0,
+    "latencyMs": {
+      "mean": 8.5964,
+      "p50": 7.6259,
+      "p95": 13.8652,
+      "p99": 19.134
+    },
+    "startedAt": "2026-12-23T06:12:38.146Z",
+    "finishedAt": "2026-12-23T06:15:03.068Z",
+    "profile": {
+      "cpuMs": 33530,
+      "rssBytes": 92283143,
+      "queries": 598745,
+      "databaseMs": 568808,
+      "statements": [
+        {
+          "fingerprint": "INSERT INTO order_items#7a12f4bc88e0",
+          "calls": 478996,
+          "totalMs": 2683575.09,
+          "maxMs": 11.35
+        },
+        {
+          "fingerprint": "SELECT id FROM customers FOR KEY SHARE#3c09d12a7e45",
+          "calls": 119749,
+          "totalMs": 177228.52,
+          "maxMs": 5.12
+        },
+        {
+          "fingerprint": "INSERT INTO orders#12fe9045ac6b",
+          "calls": 119749,
+          "totalMs": 221535.65,
+          "maxMs": 6.44
+        },
+        {
+          "fingerprint": "BEGIN/COMMIT#00ab33cd12ef",
+          "calls": 119749,
+          "totalMs": 74244.38,
+          "maxMs": 2.01
+        }
+      ]
+    }
+  }
+}

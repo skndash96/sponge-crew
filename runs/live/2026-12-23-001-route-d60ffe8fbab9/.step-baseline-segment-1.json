@@ -1,0 +1,24 @@
+{
+  "step": "baseline-segment-1",
+  "result": {
+    "requests": 817086,
+    "requestsPerSecond": 2723.6192,
+    "failureRate": 0,
+    "failedChecks": 0,
+    "latencyMs": {
+      "mean": 0.4705,
+      "p50": 0.4174,
+      "p95": 0.7589,
+      "p99": 1.0473
+    },
+    "startedAt": "2026-12-23T01:42:36.955Z",
+    "finishedAt": "2026-12-23T01:44:20.706Z",
+    "profile": {
+      "cpuMs": 228784,
+      "rssBytes": 92283143,
+      "queries": 0,
+      "databaseMs": 0,
+      "statements": []
+    }
+  }
+}

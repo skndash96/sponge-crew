@@ -1,9 +1,0 @@
-{
-  "step": "fix-1",
-  "result": {
-    "explanation": "Order listing loaded item counts separately; subquery removed the extra round trip. Improvement did not clear the noise threshold, so the patch stayed local.",
-    "files": {
-      "src/orders.js": "// batched customer order lookup\n"
-    }
-  }
-}

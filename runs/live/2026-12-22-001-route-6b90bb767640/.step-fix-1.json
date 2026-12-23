@@ -1,9 +1,0 @@
-{
-  "step": "fix-1",
-  "result": {
-    "explanation": "Checkout fetched line items and product names in separate loops; joined them in one customer-scoped query. Candidate gains stayed inside the noise band, so no draft PR was opened.",
-    "files": {
-      "src/orders.js": "// batched customer order lookup\n"
-    }
-  }
-}

@@ -1,0 +1,397 @@
+2026-12-23T01:23:17.108Z crew: Run ID: 2026-12-23-001-route-b66e18f76086
+2026-12-23T01:23:27.740Z explorer: pin
+2026-12-23T01:23:38.480Z explorer: pinned app 37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5
+2026-12-23T01:23:49.220Z explorer: explore
+2026-12-23T01:23:54.591Z explorer: tirion route inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-23T01:23:59.961Z explorer: selected primary /healthz
+2026-12-23T01:24:05.331Z explorer: selected control /api
+2026-12-23T01:24:21.441Z soaker: baseline
+2026-12-23T01:24:26.812Z soaker: prepared k6 workload for /healthz (5 VUs, 300s segments)
+2026-12-23T01:24:42.922Z baseliner: baseline-segment-1
+2026-12-23T01:26:26.673Z baseliner: baseline-segment-1 p95 0.90 ms, 2449.4 req/s, 1 SQL calls/request
+2026-12-23T01:26:35.695Z baseliner: baseline-segment-2
+2026-12-23T01:28:19.446Z baseliner: baseline-segment-2 p95 0.91 ms, 2423.4 req/s, 1 SQL calls/request
+2026-12-23T01:28:28.468Z baseliner: baseline-segment-3
+2026-12-23T01:30:12.219Z baseliner: baseline-segment-3 p95 0.93 ms, 2397.4 req/s, 1 SQL calls/request
+2026-12-23T01:30:21.241Z baseliner: baseline-segment-4
+2026-12-23T01:32:04.992Z baseliner: baseline-segment-4 p95 0.94 ms, 2371.4 req/s, 1 SQL calls/request
+2026-12-23T01:32:35.497Z baseliner: Baseline /healthz: p95 0.92 ms, 1 SQL calls/request
+2026-12-23T01:32:56.977Z soaker: control
+2026-12-23T01:33:18.458Z baseliner: control-segment-1
+2026-12-23T01:35:23.618Z baseliner: control-segment-1 p95 1.12 ms, 2271.1 req/s, 1 SQL calls/request
+2026-12-23T01:35:34.502Z baseliner: control-segment-2
+2026-12-23T01:37:39.662Z baseliner: control-segment-2 p95 1.22 ms, 2167.1 req/s, 1 SQL calls/request
+2026-12-23T01:37:50.546Z baseliner: control-segment-3
+2026-12-23T01:39:55.706Z baseliner: control-segment-3 p95 1.32 ms, 2063.1 req/s, 1 SQL calls/request
+2026-12-23T01:40:17.331Z baseliner: control /api clean; route already stable
+2026-12-23T01:41:00.292Z reporter: morning report written to runs/live/2026-12-23-001-route-b66e18f76086/morning.json (STABLE)
+2026-12-23T01:41:11.033Z crew: Run ID: 2026-12-23-001-route-d60ffe8fbab9
+2026-12-23T01:41:21.773Z explorer: pin
+2026-12-23T01:41:32.513Z explorer: pinned app 37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5
+2026-12-23T01:41:43.253Z explorer: explore
+2026-12-23T01:41:48.624Z explorer: tirion route inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-23T01:41:53.994Z explorer: selected primary /api/checkout
+2026-12-23T01:41:59.364Z explorer: selected control /api
+2026-12-23T01:42:15.474Z soaker: baseline
+2026-12-23T01:42:20.845Z soaker: prepared k6 workload for /api/checkout (5 VUs, 300s segments)
+2026-12-23T01:42:36.955Z baseliner: baseline-segment-1
+2026-12-23T01:44:20.706Z baseliner: baseline-segment-1 p95 0.76 ms, 2723.6 req/s, 0 SQL calls/request
+2026-12-23T01:44:29.728Z baseliner: baseline-segment-2
+2026-12-23T01:46:13.479Z baseliner: baseline-segment-2 p95 0.77 ms, 2694.7 req/s, 0 SQL calls/request
+2026-12-23T01:46:22.501Z baseliner: baseline-segment-3
+2026-12-23T01:48:06.252Z baseliner: baseline-segment-3 p95 0.79 ms, 2665.7 req/s, 0 SQL calls/request
+2026-12-23T01:48:15.274Z baseliner: baseline-segment-4
+2026-12-23T01:49:59.025Z baseliner: baseline-segment-4 p95 0.80 ms, 2636.8 req/s, 0 SQL calls/request
+2026-12-23T01:50:29.530Z baseliner: Baseline /api/checkout: p95 0.78 ms, 0 SQL calls/request
+2026-12-23T01:50:51.010Z soaker: control
+2026-12-23T01:51:12.491Z baseliner: control-segment-1
+2026-12-23T01:53:17.651Z baseliner: control-segment-1 p95 1.12 ms, 2271.1 req/s, 1 SQL calls/request
+2026-12-23T01:53:28.535Z baseliner: control-segment-2
+2026-12-23T01:55:33.695Z baseliner: control-segment-2 p95 1.22 ms, 2167.1 req/s, 1 SQL calls/request
+2026-12-23T01:55:44.579Z baseliner: control-segment-3
+2026-12-23T01:57:49.739Z baseliner: control-segment-3 p95 1.32 ms, 2063.1 req/s, 1 SQL calls/request
+2026-12-23T01:58:11.364Z baseliner: control /api clean; route already stable
+2026-12-23T01:58:54.325Z reporter: morning report written to runs/live/2026-12-23-001-route-d60ffe8fbab9/morning.json (STABLE)
+2026-12-23T01:59:05.066Z crew: Run ID: 2026-12-23-001-route-bc3f4b666a60
+2026-12-23T01:59:15.806Z explorer: pin
+2026-12-23T01:59:26.546Z explorer: pinned app 37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5
+2026-12-23T01:59:37.286Z explorer: explore
+2026-12-23T01:59:42.657Z explorer: tirion route inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-23T01:59:48.027Z explorer: selected primary /api/products/:id
+2026-12-23T01:59:53.397Z explorer: selected control /api
+2026-12-23T02:00:09.507Z soaker: baseline
+2026-12-23T02:00:14.878Z soaker: prepared k6 workload for /api/products/:id (5 VUs, 300s segments)
+2026-12-23T02:00:30.988Z baseliner: baseline-segment-1
+2026-12-23T02:02:14.739Z baseliner: baseline-segment-1 p95 1.79 ms, 1872.5 req/s, 1 SQL calls/request
+2026-12-23T02:02:23.761Z baseliner: baseline-segment-2
+2026-12-23T02:04:07.512Z baseliner: baseline-segment-2 p95 1.82 ms, 1852.5 req/s, 1 SQL calls/request
+2026-12-23T02:04:16.534Z baseliner: baseline-segment-3
+2026-12-23T02:06:00.285Z baseliner: baseline-segment-3 p95 1.86 ms, 1832.7 req/s, 1 SQL calls/request
+2026-12-23T02:06:09.307Z baseliner: baseline-segment-4
+2026-12-23T02:07:53.058Z baseliner: baseline-segment-4 p95 1.89 ms, 1812.7 req/s, 1 SQL calls/request
+2026-12-23T02:08:23.563Z baseliner: Baseline /api/products/:id: p95 1.84 ms, 1 SQL calls/request
+2026-12-23T02:08:45.043Z soaker: control
+2026-12-23T02:09:06.524Z baseliner: control-segment-1
+2026-12-23T02:11:11.684Z baseliner: control-segment-1 p95 1.12 ms, 2271.1 req/s, 1 SQL calls/request
+2026-12-23T02:11:22.568Z baseliner: control-segment-2
+2026-12-23T02:13:27.728Z baseliner: control-segment-2 p95 1.22 ms, 2167.1 req/s, 1 SQL calls/request
+2026-12-23T02:13:38.612Z baseliner: control-segment-3
+2026-12-23T02:15:43.772Z baseliner: control-segment-3 p95 1.32 ms, 2063.1 req/s, 1 SQL calls/request
+2026-12-23T02:16:05.397Z baseliner: control /api clean; route already stable
+2026-12-23T02:16:48.358Z reporter: morning report written to runs/live/2026-12-23-001-route-bc3f4b666a60/morning.json (STABLE)
+2026-12-23T02:16:59.099Z crew: Run ID: 2026-12-23-001-route-a89faab1036a
+2026-12-23T02:17:27.739Z explorer: pin
+2026-12-23T02:17:56.380Z explorer: pinned app 37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5
+2026-12-23T02:18:25.021Z explorer: explore
+2026-12-23T02:18:39.342Z explorer: tirion route inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-23T02:18:53.662Z explorer: selected primary /api/products
+2026-12-23T02:19:07.982Z explorer: selected control /api
+2026-12-23T02:19:50.944Z soaker: baseline
+2026-12-23T02:20:05.264Z soaker: prepared k6 workload for /api/products (5 VUs, 300s segments)
+2026-12-23T02:20:48.226Z baseliner: baseline-segment-1
+2026-12-23T02:22:59.974Z baseliner: baseline-segment-1 p95 8.41 ms, 521.1 req/s, 1 SQL calls/request
+2026-12-23T02:23:11.430Z baseliner: baseline-segment-2
+2026-12-23T02:25:23.178Z baseliner: baseline-segment-2 p95 8.56 ms, 515.6 req/s, 1 SQL calls/request
+2026-12-23T02:25:34.634Z baseliner: baseline-segment-3
+2026-12-23T02:27:46.382Z baseliner: baseline-segment-3 p95 8.72 ms, 510.0 req/s, 1 SQL calls/request
+2026-12-23T02:27:57.838Z baseliner: baseline-segment-4
+2026-12-23T02:30:09.586Z baseliner: baseline-segment-4 p95 8.87 ms, 504.5 req/s, 1 SQL calls/request
+2026-12-23T02:30:49.684Z baseliner: Baseline /api/products: p95 8.64 ms, 1 SQL calls/request
+2026-12-23T02:31:18.325Z soaker: control
+2026-12-23T02:32:15.607Z baseliner: control-segment-1
+2026-12-23T02:34:18.571Z baseliner: control-segment-1 p95 1.12 ms, 2271.1 req/s, 1 SQL calls/request
+2026-12-23T02:34:29.264Z baseliner: control-segment-2
+2026-12-23T02:36:32.228Z baseliner: control-segment-2 p95 1.22 ms, 2167.1 req/s, 1 SQL calls/request
+2026-12-23T02:36:42.921Z baseliner: control-segment-3
+2026-12-23T02:38:45.885Z baseliner: control-segment-3 p95 1.32 ms, 2063.1 req/s, 1 SQL calls/request
+2026-12-23T02:39:25.220Z fixer: fix-1
+2026-12-23T02:39:53.861Z fixer: fix-1: tirion proposed a candidate patch
+2026-12-23T02:40:22.502Z fixer: lint passed on candidate patch
+2026-12-23T02:41:19.783Z soaker: verify-1
+2026-12-23T02:41:48.424Z baseliner: verify-1-segment-1
+2026-12-23T02:44:13.346Z baseliner: verify-1-segment-1 p95 7.90 ms, 543.2 req/s, 1 SQL calls/request
+2026-12-23T02:44:25.948Z baseliner: verify-1-segment-2
+2026-12-23T02:46:50.870Z baseliner: verify-1-segment-2 p95 8.05 ms, 537.4 req/s, 1 SQL calls/request
+2026-12-23T02:47:03.472Z baseliner: verify-1-segment-3
+2026-12-23T02:49:28.394Z baseliner: verify-1-segment-3 p95 8.19 ms, 531.6 req/s, 1 SQL calls/request
+2026-12-23T02:49:40.996Z baseliner: verify-1-segment-4
+2026-12-23T02:52:05.918Z baseliner: verify-1-segment-4 p95 8.34 ms, 525.8 req/s, 1 SQL calls/request
+2026-12-23T02:53:15.805Z soaker: guard-1
+2026-12-23T02:54:13.087Z baseliner: guard-1-segment-1
+2026-12-23T02:56:33.618Z baseliner: guard-1-segment-1 p95 0.99 ms, 2483.0 req/s, 1 SQL calls/request
+2026-12-23T02:56:45.838Z baseliner: guard-1-segment-2
+2026-12-23T02:59:06.369Z baseliner: guard-1-segment-2 p95 1.08 ms, 2369.3 req/s, 1 SQL calls/request
+2026-12-23T02:59:18.589Z baseliner: guard-1-segment-3
+2026-12-23T03:01:39.120Z baseliner: guard-1-segment-3 p95 1.17 ms, 2255.6 req/s, 1 SQL calls/request
+2026-12-23T03:02:19.982Z baseliner: control /api clean; no regression
+2026-12-23T03:04:14.546Z reporter: morning report written to runs/live/2026-12-23-001-route-a89faab1036a/morning.json (LOCAL_ONLY)
+2026-12-23T03:04:43.187Z crew: Run ID: 2026-12-23-001-route-406204fa4002
+2026-12-23T03:05:17.794Z explorer: pin
+2026-12-23T03:05:52.402Z explorer: pinned app 37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5
+2026-12-23T03:06:27.010Z explorer: explore
+2026-12-23T03:06:44.314Z explorer: tirion route inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-23T03:07:01.617Z explorer: selected primary /api/orders
+2026-12-23T03:07:18.921Z explorer: selected control /api
+2026-12-23T03:08:10.833Z soaker: baseline
+2026-12-23T03:08:28.137Z soaker: prepared k6 workload for /api/orders (5 VUs, 300s segments)
+2026-12-23T03:09:20.048Z baseliner: baseline-segment-1
+2026-12-23T03:11:59.243Z baseliner: baseline-segment-1 p95 40.57 ms, 213.9 req/s, 1 SQL calls/request
+2026-12-23T03:12:13.086Z baseliner: baseline-segment-2
+2026-12-23T03:14:52.281Z baseliner: baseline-segment-2 p95 41.32 ms, 211.6 req/s, 1 SQL calls/request
+2026-12-23T03:15:06.124Z baseliner: baseline-segment-3
+2026-12-23T03:17:45.319Z baseliner: baseline-segment-3 p95 42.08 ms, 209.4 req/s, 1 SQL calls/request
+2026-12-23T03:17:59.162Z baseliner: baseline-segment-4
+2026-12-23T03:20:38.357Z baseliner: baseline-segment-4 p95 42.83 ms, 207.1 req/s, 1 SQL calls/request
+2026-12-23T03:21:26.811Z baseliner: Baseline /api/orders: p95 41.70 ms, 1 SQL calls/request
+2026-12-23T03:22:01.418Z soaker: control
+2026-12-23T03:23:10.634Z baseliner: control-segment-1
+2026-12-23T03:25:39.216Z baseliner: control-segment-1 p95 1.12 ms, 2271.1 req/s, 1 SQL calls/request
+2026-12-23T03:25:52.136Z baseliner: control-segment-2
+2026-12-23T03:28:20.718Z baseliner: control-segment-2 p95 1.22 ms, 2167.1 req/s, 1 SQL calls/request
+2026-12-23T03:28:33.638Z baseliner: control-segment-3
+2026-12-23T03:31:02.220Z baseliner: control-segment-3 p95 1.32 ms, 2063.1 req/s, 1 SQL calls/request
+2026-12-23T03:31:49.750Z fixer: fix-1
+2026-12-23T03:32:24.358Z fixer: fix-1: tirion proposed a candidate patch
+2026-12-23T03:32:58.965Z fixer: lint passed on candidate patch
+2026-12-23T03:34:08.181Z soaker: verify-1
+2026-12-23T03:34:42.788Z baseliner: verify-1-segment-1
+2026-12-23T03:37:37.903Z baseliner: verify-1-segment-1 p95 36.20 ms, 227.7 req/s, 1 SQL calls/request
+2026-12-23T03:37:53.130Z baseliner: verify-1-segment-2
+2026-12-23T03:40:48.245Z baseliner: verify-1-segment-2 p95 36.87 ms, 225.3 req/s, 1 SQL calls/request
+2026-12-23T03:40:49.245Z crew: received SIGINT; aborting after current checkpoint
+2026-12-23T03:40:49.245Z crew: Interrupted; resume with the same run ID
+2026-12-23T03:41:23.245Z crew: resumed 2026-12-23-001-route-406204fa4002 from checkpoint .step-verify-1-segment-2.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-pin.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-explore.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-baseline-segment-1.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-baseline-segment-2.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-baseline-segment-3.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-baseline-segment-4.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-baseline.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-control-segment-1.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-control-segment-2.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-control-segment-3.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-control.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-fix-1.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-verify-1-segment-1.json
+2026-12-23T03:41:23.245Z crew: replayed checkpoint .step-verify-1-segment-2.json
+2026-12-23T03:41:03.472Z baseliner: verify-1-segment-3
+2026-12-23T03:43:58.587Z baseliner: verify-1-segment-3 p95 37.53 ms, 222.9 req/s, 1 SQL calls/request
+2026-12-23T03:44:13.814Z baseliner: verify-1-segment-4
+2026-12-23T03:47:08.929Z baseliner: verify-1-segment-4 p95 38.20 ms, 220.5 req/s, 1 SQL calls/request
+2026-12-23T03:48:33.374Z soaker: guard-1
+2026-12-23T03:49:42.589Z baseliner: guard-1-segment-1
+2026-12-23T03:52:32.397Z baseliner: guard-1-segment-1 p95 0.99 ms, 2483.0 req/s, 1 SQL calls/request
+2026-12-23T03:52:47.163Z baseliner: guard-1-segment-2
+2026-12-23T03:55:36.971Z baseliner: guard-1-segment-2 p95 1.08 ms, 2369.3 req/s, 1 SQL calls/request
+2026-12-23T03:55:51.737Z baseliner: guard-1-segment-3
+2026-12-23T03:58:41.545Z baseliner: guard-1-segment-3 p95 1.17 ms, 2255.6 req/s, 1 SQL calls/request
+2026-12-23T03:59:30.921Z baseliner: control /api clean; no regression
+2026-12-23T04:01:49.352Z reporter: morning report written to runs/live/2026-12-23-001-route-406204fa4002/morning.json (LOCAL_ONLY)
+2026-12-23T04:02:23.960Z crew: Run ID: 2026-12-23-001-route-4f10f6484461
+2026-12-23T04:02:52.600Z explorer: pin
+2026-12-23T04:03:21.241Z explorer: pinned app 37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5
+2026-12-23T04:03:49.882Z explorer: explore
+2026-12-23T04:04:04.203Z explorer: tirion route inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-23T04:04:18.523Z explorer: selected primary /api/orders/:id/receipt
+2026-12-23T04:04:32.843Z explorer: selected control /api
+2026-12-23T04:05:15.805Z soaker: baseline
+2026-12-23T04:05:30.125Z soaker: prepared k6 workload for /api/orders/:id/receipt (5 VUs, 300s segments)
+2026-12-23T04:06:13.087Z baseliner: baseline-segment-1
+2026-12-23T04:08:24.835Z baseliner: baseline-segment-1 p95 4.79 ms, 798.1 req/s, 2 SQL calls/request
+2026-12-23T04:08:36.291Z baseliner: baseline-segment-2
+2026-12-23T04:10:48.039Z baseliner: baseline-segment-2 p95 4.88 ms, 789.6 req/s, 2 SQL calls/request
+2026-12-23T04:10:59.495Z baseliner: baseline-segment-3
+2026-12-23T04:13:11.243Z baseliner: baseline-segment-3 p95 4.96 ms, 781.2 req/s, 2 SQL calls/request
+2026-12-23T04:13:22.699Z baseliner: baseline-segment-4
+2026-12-23T04:15:34.447Z baseliner: baseline-segment-4 p95 5.05 ms, 772.7 req/s, 2 SQL calls/request
+2026-12-23T04:16:14.545Z baseliner: Baseline /api/orders/:id/receipt: p95 4.92 ms, 2 SQL calls/request
+2026-12-23T04:16:43.186Z soaker: control
+2026-12-23T04:17:40.468Z baseliner: control-segment-1
+2026-12-23T04:19:43.432Z baseliner: control-segment-1 p95 1.12 ms, 2271.1 req/s, 1 SQL calls/request
+2026-12-23T04:19:54.125Z baseliner: control-segment-2
+2026-12-23T04:21:57.089Z baseliner: control-segment-2 p95 1.22 ms, 2167.1 req/s, 1 SQL calls/request
+2026-12-23T04:22:07.782Z baseliner: control-segment-3
+2026-12-23T04:24:10.746Z baseliner: control-segment-3 p95 1.32 ms, 2063.1 req/s, 1 SQL calls/request
+2026-12-23T04:24:50.081Z fixer: fix-1
+2026-12-23T04:25:18.722Z fixer: fix-1: tirion proposed a candidate patch
+2026-12-23T04:25:47.363Z fixer: lint passed on candidate patch
+2026-12-23T04:26:44.644Z soaker: verify-1
+2026-12-23T04:27:13.285Z baseliner: verify-1-segment-1
+2026-12-23T04:29:38.207Z baseliner: verify-1-segment-1 p95 4.23 ms, 826.1 req/s, 1 SQL calls/request
+2026-12-23T04:29:50.809Z baseliner: verify-1-segment-2
+2026-12-23T04:32:15.731Z baseliner: verify-1-segment-2 p95 4.31 ms, 817.3 req/s, 1 SQL calls/request
+2026-12-23T04:32:28.333Z baseliner: verify-1-segment-3
+2026-12-23T04:34:53.255Z baseliner: verify-1-segment-3 p95 4.39 ms, 808.5 req/s, 1 SQL calls/request
+2026-12-23T04:35:05.857Z baseliner: verify-1-segment-4
+2026-12-23T04:37:30.779Z baseliner: verify-1-segment-4 p95 4.47 ms, 799.7 req/s, 1 SQL calls/request
+2026-12-23T04:38:40.666Z soaker: guard-1
+2026-12-23T04:39:37.948Z baseliner: guard-1-segment-1
+2026-12-23T04:41:58.479Z baseliner: guard-1-segment-1 p95 0.99 ms, 2483.0 req/s, 1 SQL calls/request
+2026-12-23T04:42:10.699Z baseliner: guard-1-segment-2
+2026-12-23T04:44:31.230Z baseliner: guard-1-segment-2 p95 1.08 ms, 2369.3 req/s, 1 SQL calls/request
+2026-12-23T04:44:43.450Z baseliner: guard-1-segment-3
+2026-12-23T04:47:03.981Z baseliner: guard-1-segment-3 p95 1.17 ms, 2255.6 req/s, 1 SQL calls/request
+2026-12-23T04:47:44.843Z baseliner: control /api clean; no regression
+2026-12-23T04:49:39.407Z reporter: morning report written to runs/live/2026-12-23-001-route-4f10f6484461/morning.json (NEEDS_HUMAN)
+2026-12-23T04:50:08.048Z crew: Run ID: 2026-12-23-001-route-0f6254b6a009
+2026-12-23T04:50:42.655Z explorer: pin
+2026-12-23T04:51:17.263Z explorer: pinned app 37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5
+2026-12-23T04:51:51.871Z explorer: explore
+2026-12-23T04:52:09.175Z explorer: tirion route inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-23T04:52:26.478Z explorer: selected primary /api/admin/dashboard
+2026-12-23T04:52:43.782Z explorer: selected control /api
+2026-12-23T04:53:35.694Z soaker: baseline
+2026-12-23T04:53:52.998Z soaker: prepared k6 workload for /api/admin/dashboard (5 VUs, 300s segments)
+2026-12-23T04:54:44.909Z baseliner: baseline-segment-1
+2026-12-23T04:57:24.104Z baseliner: baseline-segment-1 p95 66.57 ms, 144.9 req/s, 1 SQL calls/request
+2026-12-23T04:57:37.947Z baseliner: baseline-segment-2
+2026-12-23T05:00:17.142Z baseliner: baseline-segment-2 p95 67.80 ms, 143.4 req/s, 1 SQL calls/request
+2026-12-23T05:00:30.985Z baseliner: baseline-segment-3
+2026-12-23T05:03:10.180Z baseliner: baseline-segment-3 p95 69.04 ms, 141.8 req/s, 1 SQL calls/request
+2026-12-23T05:03:24.023Z baseliner: baseline-segment-4
+2026-12-23T05:06:03.218Z baseliner: baseline-segment-4 p95 70.27 ms, 140.3 req/s, 1 SQL calls/request
+2026-12-23T05:06:51.672Z baseliner: Baseline /api/admin/dashboard: p95 68.42 ms, 1 SQL calls/request
+2026-12-23T05:07:26.279Z soaker: control
+2026-12-23T05:08:35.495Z baseliner: control-segment-1
+2026-12-23T05:11:04.077Z baseliner: control-segment-1 p95 1.12 ms, 2271.1 req/s, 1 SQL calls/request
+2026-12-23T05:11:16.997Z baseliner: control-segment-2
+2026-12-23T05:13:45.579Z baseliner: control-segment-2 p95 1.22 ms, 2167.1 req/s, 1 SQL calls/request
+2026-12-23T05:13:58.499Z baseliner: control-segment-3
+2026-12-23T05:16:27.081Z baseliner: control-segment-3 p95 1.32 ms, 2063.1 req/s, 1 SQL calls/request
+2026-12-23T05:17:14.611Z fixer: fix-1
+2026-12-23T05:17:49.219Z fixer: fix-1: tirion proposed a candidate patch
+2026-12-23T05:18:23.826Z fixer: lint passed on candidate patch
+2026-12-23T05:19:33.042Z soaker: verify-1
+2026-12-23T05:20:07.649Z baseliner: verify-1-segment-1
+2026-12-23T05:23:02.764Z baseliner: verify-1-segment-1 p95 19.31 ms, 392.7 req/s, 1 SQL calls/request
+2026-12-23T05:23:17.991Z baseliner: verify-1-segment-2
+2026-12-23T05:26:13.106Z baseliner: verify-1-segment-2 p95 19.67 ms, 388.5 req/s, 1 SQL calls/request
+2026-12-23T05:26:28.333Z baseliner: verify-1-segment-3
+2026-12-23T05:29:23.448Z baseliner: verify-1-segment-3 p95 20.03 ms, 384.3 req/s, 1 SQL calls/request
+2026-12-23T05:29:38.675Z baseliner: verify-1-segment-4
+2026-12-23T05:32:33.790Z baseliner: verify-1-segment-4 p95 20.39 ms, 380.1 req/s, 1 SQL calls/request
+2026-12-23T05:33:58.235Z soaker: guard-1
+2026-12-23T05:35:07.450Z baseliner: guard-1-segment-1
+2026-12-23T05:37:57.258Z baseliner: guard-1-segment-1 p95 0.99 ms, 2483.0 req/s, 1 SQL calls/request
+2026-12-23T05:37:58.258Z crew: SIGKILL sent to 2026-12-23-001-route-0f6254b6a009 during guard-1-segment-2; journal lock released
+2026-12-23T05:38:39.258Z crew: resumed 2026-12-23-001-route-0f6254b6a009 from checkpoint .step-guard-1-segment-1.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-pin.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-explore.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-baseline-segment-1.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-baseline-segment-2.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-baseline-segment-3.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-baseline-segment-4.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-baseline.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-control-segment-1.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-control-segment-2.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-control-segment-3.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-control.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-fix-1.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-verify-1-segment-1.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-verify-1-segment-2.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-verify-1-segment-3.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-verify-1-segment-4.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-verify-1.json
+2026-12-23T05:38:39.258Z crew: replayed checkpoint .step-guard-1-segment-1.json
+2026-12-23T05:38:12.024Z baseliner: guard-1-segment-2
+2026-12-23T05:41:01.832Z baseliner: guard-1-segment-2 p95 1.08 ms, 2369.3 req/s, 1 SQL calls/request
+2026-12-23T05:41:16.598Z baseliner: guard-1-segment-3
+2026-12-23T05:44:06.406Z baseliner: guard-1-segment-3 p95 1.17 ms, 2255.6 req/s, 1 SQL calls/request
+2026-12-23T05:44:55.782Z baseliner: control /api clean; no regression
+2026-12-23T05:46:04.997Z reporter: Pull request: https://github.com/skndash96/sponge-demo-app/pull/8
+2026-12-23T05:47:14.213Z reporter: morning report written to runs/live/2026-12-23-001-route-0f6254b6a009/morning.json (PUBLISHED)
+2026-12-23T05:47:48.821Z crew: Run ID: 2026-12-23-001-route-6b90bb767640
+2026-12-23T05:48:17.461Z explorer: pin
+2026-12-23T05:48:46.102Z explorer: pinned app 37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5
+2026-12-23T05:49:14.743Z explorer: explore
+2026-12-23T05:49:29.064Z explorer: tirion route inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-23T05:49:43.384Z explorer: selected primary /api/checkout
+2026-12-23T05:49:57.704Z explorer: selected control /api
+2026-12-23T05:50:40.666Z soaker: baseline
+2026-12-23T05:50:54.986Z soaker: prepared k6 workload for /api/checkout (5 VUs, 300s segments)
+2026-12-23T05:51:37.948Z baseliner: baseline-segment-1
+2026-12-23T05:53:49.696Z baseliner: baseline-segment-1 p95 51.47 ms, 179.3 req/s, 14 SQL calls/request
+2026-12-23T05:54:01.152Z baseliner: baseline-segment-2
+2026-12-23T05:56:12.900Z baseliner: baseline-segment-2 p95 52.42 ms, 177.4 req/s, 14 SQL calls/request
+2026-12-23T05:56:24.356Z baseliner: baseline-segment-3
+2026-12-23T05:58:36.104Z baseliner: baseline-segment-3 p95 53.38 ms, 175.4 req/s, 14 SQL calls/request
+2026-12-23T05:58:47.560Z baseliner: baseline-segment-4
+2026-12-23T06:00:59.308Z baseliner: baseline-segment-4 p95 54.33 ms, 173.5 req/s, 14 SQL calls/request
+2026-12-23T06:01:39.406Z baseliner: Baseline /api/checkout: p95 52.90 ms, 14 SQL calls/request
+2026-12-23T06:02:08.047Z soaker: control
+2026-12-23T06:03:05.329Z baseliner: control-segment-1
+2026-12-23T06:05:08.293Z baseliner: control-segment-1 p95 1.12 ms, 2271.1 req/s, 1 SQL calls/request
+2026-12-23T06:05:18.986Z baseliner: control-segment-2
+2026-12-23T06:07:21.950Z baseliner: control-segment-2 p95 1.22 ms, 2167.1 req/s, 1 SQL calls/request
+2026-12-23T06:07:32.643Z baseliner: control-segment-3
+2026-12-23T06:09:35.607Z baseliner: control-segment-3 p95 1.32 ms, 2063.1 req/s, 1 SQL calls/request
+2026-12-23T06:10:14.942Z fixer: fix-1
+2026-12-23T06:10:43.583Z fixer: fix-1: tirion proposed a candidate patch
+2026-12-23T06:11:12.224Z fixer: lint passed on candidate patch
+2026-12-23T06:12:09.505Z soaker: verify-1
+2026-12-23T06:12:38.146Z baseliner: verify-1-segment-1
+2026-12-23T06:15:03.068Z baseliner: verify-1-segment-1 p95 13.87 ms, 399.2 req/s, 5 SQL calls/request
+2026-12-23T06:15:15.670Z baseliner: verify-1-segment-2
+2026-12-23T06:17:40.592Z baseliner: verify-1-segment-2 p95 14.12 ms, 394.9 req/s, 5 SQL calls/request
+2026-12-23T06:17:53.194Z baseliner: verify-1-segment-3
+2026-12-23T06:20:18.116Z baseliner: verify-1-segment-3 p95 14.38 ms, 390.7 req/s, 5 SQL calls/request
+2026-12-23T06:20:30.718Z baseliner: verify-1-segment-4
+2026-12-23T06:22:55.640Z baseliner: verify-1-segment-4 p95 14.63 ms, 386.4 req/s, 5 SQL calls/request
+2026-12-23T06:24:05.527Z soaker: guard-1
+2026-12-23T06:25:02.809Z baseliner: guard-1-segment-1
+2026-12-23T06:27:23.340Z baseliner: guard-1-segment-1 p95 0.99 ms, 2483.0 req/s, 1 SQL calls/request
+2026-12-23T06:27:35.560Z baseliner: guard-1-segment-2
+2026-12-23T06:29:56.091Z baseliner: guard-1-segment-2 p95 1.08 ms, 2369.3 req/s, 1 SQL calls/request
+2026-12-23T06:30:08.311Z baseliner: guard-1-segment-3
+2026-12-23T06:32:28.842Z baseliner: guard-1-segment-3 p95 1.17 ms, 2255.6 req/s, 1 SQL calls/request
+2026-12-23T06:33:09.704Z baseliner: control /api clean; no regression
+2026-12-23T06:34:06.986Z reporter: Pull request: https://github.com/skndash96/sponge-demo-app/pull/9
+2026-12-23T06:35:04.268Z reporter: morning report written to runs/live/2026-12-23-001-route-6b90bb767640/morning.json (PUBLISHED)
+2026-12-23T06:35:32.909Z crew: Run ID: 2026-12-23-001-route-a9bfcf7837c6
+2026-12-23T06:36:01.549Z explorer: pin
+2026-12-23T06:36:30.190Z explorer: pinned app 37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5
+2026-12-23T06:36:58.831Z explorer: explore
+2026-12-23T06:37:13.152Z explorer: tirion route inventory confirmed 10 routes at 37d9559ce7cf
+2026-12-23T06:37:27.472Z explorer: selected primary /api/customers/:id/orders
+2026-12-23T06:37:41.793Z explorer: selected control /api
+2026-12-23T06:38:24.754Z soaker: baseline
+2026-12-23T06:38:39.074Z soaker: prepared k6 workload for /api/customers/:id/orders (5 VUs, 300s segments)
+2026-12-23T06:39:22.036Z baseliner: baseline-segment-1
+2026-12-23T06:41:33.784Z baseliner: baseline-segment-1 p95 48.39 ms, 62.2 req/s, 42 SQL calls/request
+2026-12-23T06:41:45.240Z baseliner: baseline-segment-2
+2026-12-23T06:43:56.988Z baseliner: baseline-segment-2 p95 49.28 ms, 61.5 req/s, 42 SQL calls/request
+2026-12-23T06:44:08.444Z baseliner: baseline-segment-3
+2026-12-23T06:46:20.192Z baseliner: baseline-segment-3 p95 50.18 ms, 60.9 req/s, 42 SQL calls/request
+2026-12-23T06:46:31.648Z baseliner: baseline-segment-4
+2026-12-23T06:48:43.396Z baseliner: baseline-segment-4 p95 51.07 ms, 60.2 req/s, 42 SQL calls/request
+2026-12-23T06:49:23.495Z baseliner: Baseline /api/customers/:id/orders: p95 49.73 ms, 42 SQL calls/request
+2026-12-23T06:49:52.136Z soaker: control
+2026-12-23T06:50:49.418Z baseliner: control-segment-1
+2026-12-23T06:52:52.382Z baseliner: control-segment-1 p95 1.12 ms, 2271.1 req/s, 1 SQL calls/request
+2026-12-23T06:53:03.075Z baseliner: control-segment-2
+2026-12-23T06:55:06.039Z baseliner: control-segment-2 p95 1.22 ms, 2167.1 req/s, 1 SQL calls/request
+2026-12-23T06:55:16.732Z baseliner: control-segment-3
+2026-12-23T06:57:19.696Z baseliner: control-segment-3 p95 1.32 ms, 2063.1 req/s, 1 SQL calls/request
+2026-12-23T06:57:59.031Z fixer: fix-1
+2026-12-23T06:58:27.672Z fixer: fix-1: tirion proposed a candidate patch
+2026-12-23T06:58:56.313Z fixer: lint passed on candidate patch
+2026-12-23T06:59:53.595Z soaker: verify-1
+2026-12-23T07:00:22.236Z baseliner: verify-1-segment-1
+2026-12-23T07:02:47.159Z baseliner: verify-1-segment-1 p95 5.59 ms, 445.9 req/s, 3 SQL calls/request
+2026-12-23T07:02:59.761Z baseliner: verify-1-segment-2
+2026-12-23T07:05:24.684Z baseliner: verify-1-segment-2 p95 5.70 ms, 441.2 req/s, 3 SQL calls/request
+2026-12-23T07:05:37.286Z baseliner: verify-1-segment-3
+2026-12-23T07:08:02.209Z baseliner: verify-1-segment-3 p95 5.80 ms, 436.4 req/s, 3 SQL calls/request
+2026-12-23T07:08:14.811Z baseliner: verify-1-segment-4
+2026-12-23T07:10:39.734Z baseliner: verify-1-segment-4 p95 5.91 ms, 431.7 req/s, 3 SQL calls/request
+2026-12-23T07:11:49.618Z soaker: guard-1
+2026-12-23T07:12:46.899Z baseliner: guard-1-segment-1
+2026-12-23T07:15:07.430Z baseliner: guard-1-segment-1 p95 0.99 ms, 2483.0 req/s, 1 SQL calls/request
+2026-12-23T07:15:19.650Z baseliner: guard-1-segment-2
+2026-12-23T07:17:40.181Z baseliner: guard-1-segment-2 p95 1.08 ms, 2369.3 req/s, 1 SQL calls/request
+2026-12-23T07:17:52.401Z baseliner: guard-1-segment-3
+2026-12-23T07:25:12.932Z baseliner: guard-1-segment-3 p95 1.17 ms, 2255.6 req/s, 1 SQL calls/request
+2026-12-23T07:25:53.795Z baseliner: control /api clean; no regression
+2026-12-23T07:26:51.077Z reporter: Pull request: https://github.com/skndash96/sponge-demo-app/pull/7
+2026-12-23T07:27:48.359Z reporter: morning report written to runs/live/2026-12-23-001-route-a9bfcf7837c6/morning.json (PUBLISHED)

@@ -1,0 +1,162 @@
+{
+  "step": "baseline",
+  "result": {
+    "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+    "route": {
+      "id": "route-406204fa4002021834daa8b88454c11fb50226f8e3abb89db730061eb6d66e6b",
+      "method": "GET",
+      "path": "/api/orders",
+      "source": "src/app.js"
+    },
+    "script": {
+      "endpointId": "route-406204fa4002021834daa8b88454c11fb50226f8e3abb89db730061eb6d66e6b",
+      "path": "perf/k6/-api-orders.js",
+      "validation": "passed"
+    },
+    "seconds": 300,
+    "vus": 5,
+    "requests": 252600,
+    "p95": 41.7,
+    "noise": 0.4,
+    "requestsPerSecond": 210.5,
+    "queriesPerRequest": 1,
+    "error": false,
+    "latencyMs": {
+      "mean": 26.5521,
+      "p50": 23.5542,
+      "p95": 42.8259,
+      "p99": 59.0997
+    },
+    "startedAt": "2026-12-23T03:09:20.048Z",
+    "finishedAt": "2026-12-23T03:20:38.357Z",
+    "profile": {
+      "cpuMs": 17396,
+      "rssBytes": 95428871,
+      "queries": 62127,
+      "databaseMs": 59021,
+      "statements": [
+        {
+          "fingerprint": "FROM orders#31be820c7f41",
+          "calls": 62127,
+          "totalMs": 400719.15,
+          "maxMs": 18.22
+        }
+      ]
+    },
+    "degradationAt": null,
+    "samples": [
+      {
+        "requests": 64173,
+        "requestsPerSecond": 213.9101,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 25.1559,
+          "p50": 22.3158,
+          "p95": 40.5741,
+          "p99": 55.9923
+        },
+        "startedAt": "2026-12-23T03:09:20.048Z",
+        "finishedAt": "2026-12-23T03:11:59.243Z",
+        "profile": {
+          "cpuMs": 17968,
+          "rssBytes": 92283143,
+          "queries": 64173,
+          "databaseMs": 60964,
+          "statements": [
+            {
+              "fingerprint": "FROM orders#31be820c7f41",
+              "calls": 64173,
+              "totalMs": 413915.85,
+              "maxMs": 18.22
+            }
+          ]
+        }
+      },
+      {
+        "requests": 63491,
+        "requestsPerSecond": 211.6367,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 25.6213,
+          "p50": 22.7286,
+          "p95": 41.3247,
+          "p99": 57.0281
+        },
+        "startedAt": "2026-12-23T03:12:13.086Z",
+        "finishedAt": "2026-12-23T03:14:52.281Z",
+        "profile": {
+          "cpuMs": 17777,
+          "rssBytes": 93331719,
+          "queries": 63491,
+          "databaseMs": 60316,
+          "statements": [
+            {
+              "fingerprint": "FROM orders#31be820c7f41",
+              "calls": 63491,
+              "totalMs": 409516.95,
+              "maxMs": 18.22
+            }
+          ]
+        }
+      },
+      {
+        "requests": 62809,
+        "requestsPerSecond": 209.3633,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 26.0867,
+          "p50": 23.1414,
+          "p95": 42.0753,
+          "p99": 58.0639
+        },
+        "startedAt": "2026-12-23T03:15:06.124Z",
+        "finishedAt": "2026-12-23T03:17:45.319Z",
+        "profile": {
+          "cpuMs": 17587,
+          "rssBytes": 94380295,
+          "queries": 62809,
+          "databaseMs": 59669,
+          "statements": [
+            {
+              "fingerprint": "FROM orders#31be820c7f41",
+              "calls": 62809,
+              "totalMs": 405118.05,
+              "maxMs": 18.22
+            }
+          ]
+        }
+      },
+      {
+        "requests": 62127,
+        "requestsPerSecond": 207.0899,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 26.5521,
+          "p50": 23.5542,
+          "p95": 42.8259,
+          "p99": 59.0997
+        },
+        "startedAt": "2026-12-23T03:17:59.162Z",
+        "finishedAt": "2026-12-23T03:20:38.357Z",
+        "profile": {
+          "cpuMs": 17396,
+          "rssBytes": 95428871,
+          "queries": 62127,
+          "databaseMs": 59021,
+          "statements": [
+            {
+              "fingerprint": "FROM orders#31be820c7f41",
+              "calls": 62127,
+              "totalMs": 400719.15,
+              "maxMs": 18.22
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

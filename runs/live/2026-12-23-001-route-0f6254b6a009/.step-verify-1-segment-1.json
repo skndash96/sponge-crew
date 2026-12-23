@@ -1,0 +1,31 @@
+{
+  "step": "verify-1-segment-1",
+  "result": {
+    "requests": 117798,
+    "requestsPerSecond": 392.6597,
+    "failureRate": 0,
+    "failedChecks": 0,
+    "latencyMs": {
+      "mean": 11.9747,
+      "p50": 10.6228,
+      "p95": 19.3141,
+      "p99": 26.6535
+    },
+    "startedAt": "2026-12-23T05:20:07.649Z",
+    "finishedAt": "2026-12-23T05:23:02.764Z",
+    "profile": {
+      "cpuMs": 32983,
+      "rssBytes": 92283143,
+      "queries": 117798,
+      "databaseMs": 111908,
+      "statements": [
+        {
+          "fingerprint": "FROM orders LEFT JOIN order_items#91ac3e0f1b2c",
+          "calls": 117798,
+          "totalMs": 1745766.36,
+          "maxMs": 42.19
+        }
+      ]
+    }
+  }
+}

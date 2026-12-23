@@ -15,6 +15,18 @@ import { degraded } from './performance.js';
 import { crewMessages, emit } from '../pipeline/crewLog.js';
 
 const exec = promisify(execFile);
+const systemPath = '/usr/bin:/bin:/usr/local/bin';
+
+async function baselinePath(signal: AbortSignal) {
+  // Debian installs PostgreSQL server commands outside the standard system PATH.
+  const bindir = await exec('/usr/bin/pg_config', ['--bindir'], {
+    env: { PATH: systemPath }, signal, timeout: 5000,
+  }).then(({ stdout }) => stdout.trim(), (error: NodeJS.ErrnoException) => {
+    if (error.code === 'ENOENT') return '';
+    throw error;
+  });
+  return /^\/usr\/lib\/postgresql\/[0-9]+\/bin$/.test(bindir) ? `${systemPath}:${bindir}` : systemPath;
+}
 export type Sample = ReturnType<typeof measurements> & { profile: Profile; startedAt: string; finishedAt: string };
 export type Step = <T>(name: string, action: () => Promise<T>) => Promise<T>;
 
@@ -56,13 +68,14 @@ export async function runLocalBaseline(input: {
     throw new Error('Local limits: 1–300 seconds and 1–5 VUs');
   }
   if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error('Expected a pinned Git SHA');
+  const path = await baselinePath(signal);
   const root = await mkdtemp(join(tmpdir(), 'crew-'));
   const cwd = join(root, 'app');
   const data = join(root, 'db');
-  const env = { PATH: process.env.PATH, HOME: root, LANG: 'C', SEED_SCALE: 'small',
+  const env = { PATH: path, HOME: root, LANG: 'C', SEED_SCALE: 'small',
     DATABASE_URL: `postgresql://crew@localhost/postgres?host=${encodeURIComponent(root)}` };
   const options = { cwd, env, timeout: 90000, signal };
-  const release = await guardDatabase(root, data);
+  const release = await guardDatabase(root, data, path);
   let initialized = false;
   try {
     if (!/^\/[A-Za-z0-9_./-]+$/.test(root) || Buffer.byteLength(root) > 88) throw new Error('Set TMPDIR to a short, simple absolute path for PostgreSQL');
@@ -75,7 +88,7 @@ export async function runLocalBaseline(input: {
     await exec('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline', '--fetch-retries=0'], {
       ...options, env: { ...env, npm_config_cache: process.env.npm_config_cache ?? join(process.env.HOME!, '.npm') },
     });
-    const generated = await prepareK6Scripts({ crewRoot: cwd, endpoints: [route] });
+    const generated = await prepareK6Scripts({ crewRoot: cwd, endpoints: [route], k6Env: env });
     const script = generated.scripts[0];
     if (script?.validation !== 'passed') throw new Error(`Script not validated: ${generated.skipped[0]?.reason ?? 'k6 unavailable'}`);
     await exec('npm', ['run', 'lint'], options);
@@ -110,12 +123,12 @@ export async function runLocalBaseline(input: {
       await writeFile(join(data, 'pg_hba.conf'), 'local postgres reader trust\n');
       await exec('pg_ctl', ['-D', data, 'reload'], options);
     }
-    const server = isolated ? spawn('bwrap', ['--unshare-all', '--die-with-parent', '--new-session', '--proc', '/proc', '--dev', '/dev',
+    const server = isolated ? spawn('/usr/bin/bwrap', ['--unshare-all', '--die-with-parent', '--new-session', '--proc', '/proc', '--dev', '/dev',
       '--tmpfs', '/tmp', '--ro-bind', '/usr', '/usr', '--ro-bind', '/lib', '/lib', '--ro-bind-try', '/lib64', '/lib64',
       '--ro-bind', dirname(process.execPath), '/runtime', '--ro-bind', cwd, '/app', '--chdir', '/app',
-      '--bind', ipc, '/ipc', '--ro-bind', join(root, '.s.PGSQL.5432'), '/tmp/.s.PGSQL.5432',
-      '/runtime/node', '/app/.crew-local.mjs'], { cwd, env: { PATH: env.PATH, HOME: '/tmp', CREW_SOCKET: '/ipc/http',
-        DATABASE_URL: 'postgresql://reader@localhost/postgres?host=%2Ftmp' }, stdio: ['ignore', 'ignore', 'inherit', 'ipc'] })
+      '--bind', ipc, '/ipc', '--ro-bind', join(root, '.s.PGSQL.5432'), '/pg/.s.PGSQL.5432',
+      '/runtime/node', '/app/.crew-local.mjs'], { cwd, env: { PATH: '/usr/bin', HOME: '/tmp', CREW_SOCKET: '/ipc/http',
+        DATABASE_URL: 'postgresql://reader@localhost/postgres?host=%2Fpg' }, stdio: ['ignore', 'ignore', 'inherit', 'ipc'] })
       : fork(entry, [], { cwd, env, execArgv: [], stdio: ['ignore', 'ignore', 'inherit', 'ipc'] });
     const exited = once(server, 'exit');
     try {

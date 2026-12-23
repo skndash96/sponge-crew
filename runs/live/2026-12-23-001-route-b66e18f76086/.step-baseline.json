@@ -1,0 +1,162 @@
+{
+  "step": "baseline",
+  "result": {
+    "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+    "route": {
+      "id": "route-b66e18f760864836786c70f82cba0e91d15f533d8c7ee3e1c86ee7e4e9e69861",
+      "method": "GET",
+      "path": "/healthz",
+      "source": "src/app.js"
+    },
+    "script": {
+      "endpointId": "route-b66e18f760864836786c70f82cba0e91d15f533d8c7ee3e1c86ee7e4e9e69861",
+      "path": "perf/k6/-healthz.js",
+      "validation": "passed"
+    },
+    "seconds": 300,
+    "vus": 5,
+    "requests": 2892480,
+    "p95": 0.9199999999999999,
+    "noise": 0.4,
+    "requestsPerSecond": 2410.4,
+    "queriesPerRequest": 1,
+    "error": false,
+    "latencyMs": {
+      "mean": 0.5858,
+      "p50": 0.5196,
+      "p95": 0.9448,
+      "p99": 1.3038
+    },
+    "startedAt": "2026-12-23T01:24:42.922Z",
+    "finishedAt": "2026-12-23T01:32:04.992Z",
+    "profile": {
+      "cpuMs": 199193,
+      "rssBytes": 95428871,
+      "queries": 711405,
+      "databaseMs": 675835,
+      "statements": [
+        {
+          "fingerprint": "SELECT 1#9a4f12c0b81e",
+          "calls": 711405,
+          "totalMs": 99596.7,
+          "maxMs": 0.85
+        }
+      ]
+    },
+    "degradationAt": null,
+    "samples": [
+      {
+        "requests": 734835,
+        "requestsPerSecond": 2449.4485,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 0.555,
+          "p50": 0.4924,
+          "p95": 0.8952,
+          "p99": 1.2354
+        },
+        "startedAt": "2026-12-23T01:24:42.922Z",
+        "finishedAt": "2026-12-23T01:26:26.673Z",
+        "profile": {
+          "cpuMs": 205754,
+          "rssBytes": 92283143,
+          "queries": 734835,
+          "databaseMs": 698093,
+          "statements": [
+            {
+              "fingerprint": "SELECT 1#9a4f12c0b81e",
+              "calls": 734835,
+              "totalMs": 102876.9,
+              "maxMs": 0.85
+            }
+          ]
+        }
+      },
+      {
+        "requests": 727025,
+        "requestsPerSecond": 2423.4162,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 0.5653,
+          "p50": 0.5014,
+          "p95": 0.9117,
+          "p99": 1.2581
+        },
+        "startedAt": "2026-12-23T01:26:35.695Z",
+        "finishedAt": "2026-12-23T01:28:19.446Z",
+        "profile": {
+          "cpuMs": 203567,
+          "rssBytes": 93331719,
+          "queries": 727025,
+          "databaseMs": 690674,
+          "statements": [
+            {
+              "fingerprint": "SELECT 1#9a4f12c0b81e",
+              "calls": 727025,
+              "totalMs": 101783.5,
+              "maxMs": 0.85
+            }
+          ]
+        }
+      },
+      {
+        "requests": 719215,
+        "requestsPerSecond": 2397.3838,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 0.5755,
+          "p50": 0.5106,
+          "p95": 0.9283,
+          "p99": 1.2811
+        },
+        "startedAt": "2026-12-23T01:28:28.468Z",
+        "finishedAt": "2026-12-23T01:30:12.219Z",
+        "profile": {
+          "cpuMs": 201380,
+          "rssBytes": 94380295,
+          "queries": 719215,
+          "databaseMs": 683254,
+          "statements": [
+            {
+              "fingerprint": "SELECT 1#9a4f12c0b81e",
+              "calls": 719215,
+              "totalMs": 100690.1,
+              "maxMs": 0.85
+            }
+          ]
+        }
+      },
+      {
+        "requests": 711405,
+        "requestsPerSecond": 2371.3515,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 0.5858,
+          "p50": 0.5196,
+          "p95": 0.9448,
+          "p99": 1.3038
+        },
+        "startedAt": "2026-12-23T01:30:21.241Z",
+        "finishedAt": "2026-12-23T01:32:04.992Z",
+        "profile": {
+          "cpuMs": 199193,
+          "rssBytes": 95428871,
+          "queries": 711405,
+          "databaseMs": 675835,
+          "statements": [
+            {
+              "fingerprint": "SELECT 1#9a4f12c0b81e",
+              "calls": 711405,
+              "totalMs": 99596.7,
+              "maxMs": 0.85
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

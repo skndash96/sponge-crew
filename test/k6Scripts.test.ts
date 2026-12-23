@@ -60,3 +60,37 @@ test('reports missing k6 and withholds a candidate when inspect fails', async t 
   const missing = await prepareK6Scripts({ crewRoot: root, endpoints, k6Binary: join(root, 'missing-k6') });
   assert.equal(missing.scripts[0].validation, 'unavailable');
 });
+
+test('updates previously generated scripts and rejects invalid IDs, fixtures, and non-directory targets', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'crew-k6-update-'));
+  t.onTestFinished(() => rm(root, { recursive: true, force: true }));
+  const k6Binary = join(root, 'missing-k6');
+  const previous = parseInventory([{ method: 'GET', path: '/items/:id', fixture: '/items/1' }]);
+  const updated = parseInventory([
+    { method: 'GET', path: '/items/:id', fixture: '/items/2' },
+    { method: 'GET', path: '/extra/:id', fixture: { path: '/extra/1', query: 'x' } as never },
+    { method: 'GET', path: '/bad-type/:id', fixture: 123 as never },
+    { method: 'GET', path: '/slash/:id/', fixture: '/slash/1' },
+  ]);
+  const first = await prepareK6Scripts({ crewRoot: root, endpoints: previous, k6Binary });
+  assert.equal(first.scripts[0].status, 'created');
+  const second = await prepareK6Scripts({ crewRoot: root, endpoints: updated, previous, k6Binary });
+  assert.equal(second.scripts.length, 1);
+  assert.equal(second.scripts[0].status, 'updated');
+  assert.deepEqual(second.skipped.map(row => row.reason), ['unsafe-fixture', 'unsafe-fixture', 'unsafe-fixture']);
+  const content = await readFile(join(root, second.scripts[0].path), 'utf8');
+  assert.ok(content.includes('"/items/2"'));
+
+  await assert.rejects(
+    prepareK6Scripts({ crewRoot: root, endpoints: [{ ...previous[0], id: 'route-bad' }], k6Binary }),
+    /Invalid endpoint ID/,
+  );
+
+  const fileRoot = await mkdtemp(join(tmpdir(), 'crew-k6-file-'));
+  t.onTestFinished(() => rm(fileRoot, { recursive: true, force: true }));
+  await writeFile(join(fileRoot, 'perf'), 'not a directory');
+  await assert.rejects(
+    prepareK6Scripts({ crewRoot: fileRoot, endpoints: previous, k6Binary }),
+    /Not a real directory/,
+  );
+});

@@ -3,7 +3,7 @@ import { once } from 'node:events';
 
 // A killed JS process cannot run finally. EOF on a private pipe is delivered even
 // after SIGKILL. Only the cluster created under this invocation's mkdtemp is owned.
-export async function guardDatabase(root: string, data: string) {
+export async function guardDatabase(root: string, data: string, path = process.env.PATH) {
   const child = spawn(process.execPath, ['--input-type=module', '-e', `
     import { spawnSync } from 'node:child_process';
     import { existsSync, rmSync } from 'node:fs';
@@ -19,7 +19,7 @@ export async function guardDatabase(root: string, data: string) {
       rmSync(root, { force: true, recursive: true });
     });
     process.stdout.write('ready');
-  `, root, data], { env: { PATH: process.env.PATH, HOME: root }, stdio: ['pipe', 'pipe', 'ignore'] });
+  `, root, data], { env: { PATH: path, HOME: root }, stdio: ['pipe', 'pipe', 'ignore'] });
   const closed = once(child, 'close');
   child.stdin.on('error', () => {});
   await Promise.race([once(child.stdout, 'data'), closed.then(() => { throw new Error('Database watchdog failed to start'); })]);

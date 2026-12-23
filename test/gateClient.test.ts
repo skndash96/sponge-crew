@@ -50,6 +50,14 @@ test('CE polling and transport retries precede the gate lookup by exact analysis
   ]);
 });
 
+test.each(['', '/', '////'])('normalizes Sonar base paths with trailing slashes %j', async suffix => {
+  const { client, requests } = harness([[200, task()], [200, history], [200, ok]], {
+    baseUrl: `https://sonar.invalid/prefix${suffix}`,
+  });
+  assert.equal((await client.checkGate(target)).status, 'GATE_PASSED');
+  assert.equal(requests[0].pathname, '/prefix/api/ce/task');
+});
+
 test('fails closed without CE task or if revision appears under a different analysis', async () => {
   const { client, requests } = harness([[200, task()], [200, { analyses: [
     { key: 'another-analysis', revision: 'commit-a' }, { key: 'analysis-a', revision: 'commit-other' },
@@ -111,4 +119,62 @@ test('mock reports are deterministic, isolated, and fail closed for unspecified 
   assert.deepEqual(first, fixture);
   assert.notEqual(first, await client.checkGate(target));
   assert.equal((await client.checkGate(prTarget)).findings[0].code, 'NO_MOCK_REPORT');
+});
+
+test('validates client options, target selectors, responses, and task identity', async () => {
+  assert.throws(() => createGateClient({ mode: 'real', baseUrl: 'ftp://sonar.invalid/' }), TypeError);
+  assert.throws(() => createGateClient({ mode: 'real', baseUrl: 'https://user:pass@sonar.invalid/' }), TypeError);
+  assert.throws(() => createGateClient({ mode: 'real', baseUrl: 'https://sonar.invalid/?a=1' }), TypeError);
+  assert.throws(() => createGateClient({ mode: 'real', baseUrl: 'https://sonar.invalid/#frag' }), TypeError);
+  assert.throws(() => createGateClient({ mode: 'real', baseUrl: 'https://sonar.invalid/', maxAttempts: 0 }), RangeError);
+  assert.throws(() => createGateClient({ mode: 'real', baseUrl: 'https://sonar.invalid/', pollIntervalMs: -1 }), RangeError);
+
+  const observed: Array<[string, number | undefined]> = [];
+  const { client, auth } = harness([], {
+    token: undefined,
+    onRequest: (phase, status) => { observed.push([phase, status]); },
+  });
+  assert.equal((await client.checkGate({ ...target, projectKey: ' ' })).findings[0].code, 'INVALID_TARGET');
+  assert.equal((await client.checkGate({ projectKey: 'p', revision: 'r', branch: 'main', pullRequest: '1', ceTaskId: 't' } as never)).findings[0].code, 'INVALID_TARGET');
+  assert.deepEqual(auth, []);
+  assert.deepEqual(observed, []);
+
+  const badJsonObserved: Array<[string, number | undefined]> = [];
+  const badJson = createGateClient({
+    mode: 'real', baseUrl: 'https://sonar.invalid/',
+    fetch: async () => ({ status: 200, json: async () => { throw new SyntaxError('bad json'); } }),
+    onRequest: (phase, status) => { badJsonObserved.push([phase, status]); },
+  });
+  assert.equal((await badJson.checkGate(target)).findings[0].code, 'INVALID_RESPONSE');
+  assert.deepEqual(badJsonObserved, [['task', 200]]);
+
+  const failedTask = harness([[200, task({ status: 'FAILED' })]], { token: undefined });
+  assert.equal((await failedTask.client.checkGate(target)).findings[0].code, 'TASK_FAILED');
+  assert.deepEqual(failedTask.auth, [null]);
+
+  const wrongComponent = harness([[200, task({ componentKey: 'other/project' })]]);
+  assert.equal((await wrongComponent.client.checkGate(target)).findings[0].code, 'IDENTITY_UNVERIFIED');
+
+  const wrongBranch = harness([[200, task({ branch: 'other' })]]);
+  assert.equal((await wrongBranch.client.checkGate({ ...target, branch: 'main' })).findings[0].code, 'IDENTITY_UNVERIFIED');
+
+  const missingAnalyses = harness([[200, task()], [200, {}]]);
+  assert.equal((await missingAnalyses.client.checkGate(target)).findings[0].code, 'INVALID_RESPONSE');
+
+  const duplicateKey = harness([[200, task()], [200, { analyses: [
+    { key: 'analysis-a', revision: 'commit-a' },
+    { key: 'analysis-a', revision: 'commit-a' },
+  ] }]]);
+  assert.equal((await duplicateKey.client.checkGate(target)).findings[0].code, 'IDENTITY_UNVERIFIED');
+
+  const nonPrWarn = harness([[200, task()], [200, history], [200, {
+    projectStatus: { status: 'WARN', conditions: [{ status: 'WARN', metricKey: 'm', actualValue: '1', errorThreshold: '2' }, { status: 'OK' }] },
+  }]]);
+  const warnReport = await nonPrWarn.client.checkGate(target);
+  assert.equal(warnReport.status, 'NEEDS_HUMAN');
+  assert.equal(warnReport.findings.length, 2);
+  assert.equal(warnReport.findings[1].metricKey, 'm');
+
+  const nonRetryable = harness([[400]]);
+  assert.equal((await nonRetryable.client.checkGate(target)).findings[0].code, 'REQUEST_FAILED');
 });

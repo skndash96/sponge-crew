@@ -1,0 +1,31 @@
+{
+  "step": "control-segment-1",
+  "result": {
+    "requests": 681336,
+    "requestsPerSecond": 2271.1208,
+    "failureRate": 0,
+    "failedChecks": 0,
+    "latencyMs": {
+      "mean": 0.6959,
+      "p50": 0.6173,
+      "p95": 1.1224,
+      "p99": 1.5489
+    },
+    "startedAt": "2026-12-23T05:08:35.495Z",
+    "finishedAt": "2026-12-23T05:11:04.077Z",
+    "profile": {
+      "cpuMs": 190774,
+      "rssBytes": 92283143,
+      "queries": 681336,
+      "databaseMs": 647269,
+      "statements": [
+        {
+          "fingerprint": "FROM categories#20723b3e55f0",
+          "calls": 681336,
+          "totalMs": 190774.08,
+          "maxMs": 1.94
+        }
+      ]
+    }
+  }
+}

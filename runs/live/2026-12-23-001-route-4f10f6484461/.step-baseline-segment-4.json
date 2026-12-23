@@ -1,0 +1,37 @@
+{
+  "step": "baseline-segment-4",
+  "result": {
+    "requests": 231803,
+    "requestsPerSecond": 772.6765,
+    "failureRate": 0,
+    "failedChecks": 0,
+    "latencyMs": {
+      "mean": 3.1327,
+      "p50": 2.779,
+      "p95": 5.0528,
+      "p99": 6.9729
+    },
+    "startedAt": "2026-12-23T04:13:22.699Z",
+    "finishedAt": "2026-12-23T04:15:34.447Z",
+    "profile": {
+      "cpuMs": 64905,
+      "rssBytes": 95428871,
+      "queries": 463606,
+      "databaseMs": 440426,
+      "statements": [
+        {
+          "fingerprint": "FROM order_items JOIN products#e54a10d92c17",
+          "calls": 231803,
+          "totalMs": 259619.36,
+          "maxMs": 4.65
+        },
+        {
+          "fingerprint": "FROM orders JOIN customers#77bc21f04e88",
+          "calls": 231803,
+          "totalMs": 180806.34,
+          "maxMs": 3.92
+        }
+      ]
+    }
+  }
+}

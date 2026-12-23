@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-23-001-route-d60ffe8fbab9",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "status": "STABLE",
+  "seconds": 300,
+  "vus": 5,
+  "route": {
+    "id": "route-d60ffe8fbab9f760828b9082ad76bf870f638661b99acc38074697908e4dfab9",
+    "method": "GET",
+    "path": "/api/checkout",
+    "source": "src/app.js"
+  },
+  "before": {
+    "p95": 0.78,
+    "noise": 0.4,
+    "requestsPerSecond": 2680.2,
+    "queriesPerRequest": 0,
+    "error": false
+  },
+  "degradationAt": null,
+  "statements": [],
+  "attempts": [],
+  "baselineSegments": 4,
+  "verificationSegments": 0
+}

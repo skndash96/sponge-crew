@@ -1,9 +1,0 @@
-{
-  "step": "fix-1",
-  "result": {
-    "explanation": "Dashboard date-range aggregation issued one query per day bucket; grouped by UTC day. Gain was within noise for the candidate patch, so no draft PR was opened.",
-    "files": {
-      "src/orders.js": "// batched customer order lookup\n"
-    }
-  }
-}

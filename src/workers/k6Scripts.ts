@@ -10,6 +10,7 @@ export interface K6ScriptsInput {
   crewRoot: string;
   endpoints: readonly InventoryRoute[];
   k6Binary?: string;
+  k6Env?: NodeJS.ProcessEnv;
   previous?: readonly InventoryRoute[];
 }
 
@@ -130,7 +131,7 @@ export async function prepareK6Scripts(input: K6ScriptsInput): Promise<K6Scripts
       await writeFile(candidate, content, { flag: 'wx' });
       if (!k6Unavailable) {
         try {
-          await exec(input.k6Binary ?? 'k6', ['inspect', candidate], { cwd: root, timeout: 30_000 });
+          await exec(input.k6Binary ?? 'k6', ['inspect', candidate], { cwd: root, timeout: 30_000, env: input.k6Env });
         } catch (error) {
           if (errorCode(error) === 'ENOENT') k6Unavailable = true;
           else { output.skipped.push({ endpointId, reason: 'inspect-failed' }); continue; }

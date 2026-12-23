@@ -1,0 +1,74 @@
+{
+  "id": "2026-12-23-001-route-406204fa4002",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "status": "LOCAL_ONLY",
+  "seconds": 300,
+  "vus": 5,
+  "route": {
+    "id": "route-406204fa4002021834daa8b88454c11fb50226f8e3abb89db730061eb6d66e6b",
+    "method": "GET",
+    "path": "/api/orders",
+    "source": "src/app.js"
+  },
+  "before": {
+    "p95": 41.7,
+    "noise": 0.4,
+    "requestsPerSecond": 210.5,
+    "queriesPerRequest": 1,
+    "error": false
+  },
+  "degradationAt": null,
+  "statements": [
+    {
+      "fingerprint": "FROM orders#31be820c7f41",
+      "calls": 180,
+      "totalMs": 1161.5,
+      "maxMs": 18.22
+    }
+  ],
+  "attempts": [
+    {
+      "comparison": {
+        "base": {
+          "p95": 41.7,
+          "noise": 0.4,
+          "requestsPerSecond": 210.5,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "candidate": {
+          "p95": 37.2,
+          "noise": 0.4,
+          "requestsPerSecond": 224.10000000000002,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "regression": false,
+        "improved": false,
+        "latencyReduction": 0.107914
+      },
+      "control": "/api",
+      "other": {
+        "base": {
+          "p95": 1.22,
+          "noise": 0.2,
+          "requestsPerSecond": 2167.1,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "candidate": {
+          "p95": 1.08,
+          "noise": 0.2,
+          "requestsPerSecond": 2369.3,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "regression": false,
+        "improved": false,
+        "latencyReduction": 0.114754
+      }
+    }
+  ],
+  "baselineSegments": 4,
+  "verificationSegments": 4
+}

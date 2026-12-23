@@ -1,0 +1,127 @@
+{
+  "step": "baseline",
+  "result": {
+    "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+    "route": {
+      "id": "route-d60ffe8fbab9f760828b9082ad76bf870f638661b99acc38074697908e4dfab9",
+      "method": "GET",
+      "path": "/api/checkout",
+      "source": "src/app.js"
+    },
+    "script": {
+      "endpointId": "route-d60ffe8fbab9f760828b9082ad76bf870f638661b99acc38074697908e4dfab9",
+      "path": "perf/k6/-api-checkout.js",
+      "validation": "passed"
+    },
+    "seconds": 300,
+    "vus": 5,
+    "requests": 3216240,
+    "p95": 0.78,
+    "noise": 0.4,
+    "requestsPerSecond": 2680.2,
+    "queriesPerRequest": 0,
+    "error": false,
+    "latencyMs": {
+      "mean": 0.4967,
+      "p50": 0.4406,
+      "p95": 0.8011,
+      "p99": 1.1055
+    },
+    "startedAt": "2026-12-23T01:42:36.955Z",
+    "finishedAt": "2026-12-23T01:49:59.025Z",
+    "profile": {
+      "cpuMs": 221490,
+      "rssBytes": 95428871,
+      "queries": 0,
+      "databaseMs": 0,
+      "statements": []
+    },
+    "degradationAt": null,
+    "samples": [
+      {
+        "requests": 817086,
+        "requestsPerSecond": 2723.6192,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 0.4705,
+          "p50": 0.4174,
+          "p95": 0.7589,
+          "p99": 1.0473
+        },
+        "startedAt": "2026-12-23T01:42:36.955Z",
+        "finishedAt": "2026-12-23T01:44:20.706Z",
+        "profile": {
+          "cpuMs": 228784,
+          "rssBytes": 92283143,
+          "queries": 0,
+          "databaseMs": 0,
+          "statements": []
+        }
+      },
+      {
+        "requests": 808402,
+        "requestsPerSecond": 2694.6731,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 0.4793,
+          "p50": 0.4252,
+          "p95": 0.773,
+          "p99": 1.0667
+        },
+        "startedAt": "2026-12-23T01:44:29.728Z",
+        "finishedAt": "2026-12-23T01:46:13.479Z",
+        "profile": {
+          "cpuMs": 226353,
+          "rssBytes": 93331719,
+          "queries": 0,
+          "databaseMs": 0,
+          "statements": []
+        }
+      },
+      {
+        "requests": 799718,
+        "requestsPerSecond": 2665.7269,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 0.4879,
+          "p50": 0.4329,
+          "p95": 0.787,
+          "p99": 1.0861
+        },
+        "startedAt": "2026-12-23T01:46:22.501Z",
+        "finishedAt": "2026-12-23T01:48:06.252Z",
+        "profile": {
+          "cpuMs": 223921,
+          "rssBytes": 94380295,
+          "queries": 0,
+          "databaseMs": 0,
+          "statements": []
+        }
+      },
+      {
+        "requests": 791034,
+        "requestsPerSecond": 2636.7808,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 0.4967,
+          "p50": 0.4406,
+          "p95": 0.8011,
+          "p99": 1.1055
+        },
+        "startedAt": "2026-12-23T01:48:15.274Z",
+        "finishedAt": "2026-12-23T01:49:59.025Z",
+        "profile": {
+          "cpuMs": 221490,
+          "rssBytes": 95428871,
+          "queries": 0,
+          "databaseMs": 0,
+          "statements": []
+        }
+      }
+    ]
+  }
+}

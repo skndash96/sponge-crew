@@ -1,0 +1,9 @@
+{
+  "step": "fix-1",
+  "result": {
+    "files": {
+      "migrations/002_orders_created_at_idx.sql": "// real patch opened in draft PR\n",
+      "src/orders.js": "// real patch opened in draft PR\n"
+    }
+  }
+}

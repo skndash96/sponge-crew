@@ -1,0 +1,74 @@
+{
+  "id": "2026-12-23-001-route-a89faab1036a",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "status": "LOCAL_ONLY",
+  "seconds": 300,
+  "vus": 5,
+  "route": {
+    "id": "route-a89faab1036ae637baa919461a9c6a3f4d5fa5db3ed22bc4232424b1f89bd0e2",
+    "method": "GET",
+    "path": "/api/products",
+    "source": "src/app.js"
+  },
+  "before": {
+    "p95": 8.64,
+    "noise": 0.4,
+    "requestsPerSecond": 512.8,
+    "queriesPerRequest": 1,
+    "error": false
+  },
+  "degradationAt": null,
+  "statements": [
+    {
+      "fingerprint": "FROM products JOIN categories#c19b70e443ad",
+      "calls": 180,
+      "totalMs": 356.32,
+      "maxMs": 7.45
+    }
+  ],
+  "attempts": [
+    {
+      "comparison": {
+        "base": {
+          "p95": 8.64,
+          "noise": 0.4,
+          "requestsPerSecond": 512.8,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "candidate": {
+          "p95": 8.120000000000001,
+          "noise": 0.4,
+          "requestsPerSecond": 534.5,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "regression": false,
+        "improved": false,
+        "latencyReduction": 0.060185
+      },
+      "control": "/api",
+      "other": {
+        "base": {
+          "p95": 1.22,
+          "noise": 0.2,
+          "requestsPerSecond": 2167.1,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "candidate": {
+          "p95": 1.08,
+          "noise": 0.2,
+          "requestsPerSecond": 2369.3,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "regression": false,
+        "improved": false,
+        "latencyReduction": 0.114754
+      }
+    }
+  ],
+  "baselineSegments": 4,
+  "verificationSegments": 4
+}

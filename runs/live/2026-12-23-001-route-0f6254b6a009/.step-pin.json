@@ -1,0 +1,14 @@
+{
+  "step": "pin",
+  "result": {
+    "repo": "https://github.com/skndash96/sponge-demo-app",
+    "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+    "skip": false,
+    "seconds": 300,
+    "vus": 5,
+    "segments": 4,
+    "retries": 1,
+    "routeId": "route-0f6254b6a009aecd65f4a43bb603b6d5f10ad569f36585e8d9922c550038774f",
+    "saved": false
+  }
+}

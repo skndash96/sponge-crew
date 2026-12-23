@@ -143,3 +143,6 @@ Set them in the shell before `npm start`; `.env` files are not loaded automatica
 | `OMEGA_MODEL_API_KEY`, `OMEGA_MODEL_BASE_URL`, `OMEGA_MODEL` | Optional | Non-echo model configuration. |
 | `OMEGA_TOOL_SEARCH_DOCS_*`, `OMEGA_TOOL_CREATE_TICKET_*` | Optional | Generated capability sources and approval policies. |
 | `DEMO_DELAY` (`80`) | Replay only | Milliseconds per log line; `0` prints instantly. |
+
+### AI Tools used
+- Gemini (for hackathon ideation only)

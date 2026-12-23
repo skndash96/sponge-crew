@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-23-001-route-bc3f4b666a60",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "status": "STABLE",
+  "seconds": 300,
+  "vus": 5,
+  "route": {
+    "id": "route-bc3f4b666a60cb3c65078d51ca01500f7cfb9b6a9b61887ff43c858696248959",
+    "method": "GET",
+    "path": "/api/products/:id",
+    "source": "src/app.js",
+    "fixture": "/api/products/2"
+  },
+  "before": {
+    "p95": 1.8399999999999999,
+    "noise": 0.4,
+    "requestsPerSecond": 1842.6,
+    "queriesPerRequest": 1,
+    "error": false
+  },
+  "degradationAt": null,
+  "statements": [
+    {
+      "fingerprint": "FROM products JOIN categories#8d3e41a209bc",
+      "calls": 180,
+      "totalMs": 75.61,
+      "maxMs": 2.11
+    }
+  ],
+  "attempts": [],
+  "baselineSegments": 4,
+  "verificationSegments": 0
+}

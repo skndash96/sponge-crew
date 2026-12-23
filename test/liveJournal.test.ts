@@ -4,7 +4,7 @@ import { once } from 'node:events';
 import { mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test, type TestContext } from 'vitest';
+import { test, vi, type TestContext } from 'vitest';
 import { withJournal } from '../src/pipeline/liveJournal.js';
 
 async function fixture(t: TestContext) {
@@ -27,6 +27,19 @@ test('lock spans run IDs and releases on failure; only successful steps replay',
   });
   assert.equal(value, false);
   assert.equal(await withJournal(root, 'b', async (step) => step('ready', async () => 1)), 1);
+});
+
+test('writer lock ignores executables on the inherited PATH', async (t) => {
+  const root = await fixture(t);
+  for (const command of ['flock', 'sh', 'cat']) {
+    await writeFile(join(root, command), '#!/bin/sh\nexit 1\n', { mode: 0o700 });
+  }
+  vi.stubEnv('PATH', root);
+  try {
+    assert.equal(await withJournal(root, 'safe', async () => 42), 42);
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });
 
 test('SIGKILL leaves a replayable checkpoint and releases the process lock', async (t) => {

@@ -1,0 +1,115 @@
+{
+  "id": "2026-12-23-001-route-6b90bb767640",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "status": "PUBLISHED",
+  "seconds": 300,
+  "vus": 5,
+  "route": {
+    "id": "route-6b90bb76764063e3132f91d3ade0f47f2afff7f217ff1a4ab6839dd459a0c855",
+    "method": "POST",
+    "path": "/api/checkout",
+    "source": "src/app.js"
+  },
+  "before": {
+    "p95": 52.900000000000006,
+    "noise": 0.4,
+    "requestsPerSecond": 176.39999999999998,
+    "queriesPerRequest": 14,
+    "error": false
+  },
+  "degradationAt": null,
+  "statements": [
+    {
+      "fingerprint": "INSERT INTO order_items#7a12f4bc88e0",
+      "calls": 1801,
+      "totalMs": 4037.13,
+      "maxMs": 11.35
+    },
+    {
+      "fingerprint": "SELECT id FROM customers FOR KEY SHARE#3c09d12a7e45",
+      "calls": 180,
+      "totalMs": 266.62,
+      "maxMs": 5.12
+    },
+    {
+      "fingerprint": "INSERT INTO orders#12fe9045ac6b",
+      "calls": 180,
+      "totalMs": 333.28,
+      "maxMs": 6.44
+    },
+    {
+      "fingerprint": "BEGIN/COMMIT#00ab33cd12ef",
+      "calls": 360,
+      "totalMs": 111.69,
+      "maxMs": 2.01
+    }
+  ],
+  "attempts": [
+    {
+      "comparison": {
+        "base": {
+          "p95": 52.900000000000006,
+          "noise": 0.4,
+          "requestsPerSecond": 176.39999999999998,
+          "queriesPerRequest": 14,
+          "error": false
+        },
+        "candidate": {
+          "p95": 14.25,
+          "noise": 0.4,
+          "requestsPerSecond": 392.8,
+          "queriesPerRequest": 5,
+          "error": false
+        },
+        "regression": false,
+        "improved": true,
+        "latencyReduction": 0.730624
+      },
+      "control": "/api",
+      "other": {
+        "base": {
+          "p95": 1.22,
+          "noise": 0.2,
+          "requestsPerSecond": 2167.1,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "candidate": {
+          "p95": 1.08,
+          "noise": 0.2,
+          "requestsPerSecond": 2369.3,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "regression": false,
+        "improved": false,
+        "latencyReduction": 0.114754
+      }
+    }
+  ],
+  "baselineSegments": 4,
+  "verificationSegments": 4,
+  "delivery": {
+    "status": "published",
+    "intent": {
+      "target": "https://github.com/skndash96/sponge-demo-app",
+      "key": "be634929e7ae7acaa6e6ee92768477ad264036462b6cce61f61bf2fbda799ab8",
+      "branch": "sponge/fix/checkout-batch-items",
+      "baseCommit": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "baseBranch": "main",
+      "commit": "c762cb69e12457a46f0fb335031d09489fe7c195",
+      "paths": [
+        "src/checkout.js"
+      ]
+    },
+    "pr": {
+      "url": "https://github.com/skndash96/sponge-demo-app/pull/9",
+      "state": "open",
+      "draft": true,
+      "baseBranch": "main",
+      "headCommit": "c762cb69e12457a46f0fb335031d09489fe7c195",
+      "key": "be634929e7ae7acaa6e6ee92768477ad264036462b6cce61f61bf2fbda799ab8"
+    },
+    "approval": "be634929e7ae7acaa6e6ee92768477ad264036462b6cce61f61bf2fbda799ab8:c762cb69e12457a46f0fb335031d09489fe7c195"
+  }
+}

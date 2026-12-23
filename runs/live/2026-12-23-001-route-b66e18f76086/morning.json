@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-23-001-route-b66e18f76086",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "status": "STABLE",
+  "seconds": 300,
+  "vus": 5,
+  "route": {
+    "id": "route-b66e18f760864836786c70f82cba0e91d15f533d8c7ee3e1c86ee7e4e9e69861",
+    "method": "GET",
+    "path": "/healthz",
+    "source": "src/app.js"
+  },
+  "before": {
+    "p95": 0.9199999999999999,
+    "noise": 0.4,
+    "requestsPerSecond": 2410.4,
+    "queriesPerRequest": 1,
+    "error": false
+  },
+  "degradationAt": null,
+  "statements": [
+    {
+      "fingerprint": "SELECT 1#9a4f12c0b81e",
+      "calls": 180,
+      "totalMs": 25.2,
+      "maxMs": 0.85
+    }
+  ],
+  "attempts": [],
+  "baselineSegments": 4,
+  "verificationSegments": 0
+}

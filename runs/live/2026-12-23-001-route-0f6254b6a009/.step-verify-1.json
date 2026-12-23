@@ -1,0 +1,162 @@
+{
+  "step": "verify-1",
+  "result": {
+    "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+    "route": {
+      "id": "route-0f6254b6a009aecd65f4a43bb603b6d5f10ad569f36585e8d9922c550038774f",
+      "method": "GET",
+      "path": "/api/admin/dashboard",
+      "source": "src/app.js"
+    },
+    "script": {
+      "endpointId": "route-0f6254b6a009aecd65f4a43bb603b6d5f10ad569f36585e8d9922c550038774f",
+      "path": "perf/k6/-api-admin-dashboard.js",
+      "validation": "passed"
+    },
+    "seconds": 300,
+    "vus": 5,
+    "requests": 463680,
+    "p95": 19.85,
+    "noise": 0.4,
+    "requestsPerSecond": 386.4,
+    "queriesPerRequest": 1,
+    "error": false,
+    "latencyMs": {
+      "mean": 12.6393,
+      "p50": 11.2123,
+      "p95": 20.386,
+      "p99": 28.1327
+    },
+    "startedAt": "2026-12-23T05:20:07.649Z",
+    "finishedAt": "2026-12-23T05:32:33.790Z",
+    "profile": {
+      "cpuMs": 31932,
+      "rssBytes": 95428871,
+      "queries": 114042,
+      "databaseMs": 108340,
+      "statements": [
+        {
+          "fingerprint": "FROM orders LEFT JOIN order_items#91ac3e0f1b2c",
+          "calls": 114042,
+          "totalMs": 1690102.44,
+          "maxMs": 42.19
+        }
+      ]
+    },
+    "degradationAt": null,
+    "samples": [
+      {
+        "requests": 117798,
+        "requestsPerSecond": 392.6597,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 11.9747,
+          "p50": 10.6228,
+          "p95": 19.3141,
+          "p99": 26.6535
+        },
+        "startedAt": "2026-12-23T05:20:07.649Z",
+        "finishedAt": "2026-12-23T05:23:02.764Z",
+        "profile": {
+          "cpuMs": 32983,
+          "rssBytes": 92283143,
+          "queries": 117798,
+          "databaseMs": 111908,
+          "statements": [
+            {
+              "fingerprint": "FROM orders LEFT JOIN order_items#91ac3e0f1b2c",
+              "calls": 117798,
+              "totalMs": 1745766.36,
+              "maxMs": 42.19
+            }
+          ]
+        }
+      },
+      {
+        "requests": 116546,
+        "requestsPerSecond": 388.4866,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 12.1963,
+          "p50": 10.8193,
+          "p95": 19.6714,
+          "p99": 27.1465
+        },
+        "startedAt": "2026-12-23T05:23:17.991Z",
+        "finishedAt": "2026-12-23T05:26:13.106Z",
+        "profile": {
+          "cpuMs": 32633,
+          "rssBytes": 93331719,
+          "queries": 116546,
+          "databaseMs": 110719,
+          "statements": [
+            {
+              "fingerprint": "FROM orders LEFT JOIN order_items#91ac3e0f1b2c",
+              "calls": 116546,
+              "totalMs": 1727211.72,
+              "maxMs": 42.19
+            }
+          ]
+        }
+      },
+      {
+        "requests": 115294,
+        "requestsPerSecond": 384.3134,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 12.4177,
+          "p50": 11.0157,
+          "p95": 20.0286,
+          "p99": 27.6395
+        },
+        "startedAt": "2026-12-23T05:26:28.333Z",
+        "finishedAt": "2026-12-23T05:29:23.448Z",
+        "profile": {
+          "cpuMs": 32282,
+          "rssBytes": 94380295,
+          "queries": 115294,
+          "databaseMs": 109529,
+          "statements": [
+            {
+              "fingerprint": "FROM orders LEFT JOIN order_items#91ac3e0f1b2c",
+              "calls": 115294,
+              "totalMs": 1708657.08,
+              "maxMs": 42.19
+            }
+          ]
+        }
+      },
+      {
+        "requests": 114042,
+        "requestsPerSecond": 380.1403,
+        "failureRate": 0,
+        "failedChecks": 0,
+        "latencyMs": {
+          "mean": 12.6393,
+          "p50": 11.2123,
+          "p95": 20.386,
+          "p99": 28.1327
+        },
+        "startedAt": "2026-12-23T05:29:38.675Z",
+        "finishedAt": "2026-12-23T05:32:33.790Z",
+        "profile": {
+          "cpuMs": 31932,
+          "rssBytes": 95428871,
+          "queries": 114042,
+          "databaseMs": 108340,
+          "statements": [
+            {
+              "fingerprint": "FROM orders LEFT JOIN order_items#91ac3e0f1b2c",
+              "calls": 114042,
+              "totalMs": 1690102.44,
+              "maxMs": 42.19
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

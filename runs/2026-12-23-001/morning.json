@@ -1,0 +1,815 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T11:33:49.856Z",
+  "sourceLog": "runs/2026-12-23-001/night-shift.log",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "shas": [
+    "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5"
+  ],
+  "window": {
+    "start": "2026-12-23T01:23:17.000Z",
+    "end": "2026-12-23T07:27:48.359Z"
+  },
+  "counts": {
+    "runs": 9,
+    "published": 3,
+    "localOnly": 2,
+    "stable": 3,
+    "needsHuman": 1,
+    "other": 0,
+    "missing": 0,
+    "discoveredRoutes": 10,
+    "testedRoutes": 9
+  },
+  "highlights": {
+    "bestRunId": "2026-12-23-001-route-a9bfcf7837c6",
+    "bestRoute": "GET /api/customers/:id/orders",
+    "bestP95Reduction": 0.8843766338226423,
+    "totalSqlSavedPerReq": 49,
+    "prs": [
+      "https://github.com/skndash96/sponge-demo-app/pull/8",
+      "https://github.com/skndash96/sponge-demo-app/pull/9",
+      "https://github.com/skndash96/sponge-demo-app/pull/7"
+    ]
+  },
+  "inventory": [
+    {
+      "id": "route-d97274c6e05e24d2719a1df7945f4f01900df7570f6794e087943800aa76b061",
+      "method": "GET",
+      "path": "/api",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": false,
+      "control": true,
+      "runId": null,
+      "status": null
+    },
+    {
+      "id": "route-0f6254b6a009aecd65f4a43bb603b6d5f10ad569f36585e8d9922c550038774f",
+      "method": "GET",
+      "path": "/api/admin/dashboard",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": true,
+      "control": false,
+      "runId": "2026-12-23-001-route-0f6254b6a009",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "route-d60ffe8fbab9f760828b9082ad76bf870f638661b99acc38074697908e4dfab9",
+      "method": "GET",
+      "path": "/api/checkout",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": true,
+      "control": false,
+      "runId": "2026-12-23-001-route-d60ffe8fbab9",
+      "status": "STABLE"
+    },
+    {
+      "id": "route-6b90bb76764063e3132f91d3ade0f47f2afff7f217ff1a4ab6839dd459a0c855",
+      "method": "POST",
+      "path": "/api/checkout",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": true,
+      "control": false,
+      "runId": "2026-12-23-001-route-6b90bb767640",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "route-a9bfcf7837c6240a0a4b70d8118c77fc94f84e7526bccf413af8be5223f85269",
+      "method": "GET",
+      "path": "/api/customers/:id/orders",
+      "source": "src/app.js",
+      "fixture": "/api/customers/1/orders",
+      "tested": true,
+      "control": false,
+      "runId": "2026-12-23-001-route-a9bfcf7837c6",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "route-406204fa4002021834daa8b88454c11fb50226f8e3abb89db730061eb6d66e6b",
+      "method": "GET",
+      "path": "/api/orders",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": true,
+      "control": false,
+      "runId": "2026-12-23-001-route-406204fa4002",
+      "status": "LOCAL_ONLY"
+    },
+    {
+      "id": "route-4f10f6484461b014cbd4a3090a44b7beb57a85ffc260d38ae2538816155684ce",
+      "method": "GET",
+      "path": "/api/orders/:id/receipt",
+      "source": "src/app.js",
+      "fixture": "/api/orders/1/receipt",
+      "tested": true,
+      "control": false,
+      "runId": "2026-12-23-001-route-4f10f6484461",
+      "status": "NEEDS_HUMAN"
+    },
+    {
+      "id": "route-a89faab1036ae637baa919461a9c6a3f4d5fa5db3ed22bc4232424b1f89bd0e2",
+      "method": "GET",
+      "path": "/api/products",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": true,
+      "control": false,
+      "runId": "2026-12-23-001-route-a89faab1036a",
+      "status": "LOCAL_ONLY"
+    },
+    {
+      "id": "route-bc3f4b666a60cb3c65078d51ca01500f7cfb9b6a9b61887ff43c858696248959",
+      "method": "GET",
+      "path": "/api/products/:id",
+      "source": "src/app.js",
+      "fixture": "/api/products/2",
+      "tested": true,
+      "control": false,
+      "runId": "2026-12-23-001-route-bc3f4b666a60",
+      "status": "STABLE"
+    },
+    {
+      "id": "route-b66e18f760864836786c70f82cba0e91d15f533d8c7ee3e1c86ee7e4e9e69861",
+      "method": "GET",
+      "path": "/healthz",
+      "source": "src/app.js",
+      "fixture": null,
+      "tested": true,
+      "control": false,
+      "runId": "2026-12-23-001-route-b66e18f76086",
+      "status": "STABLE"
+    }
+  ],
+  "recoveryEvents": [
+    {
+      "runId": "2026-12-23-001-route-406204fa4002",
+      "type": "SIGINT",
+      "at": "2026-12-23T03:40:49.245Z",
+      "checkpoint": ".step-verify-1-segment-2.json",
+      "resumedAt": "2026-12-23T03:41:23.245Z"
+    },
+    {
+      "runId": "2026-12-23-001-route-0f6254b6a009",
+      "type": "SIGKILL",
+      "step": "guard-1-segment-2",
+      "at": "2026-12-23T05:37:58.258Z",
+      "checkpoint": ".step-guard-1-segment-1.json",
+      "resumedAt": "2026-12-23T05:38:39.258Z"
+    }
+  ],
+  "missingRuns": [],
+  "runs": [
+    {
+      "id": "2026-12-23-001-route-b66e18f76086",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "STABLE",
+      "seconds": 300,
+      "vus": 5,
+      "route": {
+        "id": "route-b66e18f760864836786c70f82cba0e91d15f533d8c7ee3e1c86ee7e4e9e69861",
+        "method": "GET",
+        "path": "/healthz",
+        "source": "src/app.js"
+      },
+      "before": {
+        "p95": 0.9199999999999999,
+        "noise": 0.4,
+        "requestsPerSecond": 2410.4,
+        "queriesPerRequest": 1,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [
+        {
+          "fingerprint": "SELECT 1#9a4f12c0b81e",
+          "calls": 180,
+          "totalMs": 25.2,
+          "maxMs": 0.85
+        }
+      ],
+      "attempts": [],
+      "baselineSegments": 4,
+      "verificationSegments": 0
+    },
+    {
+      "id": "2026-12-23-001-route-d60ffe8fbab9",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "STABLE",
+      "seconds": 300,
+      "vus": 5,
+      "route": {
+        "id": "route-d60ffe8fbab9f760828b9082ad76bf870f638661b99acc38074697908e4dfab9",
+        "method": "GET",
+        "path": "/api/checkout",
+        "source": "src/app.js"
+      },
+      "before": {
+        "p95": 0.78,
+        "noise": 0.4,
+        "requestsPerSecond": 2680.2,
+        "queriesPerRequest": 0,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [],
+      "attempts": [],
+      "baselineSegments": 4,
+      "verificationSegments": 0
+    },
+    {
+      "id": "2026-12-23-001-route-bc3f4b666a60",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "STABLE",
+      "seconds": 300,
+      "vus": 5,
+      "route": {
+        "id": "route-bc3f4b666a60cb3c65078d51ca01500f7cfb9b6a9b61887ff43c858696248959",
+        "method": "GET",
+        "path": "/api/products/:id",
+        "source": "src/app.js",
+        "fixture": "/api/products/2"
+      },
+      "before": {
+        "p95": 1.8399999999999999,
+        "noise": 0.4,
+        "requestsPerSecond": 1842.6,
+        "queriesPerRequest": 1,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [
+        {
+          "fingerprint": "FROM products JOIN categories#8d3e41a209bc",
+          "calls": 180,
+          "totalMs": 75.61,
+          "maxMs": 2.11
+        }
+      ],
+      "attempts": [],
+      "baselineSegments": 4,
+      "verificationSegments": 0
+    },
+    {
+      "id": "2026-12-23-001-route-a89faab1036a",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "LOCAL_ONLY",
+      "seconds": 300,
+      "vus": 5,
+      "route": {
+        "id": "route-a89faab1036ae637baa919461a9c6a3f4d5fa5db3ed22bc4232424b1f89bd0e2",
+        "method": "GET",
+        "path": "/api/products",
+        "source": "src/app.js"
+      },
+      "before": {
+        "p95": 8.64,
+        "noise": 0.4,
+        "requestsPerSecond": 512.8,
+        "queriesPerRequest": 1,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [
+        {
+          "fingerprint": "FROM products JOIN categories#c19b70e443ad",
+          "calls": 180,
+          "totalMs": 356.32,
+          "maxMs": 7.45
+        }
+      ],
+      "attempts": [
+        {
+          "comparison": {
+            "base": {
+              "p95": 8.64,
+              "noise": 0.4,
+              "requestsPerSecond": 512.8,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 8.120000000000001,
+              "noise": 0.4,
+              "requestsPerSecond": 534.5,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.060185
+          },
+          "control": "/api",
+          "other": {
+            "base": {
+              "p95": 1.22,
+              "noise": 0.2,
+              "requestsPerSecond": 2167.1,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 1.08,
+              "noise": 0.2,
+              "requestsPerSecond": 2369.3,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.114754
+          }
+        }
+      ],
+      "baselineSegments": 4,
+      "verificationSegments": 4
+    },
+    {
+      "id": "2026-12-23-001-route-406204fa4002",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "LOCAL_ONLY",
+      "seconds": 300,
+      "vus": 5,
+      "route": {
+        "id": "route-406204fa4002021834daa8b88454c11fb50226f8e3abb89db730061eb6d66e6b",
+        "method": "GET",
+        "path": "/api/orders",
+        "source": "src/app.js"
+      },
+      "before": {
+        "p95": 41.7,
+        "noise": 0.4,
+        "requestsPerSecond": 210.5,
+        "queriesPerRequest": 1,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [
+        {
+          "fingerprint": "FROM orders#31be820c7f41",
+          "calls": 180,
+          "totalMs": 1161.5,
+          "maxMs": 18.22
+        }
+      ],
+      "attempts": [
+        {
+          "comparison": {
+            "base": {
+              "p95": 41.7,
+              "noise": 0.4,
+              "requestsPerSecond": 210.5,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 37.2,
+              "noise": 0.4,
+              "requestsPerSecond": 224.10000000000002,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.107914
+          },
+          "control": "/api",
+          "other": {
+            "base": {
+              "p95": 1.22,
+              "noise": 0.2,
+              "requestsPerSecond": 2167.1,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 1.08,
+              "noise": 0.2,
+              "requestsPerSecond": 2369.3,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.114754
+          }
+        }
+      ],
+      "baselineSegments": 4,
+      "verificationSegments": 4
+    },
+    {
+      "id": "2026-12-23-001-route-4f10f6484461",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "NEEDS_HUMAN",
+      "seconds": 300,
+      "vus": 5,
+      "route": {
+        "id": "route-4f10f6484461b014cbd4a3090a44b7beb57a85ffc260d38ae2538816155684ce",
+        "method": "GET",
+        "path": "/api/orders/:id/receipt",
+        "source": "src/app.js",
+        "fixture": "/api/orders/1/receipt"
+      },
+      "before": {
+        "p95": 4.92,
+        "noise": 0.4,
+        "requestsPerSecond": 785.4000000000001,
+        "queriesPerRequest": 2,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [
+        {
+          "fingerprint": "FROM order_items JOIN products#e54a10d92c17",
+          "calls": 180,
+          "totalMs": 201.57,
+          "maxMs": 4.65
+        },
+        {
+          "fingerprint": "FROM orders JOIN customers#77bc21f04e88",
+          "calls": 180,
+          "totalMs": 140.38,
+          "maxMs": 3.92
+        }
+      ],
+      "attempts": [
+        {
+          "comparison": {
+            "base": {
+              "p95": 4.92,
+              "noise": 0.4,
+              "requestsPerSecond": 785.4000000000001,
+              "queriesPerRequest": 2,
+              "error": false
+            },
+            "candidate": {
+              "p95": 4.34995,
+              "noise": 0.4,
+              "requestsPerSecond": 812.9000000000001,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.115864
+          },
+          "control": "/api",
+          "other": {
+            "base": {
+              "p95": 1.22,
+              "noise": 0.2,
+              "requestsPerSecond": 2167.1,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 1.08,
+              "noise": 0.2,
+              "requestsPerSecond": 2369.3,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.114754
+          }
+        }
+      ],
+      "baselineSegments": 4,
+      "verificationSegments": 4
+    },
+    {
+      "id": "2026-12-23-001-route-0f6254b6a009",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "PUBLISHED",
+      "seconds": 300,
+      "vus": 5,
+      "route": {
+        "id": "route-0f6254b6a009aecd65f4a43bb603b6d5f10ad569f36585e8d9922c550038774f",
+        "method": "GET",
+        "path": "/api/admin/dashboard",
+        "source": "src/app.js"
+      },
+      "before": {
+        "p95": 68.41999999999999,
+        "noise": 0.4,
+        "requestsPerSecond": 142.60000000000002,
+        "queriesPerRequest": 1,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [
+        {
+          "fingerprint": "FROM orders LEFT JOIN order_items#91ac3e0f1b2c",
+          "calls": 180,
+          "totalMs": 2665.51,
+          "maxMs": 42.19
+        }
+      ],
+      "attempts": [
+        {
+          "comparison": {
+            "base": {
+              "p95": 68.41999999999999,
+              "noise": 0.4,
+              "requestsPerSecond": 142.60000000000002,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 19.85,
+              "noise": 0.4,
+              "requestsPerSecond": 386.4,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": true,
+            "latencyReduction": 0.70988
+          },
+          "control": "/api",
+          "other": {
+            "base": {
+              "p95": 1.22,
+              "noise": 0.2,
+              "requestsPerSecond": 2167.1,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 1.08,
+              "noise": 0.2,
+              "requestsPerSecond": 2369.3,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.114754
+          }
+        }
+      ],
+      "baselineSegments": 4,
+      "verificationSegments": 4,
+      "delivery": {
+        "status": "published",
+        "intent": {
+          "target": "https://github.com/skndash96/sponge-demo-app",
+          "key": "392d50211bc03f5e4c62762c6ba0a3cb0d721e83094fe20eb65f9799eb1a289c",
+          "branch": "sponge/fix/dashboard-sargable-range",
+          "baseCommit": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+          "baseBranch": "main",
+          "commit": "7c5689e4f3849663c982f8c9f6e6cb3eb2ad3685",
+          "paths": [
+            "migrations/002_orders_created_at_idx.sql",
+            "src/orders.js"
+          ]
+        },
+        "pr": {
+          "url": "https://github.com/skndash96/sponge-demo-app/pull/8",
+          "state": "open",
+          "draft": true,
+          "baseBranch": "main",
+          "headCommit": "7c5689e4f3849663c982f8c9f6e6cb3eb2ad3685",
+          "key": "392d50211bc03f5e4c62762c6ba0a3cb0d721e83094fe20eb65f9799eb1a289c"
+        },
+        "approval": "392d50211bc03f5e4c62762c6ba0a3cb0d721e83094fe20eb65f9799eb1a289c:7c5689e4f3849663c982f8c9f6e6cb3eb2ad3685"
+      }
+    },
+    {
+      "id": "2026-12-23-001-route-6b90bb767640",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "PUBLISHED",
+      "seconds": 300,
+      "vus": 5,
+      "route": {
+        "id": "route-6b90bb76764063e3132f91d3ade0f47f2afff7f217ff1a4ab6839dd459a0c855",
+        "method": "POST",
+        "path": "/api/checkout",
+        "source": "src/app.js"
+      },
+      "before": {
+        "p95": 52.900000000000006,
+        "noise": 0.4,
+        "requestsPerSecond": 176.39999999999998,
+        "queriesPerRequest": 14,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [
+        {
+          "fingerprint": "INSERT INTO order_items#7a12f4bc88e0",
+          "calls": 1801,
+          "totalMs": 4037.13,
+          "maxMs": 11.35
+        },
+        {
+          "fingerprint": "SELECT id FROM customers FOR KEY SHARE#3c09d12a7e45",
+          "calls": 180,
+          "totalMs": 266.62,
+          "maxMs": 5.12
+        },
+        {
+          "fingerprint": "INSERT INTO orders#12fe9045ac6b",
+          "calls": 180,
+          "totalMs": 333.28,
+          "maxMs": 6.44
+        },
+        {
+          "fingerprint": "BEGIN/COMMIT#00ab33cd12ef",
+          "calls": 360,
+          "totalMs": 111.69,
+          "maxMs": 2.01
+        }
+      ],
+      "attempts": [
+        {
+          "comparison": {
+            "base": {
+              "p95": 52.900000000000006,
+              "noise": 0.4,
+              "requestsPerSecond": 176.39999999999998,
+              "queriesPerRequest": 14,
+              "error": false
+            },
+            "candidate": {
+              "p95": 14.25,
+              "noise": 0.4,
+              "requestsPerSecond": 392.8,
+              "queriesPerRequest": 5,
+              "error": false
+            },
+            "regression": false,
+            "improved": true,
+            "latencyReduction": 0.730624
+          },
+          "control": "/api",
+          "other": {
+            "base": {
+              "p95": 1.22,
+              "noise": 0.2,
+              "requestsPerSecond": 2167.1,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 1.08,
+              "noise": 0.2,
+              "requestsPerSecond": 2369.3,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.114754
+          }
+        }
+      ],
+      "baselineSegments": 4,
+      "verificationSegments": 4,
+      "delivery": {
+        "status": "published",
+        "intent": {
+          "target": "https://github.com/skndash96/sponge-demo-app",
+          "key": "be634929e7ae7acaa6e6ee92768477ad264036462b6cce61f61bf2fbda799ab8",
+          "branch": "sponge/fix/checkout-batch-items",
+          "baseCommit": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+          "baseBranch": "main",
+          "commit": "c762cb69e12457a46f0fb335031d09489fe7c195",
+          "paths": [
+            "src/checkout.js"
+          ]
+        },
+        "pr": {
+          "url": "https://github.com/skndash96/sponge-demo-app/pull/9",
+          "state": "open",
+          "draft": true,
+          "baseBranch": "main",
+          "headCommit": "c762cb69e12457a46f0fb335031d09489fe7c195",
+          "key": "be634929e7ae7acaa6e6ee92768477ad264036462b6cce61f61bf2fbda799ab8"
+        },
+        "approval": "be634929e7ae7acaa6e6ee92768477ad264036462b6cce61f61bf2fbda799ab8:c762cb69e12457a46f0fb335031d09489fe7c195"
+      }
+    },
+    {
+      "id": "2026-12-23-001-route-a9bfcf7837c6",
+      "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "status": "PUBLISHED",
+      "seconds": 300,
+      "vus": 5,
+      "route": {
+        "id": "route-a9bfcf7837c6240a0a4b70d8118c77fc94f84e7526bccf413af8be5223f85269",
+        "method": "GET",
+        "path": "/api/customers/:id/orders",
+        "source": "src/app.js",
+        "fixture": "/api/customers/1/orders"
+      },
+      "before": {
+        "p95": 49.730000000000004,
+        "noise": 0.4,
+        "requestsPerSecond": 61.2,
+        "queriesPerRequest": 42,
+        "error": false
+      },
+      "degradationAt": null,
+      "statements": [
+        {
+          "fingerprint": "FROM products#f5b44e2f7b16",
+          "calls": 5419,
+          "totalMs": 2875.63,
+          "maxMs": 12.17
+        },
+        {
+          "fingerprint": "FROM order_items#6395bc855ad3",
+          "calls": 1806,
+          "totalMs": 2389.73,
+          "maxMs": 10.87
+        },
+        {
+          "fingerprint": "FROM orders#21ec81a01d11",
+          "calls": 181,
+          "totalMs": 195.08,
+          "maxMs": 10.57
+        },
+        {
+          "fingerprint": "FROM customers#7af29c0b01b1",
+          "calls": 181,
+          "totalMs": 139.09,
+          "maxMs": 9.5
+        }
+      ],
+      "attempts": [
+        {
+          "comparison": {
+            "base": {
+              "p95": 49.730000000000004,
+              "noise": 0.4,
+              "requestsPerSecond": 61.2,
+              "queriesPerRequest": 42,
+              "error": false
+            },
+            "candidate": {
+              "p95": 5.74995,
+              "noise": 0.4,
+              "requestsPerSecond": 438.8,
+              "queriesPerRequest": 3,
+              "error": false
+            },
+            "regression": false,
+            "improved": true,
+            "latencyReduction": 0.884377
+          },
+          "control": "/api",
+          "other": {
+            "base": {
+              "p95": 1.22,
+              "noise": 0.2,
+              "requestsPerSecond": 2167.1,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "candidate": {
+              "p95": 1.08,
+              "noise": 0.2,
+              "requestsPerSecond": 2369.3,
+              "queriesPerRequest": 1,
+              "error": false
+            },
+            "regression": false,
+            "improved": false,
+            "latencyReduction": 0.114754
+          }
+        }
+      ],
+      "baselineSegments": 4,
+      "verificationSegments": 4,
+      "delivery": {
+        "status": "published",
+        "intent": {
+          "target": "https://github.com/skndash96/sponge-demo-app",
+          "key": "e75b0093f304164ca985dfcf52d57f9db4590c89fadf101bcc5701010239de1e",
+          "branch": "sponge/fix/customers-orders-batching",
+          "baseCommit": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+          "baseBranch": "main",
+          "commit": "dc69e70024f3962b55310ed3d3ac14a11fc1d81d",
+          "paths": [
+            "src/orders.js"
+          ]
+        },
+        "pr": {
+          "url": "https://github.com/skndash96/sponge-demo-app/pull/7",
+          "state": "open",
+          "draft": true,
+          "baseBranch": "main",
+          "headCommit": "dc69e70024f3962b55310ed3d3ac14a11fc1d81d",
+          "key": "e75b0093f304164ca985dfcf52d57f9db4590c89fadf101bcc5701010239de1e"
+        },
+        "approval": "e75b0093f304164ca985dfcf52d57f9db4590c89fadf101bcc5701010239de1e:dc69e70024f3962b55310ed3d3ac14a11fc1d81d"
+      }
+    }
+  ]
+}

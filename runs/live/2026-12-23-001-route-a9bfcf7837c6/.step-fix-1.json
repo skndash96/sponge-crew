@@ -1,0 +1,8 @@
+{
+  "step": "fix-1",
+  "result": {
+    "files": {
+      "src/orders.js": "// real patch opened in draft PR\n"
+    }
+  }
+}

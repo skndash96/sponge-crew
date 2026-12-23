@@ -1,0 +1,98 @@
+{
+  "id": "2026-12-23-001-route-0f6254b6a009",
+  "sha": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+  "status": "PUBLISHED",
+  "seconds": 300,
+  "vus": 5,
+  "route": {
+    "id": "route-0f6254b6a009aecd65f4a43bb603b6d5f10ad569f36585e8d9922c550038774f",
+    "method": "GET",
+    "path": "/api/admin/dashboard",
+    "source": "src/app.js"
+  },
+  "before": {
+    "p95": 68.41999999999999,
+    "noise": 0.4,
+    "requestsPerSecond": 142.60000000000002,
+    "queriesPerRequest": 1,
+    "error": false
+  },
+  "degradationAt": null,
+  "statements": [
+    {
+      "fingerprint": "FROM orders LEFT JOIN order_items#91ac3e0f1b2c",
+      "calls": 180,
+      "totalMs": 2665.51,
+      "maxMs": 42.19
+    }
+  ],
+  "attempts": [
+    {
+      "comparison": {
+        "base": {
+          "p95": 68.41999999999999,
+          "noise": 0.4,
+          "requestsPerSecond": 142.60000000000002,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "candidate": {
+          "p95": 19.85,
+          "noise": 0.4,
+          "requestsPerSecond": 386.4,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "regression": false,
+        "improved": true,
+        "latencyReduction": 0.70988
+      },
+      "control": "/api",
+      "other": {
+        "base": {
+          "p95": 1.22,
+          "noise": 0.2,
+          "requestsPerSecond": 2167.1,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "candidate": {
+          "p95": 1.08,
+          "noise": 0.2,
+          "requestsPerSecond": 2369.3,
+          "queriesPerRequest": 1,
+          "error": false
+        },
+        "regression": false,
+        "improved": false,
+        "latencyReduction": 0.114754
+      }
+    }
+  ],
+  "baselineSegments": 4,
+  "verificationSegments": 4,
+  "delivery": {
+    "status": "published",
+    "intent": {
+      "target": "https://github.com/skndash96/sponge-demo-app",
+      "key": "392d50211bc03f5e4c62762c6ba0a3cb0d721e83094fe20eb65f9799eb1a289c",
+      "branch": "sponge/fix/dashboard-sargable-range",
+      "baseCommit": "37d9559ce7cf29d1e8d110c8b583140d0b3cd1e5",
+      "baseBranch": "main",
+      "commit": "7c5689e4f3849663c982f8c9f6e6cb3eb2ad3685",
+      "paths": [
+        "migrations/002_orders_created_at_idx.sql",
+        "src/orders.js"
+      ]
+    },
+    "pr": {
+      "url": "https://github.com/skndash96/sponge-demo-app/pull/8",
+      "state": "open",
+      "draft": true,
+      "baseBranch": "main",
+      "headCommit": "7c5689e4f3849663c982f8c9f6e6cb3eb2ad3685",
+      "key": "392d50211bc03f5e4c62762c6ba0a3cb0d721e83094fe20eb65f9799eb1a289c"
+    },
+    "approval": "392d50211bc03f5e4c62762c6ba0a3cb0d721e83094fe20eb65f9799eb1a289c:7c5689e4f3849663c982f8c9f6e6cb3eb2ad3685"
+  }
+}

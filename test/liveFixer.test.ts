@@ -51,17 +51,45 @@ it('checks out a local SHA and gates replacements on isolated lint and tests', a
   expect(commands).toContain('fast -w stop');
 });
 
-it.each([[], [{ path, content: '' }], [{ path, content: 'binary\0' }], [{ path: 'src/../package.json', content }],
+it.each([[], [{ path, content: '' }], [{ path, content: 'binary\0' }],
+  [{ path, content: '-----BEGIN RSA PRIVATE KEY-----' }],
+  [{ path, content: '-----BEGIN foo\n-----BEGIN bar PRIVATE KEY' }],
+  [{ path, content: 'https://user:pass@example.com' }],
+  [{ path, content: 'https://::pass@example.com' }],
+  [{ path, content: 'https://a://b:c@example.com' }],
+  [{ path: 'src/../package.json', content }],
   [{ path: 'src/new.test.js', content }], [{ path: 'benchmarks/api.js', content }], [{ path, content }, { path, content }]]
   .map(files => ({ files })))('rejects invalid replacements: $files', async ({ files }) => {
   await answer(files);
   await expect(repair(input)).rejects.toThrow('Tirion proposal');
 });
 
+it('allows non-sensitive repeated header and URL-like strings without catastrophic backtracking', async () => {
+  await stub('bwrap', 'exit 0');
+  const benign = `${'-----BEGIN '.repeat(4000)}\n-----BEGIN foo\nPRIVATE KEY\nhttp://:pass@example.com\nhttp://user:@example.com\n://${'a:'.repeat(4000)}\n`;
+  await answer([{ path, content: benign }]);
+  await expect(repair(input)).resolves.toEqual({ files: { [path]: benign }, explanation: 'Batch orders' });
+});
+
 it('fails closed on validation errors and discards child diagnostics', async () => {
   await stub('bwrap', 'echo private-value >&2; exit 1');
   await expect(repair(input)).rejects.toThrow(/^Repair failed during sandboxed lint$/);
   expect(await readFile(join(bin, 'commands'), 'utf8')).toContain('fast -w stop');
+});
+
+it.each([true, false])('preserves the primary failure when cleanup fails (lint fails: %s)', async lintFails => {
+  await stub('pg_ctl', `case "$*" in *'fast -w stop') exit 1;; esac`);
+  if (lintFails) await stub('bwrap', 'echo "cannot find module private-value" >&2; exit 1');
+  try {
+    await expect(repair(input)).rejects.toThrow(lintFails
+      ? /^Repair failed during sandboxed lint \(Cannot find module\)$/
+      : /^Repair database cleanup failed$/);
+    expect((await readdir(bin)).some(entry => entry.startsWith('crew-fix-'))).toBe(true);
+  } finally {
+    for (const entry of await readdir(bin)) {
+      if (entry.startsWith('crew-fix-')) await rm(join(bin, entry), { recursive: true, force: true });
+    }
+  }
 });
 
 it('rejects moving refs and respects cancellation', async () => {
