@@ -8,7 +8,6 @@
     "setup": "bash scripts/demo.sh setup",
     "doctor": "bash scripts/demo.sh doctor",
     "replay": "node scripts/replay.mjs",
-    "overnight": "node scripts/replay.mjs --overnight",
     "recovery": "vitest run test/liveJournal.test.ts test/combinedPublisher.test.ts",
     "crash": "bash scripts/demo.sh crash",
     "report": "bash scripts/demo.sh report",

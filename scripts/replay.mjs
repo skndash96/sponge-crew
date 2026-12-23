@@ -29,7 +29,6 @@ if (mode === '--capture') {
   console.log('RECORDED EVIDENCE — no live requests or model calls');
   console.log(data.sha, data.route, data.vus, 'VUs,', data.seconds, 'seconds/segment');
   console.log(data.methodology);
-  if (mode === '--overnight') console.log('ACCELERATED SIMULATION — six virtual hours, not six hours of traffic');
   for (const [i, [name, rows]] of stages.entries()) {
     assert.ok(rows.length >= 3 && rows.every(s => !s.failureRate && !s.failedChecks && s.requests > 0));
     const p95 = median(rows.map(s => s.p95));
@@ -38,8 +37,7 @@ if (mode === '--capture') {
     assert.equal(p95, expected[i].p95);
     assert.equal(sql, expected[i].queriesPerRequest);
     assert.equal(rps, expected[i].requestsPerSecond);
-    const label = mode === '--overnight' ? `[sim 0${i * 2}:00] ` : '';
-    console.log(`${label}${name} ${rows[0].startedAt} → ${rows.at(-1).finishedAt}: p95 ${p95.toFixed(2)} ms, ${rps.toFixed(1)} req/s, ${sql} SQL calls/request`);
+    console.log(`${name} ${rows[0].startedAt} → ${rows.at(-1).finishedAt}: p95 ${p95.toFixed(2)} ms, ${rps.toFixed(1)} req/s, ${sql} SQL calls/request`);
   }
   console.log(last.explanation);
   console.log(`p95 reduction: ${((1 - expected[2].p95 / expected[0].p95) * 100).toFixed(1)}%. Control: ${last.control}.`);
