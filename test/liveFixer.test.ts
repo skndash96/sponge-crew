@@ -7,7 +7,7 @@ import { repair } from '../src/workers/liveFixer.js';
 
 const sha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const input = { repo: process.cwd(), sha, evidence: { endpoint: '/api/orders', token: 'not-for-review' }, signal: new AbortController().signal };
-const path = 'src/workers/fixer.ts';
+const path = 'src/workers/performance.ts';
 const content = 'export const improved = true;\n';
 let bin: string;
 
