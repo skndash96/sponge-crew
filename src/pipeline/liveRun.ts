@@ -9,6 +9,7 @@ import { repair } from '../workers/liveFixer.js';
 import { publishCombined } from '../workers/combinedPublisher.js';
 import { writeAtomic } from './ledger.js';
 import { withJournal } from './liveJournal.js';
+import { planNightly } from './schedule.js';
 
 function limit(value: string | undefined, fallback: number, max: number) {
   const number = Number(value ?? fallback);
@@ -32,6 +33,8 @@ async function discover(repo: string, sha: string, env: NodeJS.ProcessEnv) {
 export async function liveRun(env: NodeJS.ProcessEnv, id: string, signal: AbortSignal, nightly = false) {
   const root = resolve(env.CREW_RUNS_DIR ?? 'runs', 'live');
   return withJournal(root, id, async (checkpoint, dir) => {
+    const schedule = nightly ? await planNightly(root, id) : undefined;
+    if (schedule && !schedule.due) return { id, status: 'NOT_DUE' };
     const step: Step = (name, action) => checkpoint(name, async () => {
       signal.throwIfAborted();
       console.log(new Date().toISOString(), name);
@@ -53,6 +56,7 @@ export async function liveRun(env: NodeJS.ProcessEnv, id: string, signal: AbortS
       const report = { id, sha, status, seconds, vus, ...details };
       await writeAtomic(join(dir, 'morning.json'), report);
       if (nightly && ['PUBLISHED', 'STABLE'].includes(status)) await writeAtomic(join(root, 'last.json'), { sha });
+      if (schedule && status !== 'AWAITING_APPROVAL') await schedule.complete();
       console.log(status, join(dir, 'morning.json'));
       return report;
     };
