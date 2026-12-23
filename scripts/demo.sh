@@ -32,17 +32,12 @@ case ${1:-help} in
   live)
     bash scripts/demo.sh doctor
     exec node --import tsx scripts/live.ts --run-now ;;
-  replay) exec node scripts/replay.mjs ;;
-  overnight) exec node scripts/replay.mjs --overnight ;;
   crash)
     bash scripts/demo.sh doctor
     exec node --import tsx scripts/recover-live.ts ;;
-  recovery)
-    npm run crash-test
-    exec node_modules/.bin/vitest run test/liveJournal.test.ts ;;
   report)
     : "${CREW_RUN_ID:?Set CREW_RUN_ID to the run ID printed at startup}"
     [[ $CREW_RUN_ID =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] || exit 1
     cat "${CREW_RUNS_DIR:-runs}/live/$CREW_RUN_ID/morning.json" ;;
-  *) echo 'Usage: bash scripts/demo.sh setup|doctor|live|replay|overnight|recovery|crash|report'; exit 1 ;;
+  *) echo 'Usage: bash scripts/demo.sh setup|doctor|live|crash|report'; exit 1 ;;
 esac

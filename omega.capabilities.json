@@ -3,7 +3,7 @@
   "metadata": {
     "source": "omega init",
     "agentId": "sponge-crew",
-    "note": "Generated declarations for the capabilities this spec references. The tools are STUBS: they return a receipt marked stubbed/replaceBeforeProduction, never real work. Implement them in tools.ts (the SDK path, `pnpm start`) and delete the matching entry here before release."
+    "note": "Generated declarations for the capabilities this spec references. The tools are STUBS: they return a receipt marked stubbed/replaceBeforeProduction, never real work. Implement them in tools.ts (the SDK smoke test, `npm run scaffold`) and delete the matching entry here before release."
   },
   "tools": [
     {

@@ -54,11 +54,11 @@ flowchart TD
 
 The **Explorer** reads source, so the app doesn't need to export a route list. The **Soaker** exercises a read-only GET and the **Baseliner** checks a second route for regressions. The **Fixer** can change application source, not the benchmark. The **Reporter** records the decision even when there's no fix worth publishing.
 
-[Omega Core](src/pipeline/schedule.ts) calculates due slots for the rehearsal workflow. The [live runner](src/pipeline/liveRun.ts) uses its own [checkpoint journal](src/pipeline/liveJournal.ts) and time-zone-aware scheduler. Both use atomic writes and a single-writer lock. Recovery depends on saved results, not on the model remembering what happened.
+The [live runner](src/pipeline/liveRun.ts) uses a time-zone-aware scheduler and a [checkpoint journal](src/pipeline/liveJournal.ts) with atomic writes and a single-writer lock. Recovery depends on saved results, not on the model remembering what happened.
 
 ## Try it locally
 
-The live demo runs against [Sponge Store](https://github.com/skndash96/sponge-demo-app) on your machine. It starts disposable app and database instances, calls Tirion, and runs real k6 traffic. **Publishing is disabled in `npm run demo`.**
+The live demo runs against [Sponge Store](https://github.com/skndash96/sponge-demo-app) on your machine. It starts disposable app and database instances, calls Tirion, and runs real k6 traffic. **`npm start` runs once without publishing by default.** `npm run demo` checks prerequisites first and forces publishing off, even if you have enabled it in your shell.
 
 <details>
 <summary><strong>Live prerequisites</strong></summary>
@@ -125,11 +125,11 @@ The live crash demo checks that the first segment's checkpoint was **reused, not
 ```bash
 export CREW_NIGHTLY_TIME=02:00
 export CREW_NIGHTLY_TIMEZONE=UTC
-npm run live -- --tick       # Process the most recent due slot once
-npm run live -- --nightly    # Check every minute while the process runs
+npm start -- --tick       # Process the most recent due slot once
+npm start -- --nightly    # Check every minute while the process runs
 ```
 
-Use an IANA time zone for local scheduling. No background service is installed. A stable or published nightly run records its revision so unchanged work can be skipped. `npm start` is a separate rehearsal with simulated performance and fixes; it can still invoke Tirion for discovery.
+Use an IANA time zone for local scheduling. No background service is installed. A stable or published nightly run records its revision so unchanged work can be skipped.
 
 </details>
 
@@ -139,7 +139,7 @@ Use an IANA time zone for local scheduling. No background service is installed. 
 Inspect the proposed source in `.step-fix-1.json` (or the accepted retry), `baseline/workload.js`, and `morning.json` under the run directory. Check the destination, paths, and commit. For an approved candidate, keep the same `CREW_RUN_ID`, securely inject `CREW_GITHUB_TOKEN`, and set `CREW_FIX_APPROVAL` to the exact `delivery.approval` value from the report. Then run:
 
 ```bash
-CREW_PUBLISH=true npm run live -- --run-now
+CREW_PUBLISH=true npm start -- --run-now
 ```
 
 The publisher targets `skndash96/sponge-demo-app`, reconciles the draft on retry, and never merges. Verify hosted CI and SonarCloud on the new head separately. A local performance pass is not a quality gate pass. Keep credentials and raw run directories out of Git.
